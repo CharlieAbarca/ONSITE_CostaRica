@@ -1,0 +1,254 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout titulo="Book | ONSITE Costa Rica">
+  <main>
+    <div class="portadilla">
+      <span class="kicker" data-en="Reservations" data-es="Reservaciones">Reservations</span>
+      <h1 data-en="Book your stay" data-es="Reserva tu estadía">Book your stay</h1>
+    </div>
+    <div class="panel">
+      <div class="titulo" data-en="Select your dates" data-es="Seleccione sus fechas">Select your dates</div>
+
+      <div class="cuerpo">
+        <button class="flecha izq" id="atras" aria-label="Previous">←</button>
+        <button class="flecha der" id="adelante" aria-label="Next">→</button>
+        <div id="calendario"></div>
+      </div>
+    </div>
+
+    <div class="leyenda">
+      <span><i class="caja sel"></i><span data-en="Selected dates" data-es="Fechas seleccionadas">Selected dates</span></span>
+      <span><i class="caja no"></i><span data-en="Not available" data-es="Sin disponibilidad">Not available</span></span>
+      <button class="link" id="modificar" data-en="modify booking" data-es="modificar reserva">modify booking</button>
+    </div>
+
+    <div class="resumen">
+      <div><small data-en="Check-in" data-es="Llegada">Check-in</small><strong id="txt-inicio"></strong></div>
+      <div><small data-en="Check-out" data-es="Salida">Check-out</small><strong id="txt-fin"></strong></div>
+      <div><small data-en="Nights" data-es="Noches">Nights</small><strong id="txt-noches"></strong></div>
+      <div><small data-en="Total" data-es="Total">Total</small><strong id="txt-total"></strong></div>
+    </div>
+
+    <form id="form">
+      <label><span data-en="Property" data-es="Propiedad">Property</span>
+        <select required>
+          <option>MONTE CARLO VACATION RENTAL</option>
+          <option>LA FLOR VACATION RENTAL</option>
+          <option>SUNSET BOULEVARD CONDO</option>
+        </select>
+      </label>
+      <label><span data-en="Full name" data-es="Nombre completo">Full name</span><input type="text" required /></label>
+      <label><span data-en="Email" data-es="Correo electrónico">Email</span><input type="email" required /></label>
+      <label><span data-en="Guests" data-es="Huéspedes">Guests</span><input type="number" min="1" value="2" required /></label>
+      <button class="boton" type="submit" data-en="Request reservation" data-es="Solicitar reserva">Request reservation</button>
+      <p id="gracias" hidden data-en="Thank you! We received your request and will contact you soon." data-es="¡Gracias! Recibimos tu solicitud y te contactaremos pronto.">Thank you! We received your request and will contact you soon.</p>
+    </form>
+  </main>
+</Layout>
+
+<script>
+  const hoy = new Date();
+  hoy.setHours(0, 0, 0, 0);
+  const DIA = 86400000;
+
+  function sumar(fecha, dias) {
+    const f = new Date(fecha);
+    f.setDate(f.getDate() + dias);
+    return f;
+  }
+
+  // Datos de ejemplo (frontend): precio y disponibilidad inventados por fecha
+  function precio(f) {
+    return 2800 + ((f.getDate() * 37 + f.getMonth() * 91) % 90) * 100;
+  }
+  function ocupado(f) {
+    return (f.getDate() * 7 + f.getMonth() * 3) % 11 === 0;
+  }
+  function libre(f) {
+    return f >= hoy && !ocupado(f);
+  }
+
+  // Al abrir el calendario ya hay inicio y fin: primer hueco libre de 2 noches
+  let inicio = new Date(hoy);
+  while (!(libre(inicio) && libre(sumar(inicio, 1)) && libre(sumar(inicio, 2)))) inicio = sumar(inicio, 1);
+  const inicioPorDefecto = new Date(inicio);
+  let fin = sumar(inicio, 2);
+  let eligiendo = false;
+  let cursor = new Date(inicio);
+  let mes = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+
+  const calendario = document.getElementById('calendario');
+
+  function dibujar() {
+    const lang = document.documentElement.lang;
+    calendario.innerHTML = '';
+    for (let m = 0; m < 2; m++) {
+      const primero = new Date(mes.getFullYear(), mes.getMonth() + m, 1);
+      const caja = document.createElement('div');
+      caja.className = 'mes';
+      let html = '<h3>' + primero.toLocaleDateString(lang, { month: 'long', year: 'numeric' }) + '</h3><div class="grid">';
+      for (let d = 0; d < 7; d++) {
+        // 6 enero 2025 fue lunes
+        html += '<span class="dia-sem">' + new Date(2025, 0, 6 + d).toLocaleDateString(lang, { weekday: 'short' }) + '</span>';
+      }
+      for (let i = 0; i < (primero.getDay() + 6) % 7; i++) html += '<span></span>';
+      const total = new Date(primero.getFullYear(), primero.getMonth() + 1, 0).getDate();
+      for (let dia = 1; dia <= total; dia++) {
+        const f = new Date(primero.getFullYear(), primero.getMonth(), dia);
+        let clase = 'dia';
+        let extra = '';
+        let texto = '<b>' + dia + '</b>';
+        if (f < hoy) {
+          extra = ' disabled';
+        } else if (ocupado(f)) {
+          clase += ' no';
+          extra = ' disabled';
+        } else {
+          texto += '<small>$' + precio(f) + '</small>';
+        }
+        html += '<button type="button" class="' + clase + '" data-t="' + f.getTime() + '"' + extra + '>' + texto + '</button>';
+      }
+      caja.innerHTML = html + '</div>';
+      calendario.appendChild(caja);
+    }
+    document.getElementById('atras').style.visibility = mes > new Date(hoy.getFullYear(), hoy.getMonth(), 1) ? 'visible' : 'hidden';
+    pintar();
+  }
+
+  // Mientras escoge, el rango llega hasta el cursor, sin pasar por días ocupados
+  function hastaDonde(desde, hasta) {
+    let ultimo = desde;
+    for (let f = sumar(desde, 1); f <= hasta; f = sumar(f, 1)) {
+      if (!libre(f)) break;
+      ultimo = f;
+    }
+    return ultimo;
+  }
+
+  function pintar() {
+    const lang = document.documentElement.lang;
+    const final = eligiendo ? hastaDonde(inicio, cursor) : fin;
+
+    document.querySelectorAll('.dia').forEach((b) => {
+      const t = Number(b.dataset.t);
+      b.classList.remove('inicio', 'fin', 'rango');
+      if (t === inicio.getTime()) b.classList.add('inicio');
+      else if (t === final.getTime() && final > inicio) b.classList.add('fin');
+      else if (t > inicio.getTime() && t < final.getTime()) b.classList.add('rango');
+    });
+
+    const formato = { weekday: 'short', day: 'numeric', month: 'long' };
+    document.getElementById('txt-inicio').textContent = inicio.toLocaleDateString(lang, formato);
+    if (eligiendo) {
+      document.getElementById('txt-fin').textContent = '...';
+      document.getElementById('txt-noches').textContent = '...';
+      document.getElementById('txt-total').textContent = '...';
+    } else {
+      let total = 0;
+      for (let f = new Date(inicio); f < fin; f = sumar(f, 1)) total += precio(f);
+      document.getElementById('txt-fin').textContent = fin.toLocaleDateString(lang, formato);
+      document.getElementById('txt-noches').textContent = Math.round((fin - inicio) / DIA);
+      document.getElementById('txt-total').textContent = '$' + total;
+    }
+  }
+
+  calendario.addEventListener('click', (e) => {
+    const b = e.target.closest('.dia');
+    if (!b) return;
+    const fecha = new Date(Number(b.dataset.t));
+    if (!eligiendo || fecha <= inicio) {
+      inicio = fecha; // primer clic (o clic antes del inicio): nuevo inicio
+      cursor = fecha;
+      eligiendo = true;
+    } else if (hastaDonde(inicio, fecha) < fecha) {
+      inicio = fecha; // hay un día ocupado en medio: empieza de nuevo
+      cursor = fecha;
+    } else {
+      fin = fecha;
+      eligiendo = false;
+    }
+    pintar();
+  });
+
+  // Colorea el rango mientras se mueve el cursor
+  calendario.addEventListener('mouseover', (e) => {
+    const b = e.target.closest('.dia');
+    if (!b || !eligiendo) return;
+    cursor = new Date(Number(b.dataset.t));
+    pintar();
+  });
+
+  document.getElementById('atras').addEventListener('click', () => {
+    mes = new Date(mes.getFullYear(), mes.getMonth() - 1, 1);
+    dibujar();
+  });
+  document.getElementById('adelante').addEventListener('click', () => {
+    mes = new Date(mes.getFullYear(), mes.getMonth() + 1, 1);
+    dibujar();
+  });
+
+  // "modificar reserva" vuelve a las fechas por defecto
+  document.getElementById('modificar').addEventListener('click', () => {
+    inicio = new Date(inicioPorDefecto);
+    fin = sumar(inicio, 2);
+    eligiendo = false;
+    mes = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+    dibujar();
+  });
+
+  document.getElementById('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (eligiendo) {
+      alert(document.documentElement.lang === 'en' ? 'Please click your check-out day.' : 'Por favor haz clic en tu día de salida.');
+      return;
+    }
+    document.getElementById('gracias').hidden = false;
+  });
+
+  document.addEventListener('idioma', dibujar);
+  dibujar();
+</script>
+
+<style is:global>
+  main { max-width: 1100px; margin: 0 auto; padding: 130px 32px 80px; }
+  .portadilla { text-align: center; margin-bottom: 44px; }
+  .portadilla h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
+  .panel { border: 1px solid var(--tinta); }
+  .titulo { text-align: center; padding: 20px; font-family: var(--serif); font-style: italic; font-size: 1.5rem; border-bottom: 1px solid var(--tinta); }
+  .cuerpo { position: relative; padding: 20px 8px 28px; }
+  .flecha { position: absolute; top: 18px; width: 52px; height: 42px; border: none; background: var(--boton); color: white; font-size: 1.4rem; cursor: pointer; z-index: 2; animation: pulso 2.8s infinite; }
+  .flecha:hover { background: var(--tinta); animation: none; }
+  .flecha.izq { left: 18px; }
+  .flecha.der { right: 18px; }
+  #calendario { display: flex; flex-wrap: wrap; }
+  .mes { flex: 1; min-width: 320px; padding: 8px 28px 16px; }
+  .mes + .mes { border-left: 1px solid var(--tinta); }
+  .mes h3 { text-align: center; text-transform: uppercase; letter-spacing: .22em; font: 500 .85rem var(--sans); margin: 20px 0 28px; }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .dia-sem { text-align: center; padding-bottom: 8px; border-bottom: 1px solid var(--tinta); margin-bottom: 6px; grid-row: 1; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
+  .dia { height: 56px; border: 1px solid transparent; background: transparent; font-family: var(--sans); color: var(--tinta); cursor: pointer; display: flex; flex-direction: column; align-items: flex-end; padding: 4px 8px; }
+  .dia:hover:not(:disabled) { border-color: var(--tinta); }
+  .dia b { font-weight: 400; font-size: 1rem; }
+  .dia small { font-size: .68rem; opacity: .75; }
+  .dia:disabled { color: #a99f8d; cursor: not-allowed; }
+  .dia.no { background: linear-gradient(to top right, transparent calc(50% - .5px), #a99f8d, transparent calc(50% + .5px)), linear-gradient(to bottom right, transparent calc(50% - .5px), #a99f8d, transparent calc(50% + .5px)); }
+  .dia.rango { background: var(--secundario); }
+  .dia.inicio, .dia.fin { background: var(--boton); color: white; }
+  .leyenda { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; margin: 20px 2px; font-size: .9rem; }
+  .leyenda > span { display: flex; align-items: center; gap: 10px; }
+  .caja { width: 18px; height: 18px; display: inline-block; border: 1px solid var(--tinta); }
+  .caja.sel { background: var(--secundario); }
+  .caja.no { background: linear-gradient(to top right, transparent calc(50% - .5px), var(--tinta), transparent calc(50% + .5px)), linear-gradient(to bottom right, transparent calc(50% - .5px), var(--tinta), transparent calc(50% + .5px)); }
+  .link { margin-left: auto; background: none; border: none; font: 500 .75rem var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--tinta); text-decoration: underline; cursor: pointer; }
+  .resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 28px; margin: 36px 0; }
+  .resumen div { border-top: 2px solid var(--tinta); padding-top: 12px; }
+  .resumen small { display: block; font: 500 .72rem var(--sans); letter-spacing: .25em; text-transform: uppercase; }
+  .resumen strong { font-family: var(--serif); font-size: 1.6rem; font-weight: 500; }
+  form { display: grid; gap: 26px; margin-top: 40px; max-width: 640px; }
+  label { display: grid; gap: 4px; font: 500 .72rem var(--sans); letter-spacing: .25em; text-transform: uppercase; }
+  input, select { padding: 10px 2px; font: 300 1.05rem var(--sans); color: var(--tinta); border: none; border-bottom: 1px solid var(--tinta); background: transparent; border-radius: 0; }
+  input:focus, select:focus { outline: none; border-bottom: 2px solid var(--boton); }
+  form .boton { justify-self: start; }
+  @media (max-width: 700px) { .mes + .mes { border-left: none; border-top: 1px solid var(--tinta); } }
+</style>
