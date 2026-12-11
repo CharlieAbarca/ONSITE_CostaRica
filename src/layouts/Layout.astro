@@ -16,7 +16,8 @@ const ruta = Astro.url.pathname;
   <!-- Barra que siempre sigue al usuario -->
   <header class="barra">
     <a href="/" class="logo">ONSITE Costa Rica</a>
-    <nav>
+    <button id="btn-menu" class="menu" type="button" aria-expanded="false" aria-controls="navegacion" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav id="navegacion">
       {ruta !== "/" && <a href="/" class="enlace" data-en="Home" data-es="Inicio">Home</a>}
       <button id="btn-idioma" class="boton suave">Español</button>
       <a href="/contacto" class="boton suave" data-en="Contact Us" data-es="Contáctenos">Contact Us</a>
@@ -67,6 +68,18 @@ const ruta = Astro.url.pathname;
     document.getElementById('btn-idioma').addEventListener('click', () => {
       poner(document.documentElement.lang === 'en' ? 'es' : 'en');
     });
+    const menu = document.getElementById('btn-menu');
+    const navegacion = document.getElementById('navegacion');
+    menu.addEventListener('click', () => {
+      const abierto = menu.getAttribute('aria-expanded') === 'true';
+      menu.setAttribute('aria-expanded', String(!abierto));
+      menu.setAttribute('aria-label', abierto ? 'Open menu' : 'Close menu');
+      navegacion.classList.toggle('abierto', !abierto);
+    });
+    navegacion.querySelectorAll('a').forEach((enlace) => enlace.addEventListener('click', () => {
+      menu.setAttribute('aria-expanded', 'false');
+      navegacion.classList.remove('abierto');
+    }));
     poner(localStorage.getItem('lang') || 'en');
   </script>
 </body>
@@ -108,9 +121,27 @@ const ruta = Astro.url.pathname;
     70%, 100% { box-shadow: 0 0 0 14px rgba(136, 144, 99, 0); }
   }
   @media (prefers-reduced-motion: reduce) { .boton, .flecha { animation: none; } }
-  @media (max-width: 700px) { .barra { padding: 10px 16px; } .logo { font-size: 1.15rem; } .barra nav { gap: 10px; } .boton { padding: 10px 14px; } }
+  @media (max-width: 800px) {
+    .pie { width: 100%; padding: 64px 18px 28px; }
+    .pie-grid { width: 100%; grid-template-columns: 1fr; gap: 40px; }
+    .pie-grid > * { min-width: 0; width: 100%; }
+  }
+  @media (max-width: 700px) {
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body { font-size: 1rem; }
+    input, select, textarea { font-size: 16px; min-height: 44px; }
+    .barra { padding: 8px 12px; }
+    .logo { font-size: 1.05rem; }
+    .menu { display: grid; width: 44px; height: 44px; padding: 10px; border: 1px solid var(--tinta); background: transparent; place-content: center; gap: 5px; }
+    .menu span { display: block; width: 20px; height: 1px; background: var(--tinta); }
+    .barra nav { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 14px 12px 16px; background: var(--fondo); border-bottom: 1px solid var(--linea); box-shadow: 0 12px 24px rgba(43,42,34,.12); }
+    .barra nav.abierto { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
+    .barra nav .enlace { grid-column: 1 / -1; min-height: 44px; display: flex; align-items: center; }
+    .barra nav .boton { min-height: 44px; width: 100%; text-align: center; }
+  }
   .pie { background: var(--tinta); color: #f3eadb; padding: 80px 40px 32px; }
-  .pie-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+  .pie-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
+  @media (max-width: 800px) { .pie-grid { grid-template-columns: 1fr; } }
   .pie h3 { font-size: 1.9rem; color: #fff; }
   .pie p { margin: 0 0 12px; }
   .pie a { color: inherit; }
@@ -123,5 +154,4 @@ const ruta = Astro.url.pathname;
   .copy { max-width: 1200px; margin: 56px auto 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.25); font: 500 .72rem var(--sans); letter-spacing: .25em; text-transform: uppercase; color: var(--secundario); }
   .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   :focus-visible { outline: 3px solid var(--boton); outline-offset: 3px; }
-  @media (max-width: 800px) { .pie-grid { grid-template-columns: 1fr; } }
 </style>

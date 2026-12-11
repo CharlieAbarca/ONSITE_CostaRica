@@ -64,4 +64,12 @@ import Layout from '../layouts/Layout.astro';
   input:focus, select:focus, textarea:focus { outline: none; border-bottom: 2px solid var(--boton); }
   form .boton { justify-self: start; }
   @media (max-width: 900px) { .duo { grid-template-columns: 1fr; gap: 48px; } }
+  @media (max-width: 600px) {
+    main { padding: 104px 18px 64px; }
+    h1 { font-size: 2.35rem; }
+    .penas li { font-size: 1.25rem; }
+    form { gap: 20px; }
+    input, select, textarea { width: 100%; }
+    form .boton { width: 100%; min-height: 48px; justify-self: stretch; }
+  }
 </style>

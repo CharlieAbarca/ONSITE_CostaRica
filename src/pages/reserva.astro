@@ -250,5 +250,22 @@ import Layout from '../layouts/Layout.astro';
   input, select { padding: 10px 2px; font: 300 1.05rem var(--sans); color: var(--tinta); border: none; border-bottom: 1px solid var(--tinta); background: transparent; border-radius: 0; }
   input:focus, select:focus { outline: none; border-bottom: 2px solid var(--boton); }
   form .boton { justify-self: start; }
-  @media (max-width: 700px) { .mes + .mes { border-left: none; border-top: 1px solid var(--tinta); } }
+  @media (max-width: 700px) {
+    main { padding: 104px 12px 64px; }
+    .portadilla { margin-bottom: 28px; }
+    .cuerpo { padding: 62px 4px 16px; }
+    .flecha { top: 10px; }
+    #calendario { display: block; }
+    .mes { width: 100%; min-width: 0; padding: 8px 6px 18px; }
+    .mes + .mes { border-left: none; border-top: 1px solid var(--tinta); }
+    .mes h3 { margin: 12px 0 18px; }
+    .grid { gap: 2px; }
+    .dia-sem { font-size: .68rem; letter-spacing: 0; }
+    .dia { height: 44px; padding: 4px 3px; }
+    .dia small { display: none; }
+    .leyenda { gap: 12px 18px; }
+    .link { margin-left: 0; min-height: 44px; }
+    .resumen { grid-template-columns: repeat(2, 1fr); gap: 18px 12px; }
+    form { margin-top: 32px; }
+  }
 </style>
