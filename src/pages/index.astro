@@ -131,7 +131,7 @@ const highlights = [
   </section>
 
   <!-- CÓMO FUNCIONA -->
-  <section class="section">
+  <section class="section section--sky">
     <div class="wrap">
       <SectionHead center kickerEn="How it works" kickerEs="Cómo funciona" titleEn="From first message to worry-free income" titleEs="Del primer mensaje a ingresos sin preocupaciones" />
       <ol class="steps">
@@ -225,7 +225,7 @@ const highlights = [
   .hero__highlights { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); background: #fff; padding: 6px 0 30px; }
   .hero__highlights li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 20px; text-align: center; color: var(--muted); font-size: .92rem; }
   .hero__highlights li + li { border-left: 1px solid var(--line); }
-  .hero__highlights :global(.icon) { color: var(--navy-2); margin-bottom: 8px; }
+  .hero__highlights :global(.icon) { color: var(--celeste-deep); margin-bottom: 8px; }
   .hero__highlights strong { font: 500 1.15rem var(--font-display); color: var(--navy); }
 
   @media (max-width: 980px) {
@@ -255,7 +255,7 @@ const highlights = [
   .about__media { position: relative; }
   .about__media img { width: 100%; aspect-ratio: 16 / 11; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
   .about__badge { position: absolute; right: -20px; bottom: -28px; display: flex; align-items: center; gap: 14px; max-width: 280px; padding: 18px 22px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); font-size: .88rem; color: var(--muted); animation: float 6s ease-in-out infinite; }
-  .about__badge strong { font: 300 2.6rem/1 var(--font-display); color: var(--blue); }
+  .about__badge strong { font: 300 2.6rem/1 var(--font-display); color: var(--celeste-deep); }
   @keyframes float { 50% { transform: translateY(-10px); } }
   .about .section-head { margin-bottom: 28px; }
   .checks { list-style: none; display: grid; gap: 12px; margin-bottom: 30px; }
@@ -272,9 +272,9 @@ const highlights = [
 
   /* Pasos */
   .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; position: relative; }
-  .steps::before { content: ''; position: absolute; top: 30px; left: 8%; right: 8%; height: 2px; background: repeating-linear-gradient(90deg, var(--sky-300) 0 8px, transparent 8px 16px); }
+  .steps::before { content: ''; position: absolute; top: 30px; left: 8%; right: 8%; height: 2px; background: repeating-linear-gradient(90deg, var(--celeste) 0 8px, transparent 8px 16px); }
   .steps li { position: relative; text-align: center; padding: 0 8px; }
-  .steps__num { display: grid; place-items: center; width: 62px; height: 62px; margin: 0 auto 22px; border-radius: 50%; background: #fff; border: 2px solid var(--sky-300); font: 500 1.1rem var(--font-display); color: var(--blue); box-shadow: 0 0 0 8px #fff; transition: background .35s, color .35s, transform .35s var(--ease); }
+  .steps__num { display: grid; place-items: center; width: 62px; height: 62px; margin: 0 auto 22px; border-radius: 50%; background: #fff; border: 2px solid var(--sky-300); font: 500 1.1rem var(--font-display); color: var(--blue); box-shadow: 0 0 0 8px var(--celeste-bg); transition: background .35s, color .35s, transform .35s var(--ease); }
   .steps li:hover .steps__num { background: var(--navy); color: #fff; border-color: var(--navy); transform: scale(1.08); }
   .steps h3 { font-size: 1.15rem; font-weight: 600; }
   .steps p { color: var(--muted); font-size: .95rem; }
@@ -301,7 +301,8 @@ const highlights = [
   .chips { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 40px; }
   .chips a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 3px; border: 1px solid var(--line); background: #fff; color: var(--navy); text-decoration: none; font: 500 .9rem var(--font-display); transition: background .3s, color .3s, border-color .3s, transform .3s var(--ease); }
   .chips a:hover { background: var(--navy); color: #fff; border-color: var(--navy); transform: translateY(-2px); }
-  .chips :global(.icon) { color: var(--sky); }
+  .chips :global(.icon) { color: var(--celeste-deep); }
+  .chips a { border-color: var(--celeste-bg); }
 
   /* Servicios con imagen de fondo */
   .services-home { overflow: hidden; }
@@ -313,7 +314,7 @@ const highlights = [
   .services-home__cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .svc { display: flex; align-items: flex-start; gap: 14px; padding: 18px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); box-shadow: var(--shadow-sm); transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s; }
   .svc:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--sky-300); }
-  .svc__icon { display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; border-radius: 4px; background: var(--sky-50); color: var(--blue); transition: background .3s, color .3s; }
+  .svc__icon { display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; border-radius: 4px; background: var(--celeste-bg); color: var(--celeste-deep); transition: background .3s, color .3s; }
   .svc:hover .svc__icon { background: var(--navy); color: #fff; }
   .svc__text { display: grid; gap: 4px; flex: 1; }
   .svc strong { font: 600 1rem var(--font-display); color: var(--navy); }
