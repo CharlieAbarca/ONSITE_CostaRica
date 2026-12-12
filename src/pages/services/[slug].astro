@@ -1,0 +1,86 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import T from '../../components/T.astro';
+import Icon from '../../components/Icon.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProposalCta from '../../components/ProposalCta.astro';
+import { serviceList } from '../../data/services.js';
+
+export function getStaticPaths() {
+  return serviceList.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+const { service } = Astro.props;
+const others = serviceList.filter((s) => s.slug !== service.slug);
+---
+<Layout titleEn={service.titleEn} titleEs={service.titleEs} description={service.leadEn}>
+  <PageHero kickerEn={service.en} kickerEs={service.es} titleEn={service.titleEn} titleEs={service.titleEs} leadEn={service.leadEn} leadEs={service.leadEs}>
+    <div class="btn-row hero-actions">
+      <a class="btn btn--primary" href="/contact#proposal"><T en="Request a proposal" es="Solicitar propuesta" /><span class="btn__arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn--outline" href="/plans"><T en="See management plans" es="Ver planes" /></a>
+    </div>
+  </PageHero>
+
+  <section class="section detail">
+    <div class="wrap detail__grid">
+      <div class="detail__text">
+        {service.sections.map(([en, es, paras]) => (
+          <div class="detail__block">
+            <T as="h2" en={en} es={es} />
+            {paras.map(([pe, ps]) => <T as="p" en={pe} es={ps} />)}
+          </div>
+        ))}
+      </div>
+      <aside class="detail__aside">
+        <div class="aside-card">
+          <T as="h2" en="What’s included" es="Qué incluye" />
+          <ul>
+            {service.features.map(([te, ts, de, ds]) => (
+              <li>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span><T as="strong" en={te} es={ts} /><T en={de} es={ds} /></span>
+              </li>
+            ))}
+          </ul>
+          <T as="p" class="aside-note" en="Tell us about the property. We reply with a written proposal, normally within one business day." es="Cuéntanos sobre la propiedad. Respondemos con una propuesta por escrito, normalmente en un día hábil." />
+          <a class="btn btn--primary btn--block" href="/contact#proposal"><T en="Request a proposal" es="Solicitar propuesta" /><span class="btn__arrow" aria-hidden="true">→</span></a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--sky">
+    <div class="wrap">
+      <T as="h2" class="section-title" en="Other services" es="Otros servicios" />
+      <div class="others">
+        {others.map((o) => (
+          <a href={`/services/${o.slug}`}><Icon name={o.icon} size={20} /><T en={o.en} es={o.es} /><span aria-hidden="true">→</span></a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ProposalCta />
+</Layout>
+
+<style>
+  .hero-actions { margin-top: 28px; }
+  .detail__grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .detail__text { display: grid; gap: 40px; }
+  .detail__block h2 { font-size: clamp(1.5rem, 2.6vw, 1.9rem); font-weight: 600; }
+  .detail__block p { color: #33475f; font-size: 1.05rem; line-height: 1.75; }
+  .detail__aside { position: sticky; top: calc(var(--header-h) + 24px); }
+  .aside-card { padding: 30px 28px; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .aside-card h2 { font-size: 1.3rem; font-weight: 600; margin-bottom: 18px; }
+  .aside-card ul { list-style: none; display: grid; gap: 16px; margin-bottom: 22px; }
+  .aside-card li { display: flex; gap: 12px; align-items: flex-start; }
+  .aside-card li svg { flex-shrink: 0; margin-top: 3px; color: var(--blue); }
+  .aside-card li span { display: grid; gap: 2px; font-size: .92rem; color: var(--muted); }
+  .aside-card strong { color: var(--navy); font-weight: 600; font-size: .98rem; }
+  .aside-note { font-size: .9rem; color: var(--muted); padding-top: 18px; border-top: 1px solid var(--line); }
+  .others { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 28px; }
+  .others a { display: flex; align-items: center; gap: 12px; padding: 16px 18px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--navy); font: 500 1rem var(--font-display); transition: border-color .3s, transform .3s var(--ease); }
+  .others a:hover { border-color: var(--sky-300); transform: translateY(-2px); }
+  .others a :global(.icon) { color: var(--blue); }
+  .others a span:last-child { margin-left: auto; color: var(--blue); }
+  @media (max-width: 900px) { .detail__grid { grid-template-columns: 1fr; } .detail__aside { position: static; } }
+</style>

@@ -4,7 +4,7 @@ import T from '../components/T.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import ProposalForm from '../components/ProposalForm.astro';
-import { contact, steps } from '../data/site.js';
+import { contact } from '../data/site.js';
 
 const channels = [
   { icon: 'chat', en: 'WhatsApp', es: 'WhatsApp', value: contact.phoneDisplay, href: `https://wa.me/${contact.whatsapp}`, ext: true, highlight: true },
@@ -14,8 +14,8 @@ const channels = [
 ---
 <Layout titleEn="Contact & Request a Proposal" titleEs="Contacto y solicitud de propuesta" description="Contact ONSITE Costa Rica in Jacó by WhatsApp, phone or email, or request a free property management proposal online.">
   <PageHero kickerEn="Contact" kickerEs="Contacto" titleEn="Let’s talk about your property" titleEs="Hablemos de tu propiedad"
-    leadEn="Request a free proposal or reach us directly. We speak English and Spanish."
-    leadEs="Solicita una propuesta gratuita o contáctanos directamente. Hablamos inglés y español.">
+    leadEn="Fill in the short form below or reach us directly. We speak English and Spanish."
+    leadEs="Completa el formulario corto o contáctanos directamente. Hablamos inglés y español.">
     <div class="btn-row hero-actions reveal" style="--d:.22s">
       <a class="btn btn--primary" href="#proposal"><T en="Request a Proposal" es="Solicitar propuesta" /><span class="btn__arrow" aria-hidden="true">↓</span></a>
       <a class="btn btn--outline" href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -44,12 +44,6 @@ const channels = [
           <li><Icon name="clock" size={20} /><span><T as="strong" en="Office hours" es="Horario" /><T en={contact.hours.en} es={contact.hours.es} /></span></li>
           <li><Icon name="pin" size={20} /><span><T as="strong" en="Location" es="Ubicación" /><T en={contact.location.en} es={contact.location.es} /></span></li>
         </ul>
-        <div class="next reveal">
-          <T as="h3" en="What happens next" es="Qué sigue" />
-          <ol>
-            {steps.slice(1).map((s) => <li><T as="strong" en={s.en} es={s.es} /><T en={s.dEn} es={s.dEs} /></li>)}
-          </ol>
-        </div>
       </aside>
 
       <div class="contact__form reveal" style="--d:.1s">
@@ -58,22 +52,20 @@ const channels = [
     </div>
   </section>
 
-  <section class="map-band">
-    <iframe title="Map: ONSITE Costa Rica, Jacó" src="https://www.google.com/maps?q=Jac%C3%B3%2C%20Puntarenas%2C%20Costa%20Rica&z=14&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-  </section>
 </Layout>
 
 <style>
   .hero-actions { margin-top: 30px; }
   .contact { padding-top: 40px; scroll-margin-top: calc(var(--header-h) - 20px); }
-  .contact__grid { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); align-items: start; }
-  .contact__aside { position: sticky; top: calc(var(--header-h) + 24px); display: grid; gap: 26px; }
+  .contact__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); max-width: 1080px; gap: clamp(32px, 5vw, 64px); align-items: start; }
+  .contact__form { order: 1; }
+  .contact__aside { order: 2; position: sticky; top: calc(var(--header-h) + 24px); display: grid; gap: 26px; }
   .aside-title { font-size: 1.9rem; font-weight: 500; margin: 0; }
   .channels { list-style: none; display: grid; gap: 12px; }
   .channel { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: var(--radius); border: 1px solid var(--line); background: #fff; text-decoration: none; color: var(--navy); transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s; }
   .channel:hover { transform: translateX(6px); box-shadow: var(--shadow); border-color: var(--sky-300); }
   .channel--hi { background: linear-gradient(130deg, var(--navy), var(--navy-2)); color: #fff; border-color: transparent; }
-  .channel__icon { display: grid; place-items: center; width: 46px; height: 46px; flex-shrink: 0; border-radius: 14px; background: var(--sky-50); color: var(--blue); }
+  .channel__icon { display: grid; place-items: center; width: 46px; height: 46px; flex-shrink: 0; border-radius: 4px; background: var(--sky-50); color: var(--blue); }
   .channel--hi .channel__icon { background: #25d366; color: #fff; }
   .channel__text { display: grid; flex: 1; min-width: 0; }
   .channel__label { font-size: .8rem; color: var(--muted); }
@@ -86,17 +78,8 @@ const channels = [
   .facts li > span { display: grid; }
   .facts strong { color: var(--navy); font-weight: 600; }
   .facts :global(.icon) { color: var(--blue); flex-shrink: 0; margin-top: 2px; }
-  .next h3 { font-size: 1.1rem; font-weight: 600; }
-  .next ol { list-style: none; padding: 0; margin: 0; counter-reset: s; display: grid; gap: 14px; }
-  .next li { counter-increment: s; position: relative; padding-left: 44px; display: grid; font-size: .9rem; color: var(--muted); }
-  .next li::before { content: counter(s); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--sky-300); color: var(--blue); font: 600 .8rem var(--font-display); }
-  .next li:not(:last-child)::after { content: ''; position: absolute; left: 13px; top: 32px; bottom: -12px; width: 1.5px; background: var(--sky-100); }
-  .next strong { color: var(--navy); font-weight: 600; }
-  .map-band { height: 380px; background: var(--sky-100); }
-  .map-band iframe { width: 100%; height: 100%; border: 0; filter: saturate(.85); }
   @media (max-width: 980px) {
     .contact__grid { grid-template-columns: 1fr; }
-    .contact__aside { position: static; order: 2; }
-    .contact__form { order: 1; }
+    .contact__aside { position: static; }
   }
 </style>

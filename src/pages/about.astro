@@ -1,18 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import T from '../components/T.astro';
-import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
 import ProposalCta from '../components/ProposalCta.astro';
 import { stats } from '../data/site.js';
-
-const values = [
-  { icon: 'users', en: 'Bilingual team', es: 'Equipo bilingüe', dEn: 'English and Spanish across owners, guests, staff and suppliers.', dEs: 'Inglés y español con propietarios, huéspedes, personal y proveedores.' },
-  { icon: 'pin', en: 'On-site, not remote', es: 'En sitio, no a distancia', dEn: 'An office and crew based in Jacó Beach, not a call centre abroad.', dEs: 'Una oficina y un equipo en Playa Jacó, no un centro de llamadas en el extranjero.' },
-  { icon: 'chart', en: 'Transparent books', es: 'Cuentas transparentes', dEn: 'Monthly statements with income, expenses and receipts.', dEs: 'Estados mensuales con ingresos, gastos y comprobantes.' },
-  { icon: 'phone', en: 'Reachable', es: 'Siempre localizables', dEn: 'A phone number that answers, seven days a week.', dEs: 'Un teléfono que contesta, los siete días de la semana.' },
-];
 
 const story = [
   { en: 'How we started', es: 'Cómo empezamos', p: [
@@ -74,21 +66,6 @@ const faqs = [
       <div class="stats reveal">
         {stats.map((s) => (
           <div><strong><span data-count={s.value} data-raw={s.raw ? '1' : undefined}>{s.raw ? s.value : s.value.toLocaleString('en-US')}</span>{s.suffix}</strong><T en={s.en} es={s.es} /></div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <SectionHead center kickerEn="Why owners choose us" kickerEs="Por qué nos eligen" titleEn="What you can expect from us" titleEs="Lo que puedes esperar de nosotros" />
-      <div class="grid grid-4">
-        {values.map((v, i) => (
-          <article class="card reveal" style={`--d:${i * 0.08}s`}>
-            <span class="icon-badge"><Icon name={v.icon} size={26} /></span>
-            <T as="h3" en={v.en} es={v.es} />
-            <T as="p" en={v.dEn} es={v.dEs} />
-          </article>
         ))}
       </div>
     </div>

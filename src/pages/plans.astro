@@ -9,15 +9,20 @@ import ProposalCta from '../components/ProposalCta.astro';
 import { plans, faqs } from '../data/site.js';
 
 const terms = [
-  { icon: 'doc', en: 'Not included in any plan', es: 'No incluido en ningún plan', dEn: 'Major works, furniture purchases and legal or tax filings are quoted separately and approved by you first.', dEs: 'Obras mayores, compra de muebles y trámites legales o tributarios se cotizan aparte y tú los apruebas primero.' },
-  { icon: 'key', en: 'No long lock-in', es: 'Sin permanencia larga', dEn: 'The agreement term is set out in the proposal, along with how to end it.', dEs: 'El plazo del acuerdo queda en la propuesta, junto con la forma de terminarlo.' },
-  { icon: 'users', en: 'One contact', es: 'Un solo contacto', dEn: 'A named person who knows your property and answers your messages.', dEs: 'Una persona asignada que conoce tu propiedad y responde tus mensajes.' },
+  { icon: 'key', en: 'No long lock-in', es: 'Sin permanencia larga' },
+  { icon: 'users', en: 'One named contact', es: 'Un contacto asignado' },
+  { icon: 'doc', en: 'Written, itemised proposal', es: 'Propuesta escrita y detallada' },
+  { icon: 'sparkle', en: 'Change plans anytime', es: 'Cambia de plan cuando quieras' },
 ];
 ---
 <Layout titleEn="Management plans" titleEs="Planes de administración" description="Four property management plans in Jacó: full rental management, home watch and maintenance, accounting and administration, and HOA administration. Written, itemised proposals.">
   <PageHero kickerEn="Plans" kickerEs="Planes" titleEn="Management plans built around the property" titleEs="Planes de administración pensados para cada propiedad"
     leadEn="Four ways to work with us. Most owners start with one and add another as the property’s needs become clear."
-    leadEs="Cuatro formas de trabajar con nosotros. La mayoría empieza con una y agrega otra cuando las necesidades de la propiedad se aclaran." />
+    leadEs="Cuatro formas de trabajar con nosotros. La mayoría empieza con una y agrega otra cuando las necesidades de la propiedad se aclaran.">
+    <ul class="terms">
+      {terms.map((t) => <li><Icon name={t.icon} size={18} /><T en={t.en} es={t.es} /></li>)}
+    </ul>
+  </PageHero>
 
   <section class="section">
     <div class="wrap">
@@ -32,23 +37,6 @@ const terms = [
           <T as="p" en="We visit the property before quoting. Size, condition, building regulations, location and how you intend to use it change the work involved, and therefore the fee. The proposal is written, itemised and has no surprises buried in it." es="Visitamos la propiedad antes de cotizar. El tamaño, el estado, el reglamento del edificio, la ubicación y el uso que piensas darle cambian el trabajo y, por lo tanto, la tarifa. La propuesta es escrita, detallada y sin sorpresas escondidas." />
         </div>
         <a class="btn btn--light" href="/contact#proposal"><T en="Request a proposal" es="Solicitar propuesta" /><span class="btn__arrow" aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <SectionHead center kickerEn="Flexible by design" kickerEs="Flexibles por diseño" titleEn="Change plans as the property changes" titleEs="Cambia de plan cuando cambie tu propiedad"
-        leadEn="Owners move between plans: a rental property becomes a second home, a second home starts being rented, a board takes over administration. Moving between plans is a conversation, not a new contract negotiation."
-        leadEs="Los propietarios cambian de plan: una propiedad en alquiler se vuelve segunda vivienda, una segunda vivienda empieza a alquilarse, una junta asume la administración. Cambiar de plan es una conversación, no una nueva negociación de contrato." />
-      <div class="grid grid-3">
-        {terms.map((t, i) => (
-          <article class="card reveal" style={`--d:${i * 0.08}s`}>
-            <span class="icon-badge"><Icon name={t.icon} size={26} /></span>
-            <T as="h3" en={t.en} es={t.es} />
-            <T as="p" en={t.dEn} es={t.dEs} />
-          </article>
-        ))}
       </div>
     </div>
   </section>
@@ -76,9 +64,12 @@ const terms = [
   .full { display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: center; margin-top: 40px; padding: 40px; border-radius: var(--radius-lg); color: rgba(255,255,255,.85); background: linear-gradient(110deg, var(--navy) 0%, var(--navy-2) 50%, var(--blue) 130%); position: relative; overflow: hidden; }
   .full::after { content: ''; position: absolute; width: 320px; height: 320px; right: -80px; top: -140px; border-radius: 50%; background: radial-gradient(circle, rgba(159, 216, 243, .35), transparent 70%); animation: drift 9s ease-in-out infinite alternate; }
   @keyframes drift { to { transform: translate(-60px, 40px); } }
-  .full__icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 18px; background: rgba(255,255,255,.12); color: var(--sky-300); }
+  .full__icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 4px; background: rgba(255,255,255,.12); color: var(--sky-300); }
   .full h2 { color: #fff; font-size: 1.8rem; margin-bottom: 6px; }
   .full p { margin: 0; max-width: 620px; }
   .full .btn { position: relative; z-index: 1; }
   @media (max-width: 900px) { .full { grid-template-columns: 1fr; padding: 32px 26px; } }
+  .terms { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .terms li { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; background: rgba(255,255,255,.92); border: 1px solid var(--line); border-radius: 4px; font: 500 .9rem var(--font-display); color: var(--navy); }
+  .terms :global(.icon) { color: var(--blue); }
 </style>

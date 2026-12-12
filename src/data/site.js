@@ -79,7 +79,7 @@ export const services = [
 ];
 
 export const stats = [
-  { value: 2010, suffix: '', raw: true, en: 'In Jacó since', es: 'En Jacó desde' },
+  { value: 2010, suffix: '', raw: true, en: 'Founded in Jacó', es: 'Fundada en Jacó' },
   { value: 3000, suffix: '+', en: 'Clients served', es: 'Clientes atendidos' },
   { value: 5000, suffix: '+', en: 'Rentals generated', es: 'Alquileres generados' },
   { value: 99, suffix: '%', en: 'Owner response rate', es: 'Respuesta a propietarios' },
@@ -147,9 +147,9 @@ export const locations = [
 export const properties = [
   { name: 'Monte Carlo', img: 'monte-carlo', url: 'https://www.jacomontecarlo.com/',
     en: 'Center of Jacó · 19 fully equipped vacation rentals', es: 'Centro de Jacó · 19 alquileres vacacionales equipados' },
-  { name: 'La Flor', img: 'la-flor', url: 'https://laflorjacobeach.com/',
+  { name: 'La Flor', img: 'la-flor', url: 'https://onsite-costarica.com/laflorcondojaco',
     en: 'North Jacó · 2 fully equipped condos', es: 'Jacó Norte · 2 condominios equipados' },
-  { name: 'Sunset Boulevard', img: 'sunset-boulevard', url: '',
+  { name: 'Sunset Boulevard', img: 'sunset-boulevard', url: 'https://onsite-costarica.com/sunsetboulevartjacocondo',
     en: 'South Jacó · Ocean-view condo tower', es: 'Jacó Sur · Torre de condominios con vista al mar' },
 ];
 
@@ -217,11 +217,11 @@ export const steps = [
 
 export const reviews = [
   { author: 'David Rubnitz', roleEn: 'Owner · Monte Carlo', roleEs: 'Propietario · Monte Carlo',
-    text: 'I have owned my condo since 2012. The team has done an excellent job of both keeping the complex beautifully maintained and well rented. My rental money makes my vacations “free” for me.' },
-  { author: 'Miranda H.', roleEn: 'Guest', roleEs: 'Huésped',
-    text: 'The location is within walking distance to anything you could need. The service is incredible: there was always someone to answer the phone and everything was responded to immediately.' },
-  { author: 'Jeff Hamilton', roleEn: 'Returning guest', roleEs: 'Huésped frecuente',
-    text: 'My second time at this location and I have booked again. I can’t say enough about all the staff. Whatever you need, they will help you arrange it.' },
+    text: 'I have owned my condo (#19) since 2012. I have to say that Cristian and his team have done an excellent job of both keeping the complex beautifully maintained but also well rented. I have never regretted my decision to buy my unit. Harold and Arliss do a wonderful job keeping the grounds looking wonderful. My rental money comes in handy when I come down there making my vacation “free” for me. I call is playing with Monte Carlo money :) Cristian has become a friend as well as the property manager over the years and is a pleasure to work with at all times. We have the best pool in the area and I often bring a group of friends down with me. Cristian sets us up with excursions, rides to and from everything and makes sure everyone is happy!' },
+  { author: 'Miranda H.', roleEn: 'Guest', roleEs: 'Huésped', title: 'Great place to stay in Jaco',
+    text: 'So, we had an issue with our Airbnb not being what we expected and had to find another place to stay. We don\'t like hotels because there isn\'t enough room and we didn\'t want to chance another Airbnb, so luckily we found this place. It was perfect. First, the location is within walking distance to anything you could need (restaurants, shopping, groceries, the beach). Second, the service is incredible. There was always someone there to answer the phone when we had issues or questions and everything was responded to immediately.' },
+  { author: 'Jeff Hamilton', roleEn: 'Returning guest', roleEs: 'Huésped frecuente', title: 'Great place and trip',
+    text: 'This is my second time coming to this location and have booked again. I honestly can\'t say enough about All the staff. They are all very helpful, pleasant and happy. What ever you need they will help you arrange. The location is perfect and close to everything. the condo was very spacious and had everything needed for a great stay. The pool and bbq areas are also very nice and i enjoyed both with all the friendly people also staying in the complex.' },
 ];
 
 export const faqs = [

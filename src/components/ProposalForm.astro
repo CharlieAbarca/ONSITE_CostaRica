@@ -19,14 +19,13 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
   aria-labelledby="proposal-title"
 >
   <div class="proposal__head">
-    <p class="eyebrow"><T en="Free, no commitment" es="Gratis y sin compromiso" /></p>
     <T as="h2" id="proposal-title" en="Request a Proposal" es="Solicita una propuesta" />
     <T as="p" en="Tell us about the property. We reply with a written proposal, normally within one business day. Fields marked * are required." es="Cuéntanos sobre la propiedad. Respondemos con una propuesta por escrito, normalmente en un día hábil. Los campos con * son obligatorios." />
   </div>
 
   <div class="proposal__body" id="proposal-body">
     <fieldset>
-      <legend><span class="step">1</span><T en="About you" es="Sobre ti" /></legend>
+      <legend><T en="About you" es="Sobre ti" /></legend>
       <div class="row">
         <div class="field">
           <label for="f-name"><T en="Full name" es="Nombre completo" /> <span aria-hidden="true">*</span></label>
@@ -54,7 +53,7 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
     </fieldset>
 
     <fieldset>
-      <legend><span class="step">2</span><T en="Your property" es="Tu propiedad" /></legend>
+      <legend><T en="Your property" es="Tu propiedad" /></legend>
       <div class="row row--3">
         <div class="field">
           <label for="f-type"><T en="Property type" es="Tipo de propiedad" /> <span aria-hidden="true">*</span></label>
@@ -84,8 +83,8 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
     </fieldset>
 
     <fieldset class="needs" aria-describedby="e-needs">
-      <legend><span class="step">3</span><T en="What do you need? *" es="¿Qué necesitas? *" /></legend>
-      <T as="p" class="hint" en="Choose one or more." es="Elige una o más opciones." />
+      <legend><T en="What do you need? *" es="¿Qué necesitas? *" /></legend>
+      <T as="p" class="hint" en="You can choose more than one." es="Puedes elegir más de una." />
       <div class="needs__grid">
         {needs.map((n) => (
           <label class="need">
@@ -101,7 +100,7 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
     </fieldset>
 
     <fieldset>
-      <legend><span class="step">4</span><T en="Anything we should know?" es="¿Algo más que debamos saber?" /></legend>
+      <legend><T en="Anything we should know?" es="¿Algo más que debamos saber?" /></legend>
       <div class="field">
         <label for="f-message" class="sr-only"><T en="Anything we should know?" es="¿Algo más que debamos saber?" /></label>
         <textarea id="f-message" name="message" rows="4" maxlength="1500" data-ph-en="Current rental situation, dates, number of units, questions…" data-ph-es="Situación actual de alquiler, fechas, número de unidades, preguntas…" placeholder="Current rental situation, dates, number of units, questions…" aria-describedby="e-message"></textarea>
@@ -312,23 +311,22 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
 
 <style>
   .proposal { position: relative; background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--line); box-shadow: var(--shadow-lg); padding: clamp(28px, 4vw, 48px); overflow: hidden; }
-  .proposal::before { content: ''; position: absolute; inset: 0 0 auto; height: 5px; background: linear-gradient(90deg, var(--navy), var(--blue), var(--sky)); background-size: 200% 100%; animation: shimmer 6s linear infinite; }
-  @keyframes shimmer { to { background-position: -200% 0; } }
+  .proposal::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: var(--blue); }
   .proposal__head h2 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); font-weight: 600; margin-bottom: 8px; }
   .proposal__head p:not(.eyebrow) { color: var(--muted); }
   .proposal__head { margin-bottom: 18px; }
 
   fieldset { border: 0; padding: 0; margin: 0 0 8px; min-width: 0; }
-  legend { display: flex; align-items: center; gap: 12px; padding: 22px 0 16px; font: 600 1.05rem var(--font-display); color: var(--navy); }
+  legend { display: block; width: 100%; padding: 22px 0 14px; margin-bottom: 6px; border-top: 1px solid var(--line); font: 600 1.1rem var(--font-display); color: var(--navy); }
+  fieldset:first-of-type legend { border-top: 0; padding-top: 6px; }
   .step { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--sky-100); color: var(--blue); font-size: .82rem; }
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
-  .row--3 { grid-template-columns: repeat(3, 1fr); }
+  .row, .row--3 { display: grid; grid-template-columns: 1fr; gap: 0; }
   .field { display: grid; gap: 6px; margin-bottom: 4px; }
-  .field label { font-size: .88rem; font-weight: 500; color: #33475f; }
+  .field label { font-size: 1rem; font-weight: 500; color: var(--navy); }
   .field label span[aria-hidden] { color: var(--blue); }
   input, select, textarea {
-    width: 100%; min-height: 50px; padding: 12px 16px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--sky-50);
-    font: 400 1rem var(--font-body); color: var(--ink); transition: border-color .25s, background .25s, box-shadow .25s;
+    width: 100%; min-height: 54px; padding: 12px 16px; border-radius: 4px; border: 1.5px solid var(--line); background: var(--sky-50);
+    font: 400 1.05rem var(--font-body); color: var(--ink); transition: border-color .25s, background .25s, box-shadow .25s;
   }
   select { appearance: none; padding-right: 40px; cursor: pointer; background: var(--sky-50) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230b2545' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 16px center no-repeat; }
   textarea { resize: vertical; min-height: 120px; }
@@ -342,10 +340,10 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
   @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 
   .hint { margin: -8px 0 12px; font-size: .88rem; color: var(--muted); }
-  .needs__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .needs__grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
   .need { position: relative; cursor: pointer; }
   .need input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; }
-  .need__box { display: flex; align-items: center; gap: 12px; height: 100%; padding: 14px 16px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--sky-50); font-weight: 500; font-size: .95rem; color: var(--navy); transition: border-color .25s, background .25s, transform .25s var(--ease), box-shadow .25s; }
+  .need__box { display: flex; align-items: center; gap: 14px; height: 100%; padding: 15px 16px; font-size: 1.02rem !important; border-radius: 4px; border: 1.5px solid var(--line); background: var(--sky-50); font-weight: 500; font-size: .95rem; color: var(--navy); transition: border-color .25s, background .25s, transform .25s var(--ease), box-shadow .25s; }
   .need:hover .need__box { border-color: var(--sky-300); transform: translateY(-2px); }
   .need__check { display: grid; place-items: center; flex-shrink: 0; width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid #b8c7d8; background: #fff; color: transparent; transition: background .25s, border-color .25s, color .25s; }
   .need input:checked + .need__box { border-color: var(--blue); background: #fff; box-shadow: 0 6px 16px -10px rgba(31, 111, 209, .6); }
@@ -356,7 +354,8 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
 
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .proposal__submit { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 18px; }
-  .proposal__submit .btn { min-width: 220px; min-height: 54px; font-size: 1.02rem; }
+  .proposal__submit { flex-direction: column; align-items: stretch; }
+  .proposal__submit .btn { width: 100%; min-height: 58px; font-size: 1.08rem; }
   .btn.is-loading { opacity: .7; pointer-events: none; }
   .privacy { display: flex; align-items: center; gap: 8px; margin: 0; font-size: .85rem; color: var(--muted); }
   .privacy :global(.icon) { color: var(--ok); }

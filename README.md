@@ -20,3 +20,7 @@ Cada texto lleva `data-en` / `data-es`. El botón EN/ES cambia el idioma y lo re
 Sin configuración, al enviarlo se valida y se ofrece mandarlo por **WhatsApp** o **correo** con los datos ya escritos.
 Para recibirlo directo en el correo, crea un formulario en un servicio como Formspree o Web3Forms y define la variable
 `PUBLIC_FORM_ENDPOINT` con su URL al construir (`PUBLIC_FORM_ENDPOINT=https://formspree.io/f/xxxx npm run build`).
+
+## Archivos fuente
+`docs/originals/` guarda las fotos y el logo originales en alta resolución, y `docs/info/` los PDFs de referencia de cada servicio.
+No se publican en el sitio: las versiones optimizadas (webp) están en `public/images/` y el texto de los servicios en `src/data/services.js`.

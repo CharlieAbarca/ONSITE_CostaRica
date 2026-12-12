@@ -3,6 +3,7 @@ import '../styles/global.css';
 import T from '../components/T.astro';
 import Icon from '../components/Icon.astro';
 import { nav, contact } from '../data/site.js';
+import { serviceList } from '../data/services.js';
 
 const {
   titleEn = 'ONSITE Costa Rica',
@@ -43,7 +44,8 @@ const schema = {
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
   <meta name="theme-color" content="#0b2545" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ONSITE Costa Rica" />
   <meta property="og:title" content={fullTitle} />
@@ -53,7 +55,7 @@ const schema = {
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;500;600;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet" />
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   <script is:inline>
     (function () {
@@ -71,14 +73,24 @@ const schema = {
   <header class="site-header" id="site-header">
     <div class="wrap site-header__inner">
       <a href="/" class="logo" aria-label="ONSITE Costa Rica, home">
-        <span class="logo__name">ONSITE</span>
-        <span class="logo__sub">COSTA RICA</span>
+        <img class="logo__mark" src="/images/logo-mark.webp" alt="" width="60" height="40" />
+        <span class="logo__text"><span class="logo__name">ONSITE</span><span class="logo__sub">COSTA RICA</span></span>
       </a>
       <span class="site-header__divider" aria-hidden="true"></span>
 
       <nav class="main-nav" id="main-nav" aria-label="Main">
         <ul>
-          {nav.map((item) => (
+          {nav.map((item) => item.href === '/services' ? (
+            <li class="has-sub">
+              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} data-en={item.en} data-es={item.es} aria-haspopup="true">{item.en}</a>
+              <svg class="has-sub__caret" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+              <ul class="sub-menu">
+                {serviceList.map((sv) => (
+                  <li><a href={`/services/${sv.slug}`} aria-current={path === `/services/${sv.slug}` ? 'page' : undefined}><Icon name={sv.icon} size={18} /><span data-en={sv.en} data-es={sv.es}>{sv.en}</span></a></li>
+                ))}
+              </ul>
+            </li>
+          ) : (
             <li><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} data-en={item.en} data-es={item.es}>{item.en}</a></li>
           ))}
         </ul>
@@ -106,8 +118,8 @@ const schema = {
       <div class="site-footer__grid">
         <div class="site-footer__brand">
           <a href="/" class="logo logo--light" aria-label="ONSITE Costa Rica, home">
-            <span class="logo__name">ONSITE</span>
-            <span class="logo__sub">COSTA RICA</span>
+            <img class="logo__mark" src="/images/logo-mark-white.webp" alt="" width="60" height="40" />
+            <span class="logo__text"><span class="logo__name">ONSITE</span><span class="logo__sub">COSTA RICA</span></span>
           </a>
           <T as="p" en="Property management and vacation rentals in Jacó Beach since 2010. Someone is here, on the ground, taking care of the property when you cannot be." es="Administración de propiedades y alquileres vacacionales en Playa Jacó desde 2010. Alguien está aquí, en el lugar, cuidando la propiedad cuando tú no puedes." />
           <div class="socials">
@@ -201,41 +213,7 @@ const schema = {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    // Animaciones de entrada
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const items = document.querySelectorAll('.reveal');
-    if (reduce || !('IntersectionObserver' in window)) {
-      items.forEach((el) => el.classList.add('is-visible'));
-    } else {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
-        });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-      items.forEach((el) => io.observe(el));
-    }
-
-    // Contadores animados
-    const counters = document.querySelectorAll('[data-count]');
-    const run = (el) => {
-      const target = Number(el.dataset.count);
-      const fmt = (n) => (el.dataset.raw ? String(n) : n.toLocaleString('en-US'));
-      if (reduce) { el.textContent = fmt(target); return; }
-      const start = performance.now();
-      const dur = 1600;
-      const tick = (now) => {
-        const p = Math.min((now - start) / dur, 1);
-        const from = el.dataset.raw ? 1990 : 0;
-        el.textContent = fmt(Math.round(from + (target - from) * (1 - Math.pow(1 - p, 3))));
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    };
-    if ('IntersectionObserver' in window && !reduce) {
-      counters.forEach((el) => { el.textContent = el.dataset.raw ? '1990' : '0'; });
-      const co = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { run(e.target); co.unobserve(e.target); } }), { threshold: 0.5 });
-      counters.forEach((el) => co.observe(el));
-    }
 
     // Videos: no reproducir si el usuario prefiere menos movimiento
     if (reduce) document.querySelectorAll('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });

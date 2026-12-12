@@ -5,7 +5,7 @@ const dateEn = new Date(post.date + 'T12:00:00').toLocaleDateString('en-US', { m
 const dateEs = new Date(post.date + 'T12:00:00').toLocaleDateString('es-CR', { month: 'short', day: 'numeric', year: 'numeric' });
 ---
 <article class="post-card reveal" style={`--d:${delay}s`}>
-  <div class="post-card__img"><img src={`/images/properties/${post.img}.webp`} alt="" width="900" height="600" loading="lazy" /></div>
+  <div class="post-card__img"><img src={`/images/${post.img}.webp`} alt="" width="900" height="600" loading="lazy" /></div>
   <div class="post-card__body">
     <p class="post-card__meta"><T class="post-card__cat" en={post.catEn} es={post.catEs} /> · <time datetime={post.date} data-en={dateEn} data-es={dateEs}>{dateEn}</time></p>
     <h3><a href={`/blog/${post.slug}`} data-en={post.titleEn} data-es={post.titleEs}>{post.titleEn}</a></h3>
