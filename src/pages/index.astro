@@ -206,7 +206,7 @@ const highlights = [
     linear-gradient(90deg, rgba(255,255,255,.82) 0%, rgba(255,255,255,.6) 28%, rgba(255,255,255,.15) 50%, rgba(255,255,255,0) 62%); }
   .hero__inner { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; padding: clamp(40px, 7vh, 90px) 0 clamp(120px, 16vh, 170px); }
   .hero__title { max-width: 720px; margin: 6px 0 22px; font-size: clamp(2.6rem, 6.4vw, 5.1rem); line-height: 1.04; letter-spacing: -.025em; }
-  .hero__line { display: block; font-weight: 300; }
+  .hero__line { display: block; font-weight: 300; text-wrap: balance; }
   .hero__line--bold { font-weight: 700; }
   .hero__lead { max-width: 520px; font-size: clamp(1.05rem, 1.7vw, 1.25rem); color: #33475f; margin-bottom: 36px; }
 
@@ -255,7 +255,7 @@ const highlights = [
   .about__media { position: relative; }
   .about__media img { width: 100%; aspect-ratio: 16 / 11; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
   .about__badge { position: absolute; right: -20px; bottom: -28px; display: flex; align-items: center; gap: 14px; max-width: 280px; padding: 18px 22px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); font-size: .88rem; color: var(--muted); animation: float 6s ease-in-out infinite; }
-  .about__badge strong { font: 300 2.6rem/1 var(--font-display); color: var(--celeste-deep); }
+  .about__badge strong { font: 300 2.6rem/1 var(--font-heading); color: var(--celeste-deep); }
   @keyframes float { 50% { transform: translateY(-10px); } }
   .about .section-head { margin-bottom: 28px; }
   .checks { list-style: none; display: grid; gap: 12px; margin-bottom: 30px; }
@@ -338,7 +338,7 @@ const highlights = [
   .review:hover { transform: translateY(-4px); }
   .review__stars { color: #f2b632; letter-spacing: 3px; margin-bottom: 14px; }
   .review blockquote { margin: 0 0 22px; flex: 1; }
-  .review__title { font: 600 1.05rem var(--font-display); color: var(--navy); margin-bottom: 8px; }
+  .review__title { font: 600 1.05rem var(--font-heading); color: var(--navy); margin-bottom: 8px; }
   .review blockquote p:not(.review__title) { margin: 0; color: #33475f; font-size: .95rem; line-height: 1.7; }
   .review figcaption { display: grid; padding-top: 16px; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
   .review figcaption strong { font: 600 1rem var(--font-display); color: var(--navy); }
