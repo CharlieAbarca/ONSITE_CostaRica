@@ -4,7 +4,6 @@ import Icon from './Icon.astro';
 const { plan, delay = 0, compact = false } = Astro.props;
 ---
 <article class:list={['plan', 'reveal', { 'plan--featured': plan.featured, 'plan--compact': compact }]} style={`--d:${delay}s`} id={compact ? undefined : plan.id}>
-  {plan.featured && <T class="plan__badge" en="Most requested" es="Más solicitado" />}
   <span class="plan__icon"><Icon name={plan.icon} size={26} /></span>
   <T as="h3" en={plan.en} es={plan.es} />
   <T as="p" class="plan__for" en={plan.forEn} es={plan.forEs} />
@@ -17,7 +16,7 @@ const { plan, delay = 0, compact = false } = Astro.props;
   )}
   <div class="plan__foot">
     {!compact && <p class="plan__price"><T en="Fee" es="Tarifa" />: <T as="strong" en="tailored proposal" es="propuesta a la medida" /></p>}
-    <a class:list={['btn', plan.featured ? 'btn--primary' : 'btn--outline', { 'btn--block': !compact }]} href={`/contact?need=${plan.id}#proposal`}>
+    <a class:list={['btn', plan.featured ? 'btn--primary' : 'btn--outline', { 'btn--block': !compact }]} href={`/contact?need=${plan.need}#proposal`}>
       <T en="Request a Proposal" es="Solicitar propuesta" /><span class="btn__arrow" aria-hidden="true">→</span>
     </a>
   </div>

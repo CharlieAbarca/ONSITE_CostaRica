@@ -28,7 +28,8 @@ const schema = {
   email: contact.email,
   image: new URL('/images/og.jpg', site).href,
   address: { '@type': 'PostalAddress', addressLocality: 'Jacó', addressRegion: 'Puntarenas', addressCountry: 'CR' },
-  areaServed: 'Jacó, Costa Rica',
+  foundingDate: '2010',
+  areaServed: ['Jacó', 'Playa Hermosa', 'Herradura'],
   openingHours: 'Mo-Su 09:00-17:00',
   sameAs: [contact.facebook, contact.youtube],
 };
@@ -108,7 +109,7 @@ const schema = {
             <span class="logo__name">ONSITE</span>
             <span class="logo__sub">COSTA RICA</span>
           </a>
-          <T as="p" en="Property management for vacation rentals, second homes and condo communities in Jacó Beach. We’re here, taking care when you can’t be." es="Administración de alquileres vacacionales, segundas viviendas y condominios en Playa Jacó. Estamos aquí, cuidando cuando tú no puedes." />
+          <T as="p" en="Property management and vacation rentals in Jacó Beach since 2010. Someone is here, on the ground, taking care of the property when you cannot be." es="Administración de propiedades y alquileres vacacionales en Playa Jacó desde 2010. Alguien está aquí, en el lugar, cuidando la propiedad cuando tú no puedes." />
           <div class="socials">
             <a href={contact.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M14 8h2V5h-2.5C11.5 5 10.5 6.2 10.5 8v2H8v3h2.5v7h3v-7H16l.5-3h-3V8.5c0-.3.2-.5.5-.5z"/></svg>
@@ -216,21 +217,22 @@ const schema = {
 
     // Contadores animados
     const counters = document.querySelectorAll('[data-count]');
-    const fmt = (n) => n.toLocaleString('en-US');
     const run = (el) => {
       const target = Number(el.dataset.count);
+      const fmt = (n) => (el.dataset.raw ? String(n) : n.toLocaleString('en-US'));
       if (reduce) { el.textContent = fmt(target); return; }
       const start = performance.now();
       const dur = 1600;
       const tick = (now) => {
         const p = Math.min((now - start) / dur, 1);
-        el.textContent = fmt(Math.round(target * (1 - Math.pow(1 - p, 3))));
+        const from = el.dataset.raw ? 1990 : 0;
+        el.textContent = fmt(Math.round(from + (target - from) * (1 - Math.pow(1 - p, 3))));
         if (p < 1) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
     };
     if ('IntersectionObserver' in window && !reduce) {
-      counters.forEach((el) => { el.textContent = '0'; });
+      counters.forEach((el) => { el.textContent = el.dataset.raw ? '1990' : '0'; });
       const co = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { run(e.target); co.unobserve(e.target); } }), { threshold: 0.5 });
       counters.forEach((el) => co.observe(el));
     }

@@ -8,29 +8,63 @@ import ProposalCta from '../components/ProposalCta.astro';
 import { stats } from '../data/site.js';
 
 const values = [
-  { icon: 'eye', en: 'Transparency', es: 'Transparencia', dEn: 'Clear numbers every month. You always know where every colón goes.', dEs: 'Números claros cada mes. Siempre sabes a dónde va cada colón.' },
-  { icon: 'shield', en: 'Care', es: 'Cuidado', dEn: 'We look after your property as if it were our own home.', dEs: 'Cuidamos tu propiedad como si fuera nuestra casa.' },
-  { icon: 'clock', en: 'Responsiveness', es: 'Rapidez', dEn: 'Guests and owners get answers fast, every day of the week.', dEs: 'Huéspedes y propietarios reciben respuesta rápida, todos los días.' },
-  { icon: 'leaf', en: 'Local roots', es: 'Raíces locales', dEn: 'Two decades in Jacó, with trusted local staff and suppliers.', dEs: 'Dos décadas en Jacó, con personal y proveedores locales de confianza.' },
+  { icon: 'users', en: 'Bilingual team', es: 'Equipo bilingüe', dEn: 'English and Spanish across owners, guests, staff and suppliers.', dEs: 'Inglés y español con propietarios, huéspedes, personal y proveedores.' },
+  { icon: 'pin', en: 'On-site, not remote', es: 'En sitio, no a distancia', dEn: 'An office and crew based in Jacó Beach, not a call centre abroad.', dEs: 'Una oficina y un equipo en Playa Jacó, no un centro de llamadas en el extranjero.' },
+  { icon: 'chart', en: 'Transparent books', es: 'Cuentas transparentes', dEn: 'Monthly statements with income, expenses and receipts.', dEs: 'Estados mensuales con ingresos, gastos y comprobantes.' },
+  { icon: 'phone', en: 'Reachable', es: 'Siempre localizables', dEn: 'A phone number that answers, seven days a week.', dEs: 'Un teléfono que contesta, los siete días de la semana.' },
+];
+
+const story = [
+  { en: 'How we started', es: 'Cómo empezamos', p: [
+    ['We began managing vacation rentals in Jacó in 2010, when a handful of owners in the centre of town needed someone local to handle guests, keys, cleaning and repairs. Word travelled the way it does in a beach town, and the work grew from single condos to full buildings.',
+     'Empezamos a administrar alquileres vacacionales en Jacó en 2010, cuando un grupo de propietarios del centro necesitaba a alguien local que se encargara de huéspedes, llaves, limpieza y reparaciones. La voz corrió como corre en un pueblo de playa, y el trabajo pasó de condominios individuales a edificios completos.'],
+    ['Since then we have managed Monte Carlo Vacation Rentals, La Flor Vacation Rentals and Sunset Boulevard Condominiums, and today we look after individual condos, houses and homeowner associations across the central Pacific coast.',
+     'Desde entonces hemos administrado Monte Carlo Vacation Rentals, La Flor Vacation Rentals y Sunset Boulevard Condominiums, y hoy cuidamos condominios, casas y asociaciones de propietarios en todo el Pacífico Central.'],
+  ] },
+  { en: 'What makes a local manager different', es: 'Qué hace diferente a un administrador local', p: [
+    ['Coastal properties age quickly. Salt air corrodes fittings, humidity finds every seal, and the rainy season tests every roof. A manager who is not physically here discovers these things late, and late is expensive.',
+     'Las propiedades de costa envejecen rápido. La brisa salina corroe los accesorios, la humedad encuentra cada junta y la temporada lluviosa pone a prueba cada techo. Un administrador que no está aquí descubre estas cosas tarde, y tarde sale caro.'],
+    ['Because our office is in Jacó, a technician can be at your door the same day. We see the property between guests, not only on a video call, and we know which suppliers actually turn up.',
+     'Como nuestra oficina está en Jacó, un técnico puede estar en tu puerta el mismo día. Vemos la propiedad entre huéspedes, no solo en una videollamada, y sabemos qué proveedores sí cumplen.'],
+  ] },
+  { en: 'More than rentals', es: 'Más que alquileres', p: [
+    ['Alongside vacation rental management we handle maintenance, housekeeping, professional accounting and HOA administration, and we support owners with real estate questions when they are buying, selling or renovating.',
+     'Además de administrar alquileres vacacionales, nos encargamos de mantenimiento, limpieza, contabilidad profesional y administración de condominios (HOA), y apoyamos a los propietarios con consultas de bienes raíces cuando compran, venden o remodelan.'],
+    ['That range matters because a property is one asset, not four separate services. One team that sees the bookings, the cleaning, the repairs and the books can catch a problem before it becomes an invoice.',
+     'Esa variedad importa porque una propiedad es un solo activo, no cuatro servicios separados. Un mismo equipo que ve las reservas, la limpieza, las reparaciones y las cuentas puede detectar un problema antes de que se convierta en una factura.'],
+  ] },
+];
+
+const faqs = [
+  { qEn: 'How long has Onsite Costa Rica been operating?', qEs: '¿Desde cuándo opera Onsite Costa Rica?',
+    aEn: 'We have been managing properties in Jacó since 2010.', aEs: 'Administramos propiedades en Jacó desde 2010.' },
+  { qEn: 'Do you only manage vacation rentals?', qEs: '¿Solo administran alquileres vacacionales?',
+    aEn: 'No. We also handle maintenance, housekeeping, professional accounting and HOA administration, and support owners with real estate questions when buying, selling or renovating.',
+    aEs: 'No. También nos encargamos de mantenimiento, limpieza, contabilidad profesional y administración de condominios (HOA), y apoyamos a los propietarios cuando compran, venden o remodelan.' },
+  { qEn: 'Where is your office?', qEs: '¿Dónde está su oficina?',
+    aEn: 'Our office and crew are based in Jacó Beach, Puntarenas, Costa Rica. We are open Monday to Sunday, 9:00 am to 5:00 pm.',
+    aEs: 'Nuestra oficina y nuestro equipo están en Playa Jacó, Puntarenas, Costa Rica. Atendemos de lunes a domingo, de 9:00 am a 5:00 pm.' },
 ];
 ---
-<Layout titleEn="About us" titleEs="Nosotros" description="ONSITE Costa Rica has managed vacation rentals, condos and HOAs in Jacó Beach for 20 years. Meet the local team behind your property.">
-  <PageHero kickerEn="About" kickerEs="Nosotros" titleEn="A local team that treats your property like home" titleEs="Un equipo local que cuida tu propiedad como su casa"
-    leadEn="For 20 years we have helped owners in Jacó earn more from their properties and worry less about them."
-    leadEs="Durante 20 años hemos ayudado a propietarios en Jacó a ganar más con sus propiedades y preocuparse menos." />
+<Layout titleEn="About us" titleEs="Nosotros" description="Onsite Costa Rica: a local property management team in Jacó Beach since 2010. Vacation rentals, maintenance, housekeeping, accounting and HOA administration.">
+  <PageHero kickerEn="About us" kickerEs="Nosotros" titleEn="A local team in Jacó Beach since 2010" titleEs="Un equipo local en Playa Jacó desde 2010"
+    leadEn="Onsite Costa Rica was built on a simple promise: someone is here, on the ground, taking care of the property when the owner cannot be."
+    leadEs="Onsite Costa Rica nació de una promesa sencilla: alguien está aquí, en el lugar, cuidando la propiedad cuando el propietario no puede." />
 
   <section class="section">
     <div class="wrap story">
-      <div>
-        <SectionHead kickerEn="Our story" kickerEs="Nuestra historia" titleEn="Born in Jacó, built on trust" titleEs="Nacimos en Jacó, crecimos con confianza" />
-        <div class="reveal" style="--d:.12s">
-          <T as="p" en="ONSITE Costa Rica was born in Jacó with a simple idea: property owners deserve someone they can trust on the ground. For two decades, owners have trusted us with their keys and their guests keep coming back. Today we manage vacation rentals, second homes and full condo communities in Jacó and its surroundings." es="ONSITE Costa Rica nació en Jacó con una idea sencilla: los propietarios merecen a alguien de confianza en el lugar. Durante dos décadas los propietarios nos han confiado sus llaves y sus huéspedes siguen regresando. Hoy administramos alquileres vacacionales, segundas viviendas y comunidades completas de condominios en Jacó y alrededores." />
-          <T as="p" en="Most of our owners live abroad. That is why we built a service around one simple promise: you should always know what is happening with your property, without having to be here." es="La mayoría de nuestros propietarios vive en el extranjero. Por eso construimos un servicio alrededor de una promesa sencilla: siempre debes saber qué pasa con tu propiedad, sin tener que estar aquí." />
-        </div>
+      <div class="story__text">
+        {story.map((b, i) => (
+          <div class="story__block reveal" style={`--d:${i * 0.06}s`}>
+            <p class="eyebrow"><span>{String(i + 1).padStart(2, '0')}</span></p>
+            <T as="h2" class="story__title" en={b.en} es={b.es} />
+            {b.p.map(([en, es]) => <T as="p" en={en} es={es} />)}
+          </div>
+        ))}
       </div>
       <div class="story__media reveal reveal--zoom">
-        <img src="/images/properties/monte-carlo.webp" alt="Monte Carlo condos and pool in Jacó, managed by ONSITE" width="900" height="806" loading="lazy" />
-        <img src="/images/sunset.webp" alt="" width="1280" height="720" loading="lazy" />
+        <img src="/images/properties/monte-carlo.webp" alt="Monte Carlo Vacation Rentals in Jacó, managed by Onsite Costa Rica" width="900" height="806" loading="lazy" />
+        <img src="/images/properties/sunset-boulevard.webp" alt="Sunset Boulevard Condominiums in Jacó" width="900" height="815" loading="lazy" />
       </div>
     </div>
   </section>
@@ -39,7 +73,7 @@ const values = [
     <div class="wrap">
       <div class="stats reveal">
         {stats.map((s) => (
-          <div><strong><span data-count={s.value}>{s.value.toLocaleString('en-US')}</span>{s.suffix}</strong><T en={s.en} es={s.es} /></div>
+          <div><strong><span data-count={s.value} data-raw={s.raw ? '1' : undefined}>{s.raw ? s.value : s.value.toLocaleString('en-US')}</span>{s.suffix}</strong><T en={s.en} es={s.es} /></div>
         ))}
       </div>
     </div>
@@ -47,7 +81,7 @@ const values = [
 
   <section class="section">
     <div class="wrap">
-      <SectionHead center kickerEn="Our values" kickerEs="Nuestros valores" titleEn="What you can expect from us" titleEs="Lo que puedes esperar de nosotros" />
+      <SectionHead center kickerEn="Why owners choose us" kickerEs="Por qué nos eligen" titleEn="What you can expect from us" titleEs="Lo que puedes esperar de nosotros" />
       <div class="grid grid-4">
         {values.map((v, i) => (
           <article class="card reveal" style={`--d:${i * 0.08}s`}>
@@ -60,18 +94,18 @@ const values = [
     </div>
   </section>
 
-  <section class="section section--tint">
-    <div class="wrap mission">
-      <div class="mission__card reveal">
-        <Icon name="trend" size={30} />
-        <T as="h3" en="Mission" es="Misión" />
-        <T as="p" en="Protect and grow the value of every property we manage, with honest service that gives owners peace of mind and guests a stay they want to repeat." es="Proteger y aumentar el valor de cada propiedad que administramos, con un servicio honesto que da tranquilidad a los propietarios y una estadía que los huéspedes quieren repetir." />
+  <section class="section section--sky">
+    <div class="wrap">
+      <SectionHead center kickerEn="FAQ" kickerEs="Preguntas frecuentes" titleEn="Common questions" titleEs="Preguntas frecuentes" />
+      <div class="faq">
+        {faqs.map((f, i) => (
+          <details class="reveal" style={`--d:${i * 0.06}s`} open={i === 0}>
+            <summary><T en={f.qEn} es={f.qEs} /></summary>
+            <T as="p" en={f.aEn} es={f.aEs} />
+          </details>
+        ))}
       </div>
-      <div class="mission__card reveal" style="--d:.1s">
-        <Icon name="globe" size={30} />
-        <T as="h3" en="Vision" es="Visión" />
-        <T as="p" en="To be the most trusted property management company on Costa Rica’s Central Pacific coast." es="Ser la empresa de administración de propiedades más confiable del Pacífico Central de Costa Rica." />
-      </div>
+      <p class="center-link reveal"><a class="link-arrow" href="/plans"><T en="See management plans" es="Ver planes de administración" /><span aria-hidden="true">→</span></a></p>
     </div>
   </section>
 
@@ -79,19 +113,16 @@ const values = [
 </Layout>
 
 <style>
-  .story { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(40px, 6vw, 90px); align-items: center; }
-  .story p { color: var(--muted); font-size: 1.05rem; }
-  .story__media { position: relative; padding: 0 0 80px 60px; }
+  .story { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(40px, 6vw, 90px); align-items: start; }
+  .story__text { display: grid; gap: 48px; }
+  .story__block .eyebrow { margin-bottom: 10px; color: var(--blue); }
+  .story__title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 500; }
+  .story p:not(.eyebrow) { color: var(--muted); font-size: 1.05rem; }
+  .story__media { position: sticky; top: calc(var(--header-h) + 32px); padding: 0 0 90px 60px; }
   .story__media img { border-radius: var(--radius-lg); object-fit: cover; box-shadow: var(--shadow-lg); }
-  .story__media img:first-child { width: 100%; aspect-ratio: 4 / 3.4; }
-  .story__media img:last-child { position: absolute; left: 0; bottom: 0; width: 52%; aspect-ratio: 4 / 3; border: 6px solid #fff; animation: float 7s ease-in-out infinite; }
+  .story__media img:first-child { width: 100%; aspect-ratio: 4 / 3.6; }
+  .story__media img:last-child { position: absolute; left: 0; bottom: 0; width: 50%; aspect-ratio: 1; border: 6px solid #fff; animation: float 7s ease-in-out infinite; }
   @keyframes float { 50% { transform: translateY(-10px); } }
-  .mission { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .mission__card { padding: 44px 40px; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--line); color: var(--blue); }
-  .mission__card:last-child { background: linear-gradient(150deg, var(--navy), var(--navy-2)); color: var(--sky-300); border: 0; }
-  .mission__card:last-child h3 { color: #fff; }
-  .mission__card:last-child p { color: rgba(255,255,255,.8); }
-  .mission__card h3 { font-size: 1.6rem; margin: 18px 0 10px; }
-  .mission__card p { color: var(--muted); margin: 0; font-size: 1.05rem; }
-  @media (max-width: 900px) { .story, .mission { grid-template-columns: 1fr; } .story__media { padding-left: 30px; } }
+  .center-link { text-align: center; margin: 40px 0 0; }
+  @media (max-width: 900px) { .story { grid-template-columns: 1fr; } .story__media { position: relative; top: 0; padding-left: 30px; } }
 </style>

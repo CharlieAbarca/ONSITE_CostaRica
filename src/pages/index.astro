@@ -87,8 +87,8 @@ const highlights = [
       <div class="about__media reveal reveal--zoom">
         <img src="/images/owner-remote.webp" alt="Property owner checking her rental from the beach on a laptop" width="1400" height="933" loading="lazy" />
         <div class="about__badge">
-          <strong>20</strong>
-          <T en="years caring for properties in Jacó" es="años cuidando propiedades en Jacó" />
+          <T en="Caring for properties in Jacó since" es="Cuidando propiedades en Jacó desde" />
+          <strong>2010</strong>
         </div>
       </div>
       <div>
@@ -97,16 +97,16 @@ const highlights = [
           leadEn="Managing a property from far away shouldn’t feel like a second job. We take the late-night calls, the repairs and the paperwork off your plate, so your investment works for you."
           leadEs="Administrar una propiedad a la distancia no debería ser un segundo trabajo. Nos encargamos de las llamadas de madrugada, las reparaciones y el papeleo, para que tu inversión trabaje para ti." />
         <ul class="checks reveal" style="--d:.18s">
-          <li><T en="Bilingual team based in Jacó" es="Equipo bilingüe con base en Jacó" /></li>
-          <li><T en="One contact for everything" es="Un solo contacto para todo" /></li>
-          <li><T en="Transparent monthly statements" es="Estados de cuenta mensuales transparentes" /></li>
+          <li><T en="Bilingual team, office in Jacó since 2010" es="Equipo bilingüe, oficina en Jacó desde 2010" /></li>
+          <li><T en="A named contact who knows your property" es="Un contacto asignado que conoce tu propiedad" /></li>
+          <li><T en="Monthly statements with income, expenses and receipts" es="Estados mensuales con ingresos, gastos y comprobantes" /></li>
         </ul>
         <a class="link-arrow reveal" style="--d:.24s" href="/about"><T en="Meet ONSITE" es="Conoce ONSITE" /><span aria-hidden="true">→</span></a>
       </div>
     </div>
     <div class="wrap stats about__stats reveal">
       {stats.map((s) => (
-        <div><strong><span data-count={s.value}>{s.value.toLocaleString('en-US')}</span>{s.suffix}</strong><T en={s.en} es={s.es} /></div>
+        <div><strong><span data-count={s.value} data-raw={s.raw ? '1' : undefined}>{s.raw ? s.value : s.value.toLocaleString('en-US')}</span>{s.suffix}</strong><T en={s.en} es={s.es} /></div>
       ))}
     </div>
   </section>
@@ -150,8 +150,8 @@ const highlights = [
   <section class="section section--sky">
     <div class="wrap">
       <SectionHead center kickerEn="Plans" kickerEs="Planes" titleEn="A plan for every kind of owner" titleEs="Un plan para cada tipo de propietario"
-        leadEn="Choose one or combine them into Full Management. Every proposal is tailored to your property."
-        leadEs="Elige uno o combínalos en Administración completa. Cada propuesta se adapta a tu propiedad." />
+        leadEn="Four ways to work with us. Most owners start with one and add another as the property’s needs become clear."
+        leadEs="Cuatro formas de trabajar con nosotros. La mayoría empieza con una y agrega otra cuando las necesidades de la propiedad se aclaran." />
       <div class="grid grid-4">
         {plans.map((p, i) => <PlanCard plan={p} compact delay={i * 0.08} />)}
       </div>
@@ -273,7 +273,7 @@ const highlights = [
   .about__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 88px); align-items: center; }
   .about__media { position: relative; }
   .about__media img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
-  .about__badge { position: absolute; right: -20px; bottom: -28px; display: flex; align-items: center; gap: 14px; max-width: 250px; padding: 18px 22px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); font-size: .88rem; color: var(--muted); animation: float 6s ease-in-out infinite; }
+  .about__badge { position: absolute; right: -20px; bottom: -28px; display: flex; align-items: center; gap: 14px; max-width: 280px; padding: 18px 22px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); font-size: .88rem; color: var(--muted); animation: float 6s ease-in-out infinite; }
   .about__badge strong { font: 300 2.6rem/1 var(--font-display); color: var(--blue); }
   @keyframes float { 50% { transform: translateY(-10px); } }
   .about .section-head { margin-bottom: 28px; }
