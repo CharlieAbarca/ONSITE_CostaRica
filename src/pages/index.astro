@@ -13,7 +13,11 @@ const highlights = [
   { icon: 'chart', en: 'Clear reporting', es: 'Reportes claros', dEn: 'Monthly owner statements', dEs: 'Estados de cuenta mensuales' },
 ];
 ---
-<Layout>
+<Layout
+  seoTitleEn="Property Management in Costa Rica | Jacó Condos & Hotels | ONSITE"
+  seoTitleEs="Administración de Propiedades en Costa Rica | Jacó | ONSITE"
+  description="Property management in Costa Rica since 2010. Vacation rental and Airbnb management, condos, hotels, HOAs, maintenance and accounting in Jacó and the Pacific beaches, for local and foreign owners."
+  descriptionEs="Administración de propiedades en Costa Rica desde 2010. Alquiler vacacional y Airbnb, condominios, hoteles, HOA, mantenimiento y contabilidad en Jacó y las playas del Pacífico, para propietarios locales y extranjeros.">
   <!-- PORTADA -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero__media" aria-hidden="true">
@@ -30,8 +34,8 @@ const highlights = [
         <T class="hero__line hero__line--bold reveal" en="Jacó, Costa Rica" es="Jacó, Costa Rica" style="--d:.16s" />
       </h1>
       <T as="p" class="hero__lead reveal" style="--d:.24s"
-        en="Vacation rentals, second homes and condo communities managed by a local team that treats your investment like its own."
-        es="Alquileres vacacionales, segundas viviendas y condominios administrados por un equipo local que cuida tu inversión como propia." />
+        en="Condos, hotels, vacation rentals and second homes on Costa Rica’s Pacific beaches, managed by a local team for owners in Costa Rica and abroad."
+        es="Condominios, hoteles, alquileres vacacionales y segundas viviendas en las playas del Pacífico, administrados por un equipo local para propietarios en Costa Rica y el extranjero." />
 
       <form class="quick reveal" style="--d:.32s" action="/contact#proposal" method="get" aria-label="Quick proposal">
         <label class="quick__field">
@@ -312,6 +316,7 @@ const highlights = [
   .services-home__intro { padding: 36px; background: rgba(255,255,255,.88); border-radius: var(--radius); backdrop-filter: blur(4px); }
   .services-home__intro :global(.section-head) { margin-bottom: 26px; }
   .services-home__cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .services-home__cards > .svc:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .svc { display: flex; align-items: flex-start; gap: 14px; padding: 18px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); box-shadow: var(--shadow-sm); transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s; }
   .svc:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--sky-300); }
   .svc__icon { display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; border-radius: 4px; background: var(--celeste-bg); color: var(--celeste-deep); transition: background .3s, color .3s; }

@@ -11,10 +11,16 @@ export function getStaticPaths() {
 
 const { post } = Astro.props;
 const others = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
+const postSchema = {
+  '@type': 'BlogPosting', headline: post.titleEn, description: post.excerptEn, datePublished: post.date, dateModified: post.date,
+  image: `https://onsite-costarica.com/images/${post.img}.webp`, inLanguage: 'en',
+  mainEntityOfPage: `https://onsite-costarica.com/blog/${post.slug}`,
+  author: { '@id': 'https://onsite-costarica.com/#business' }, publisher: { '@id': 'https://onsite-costarica.com/#business' },
+};
 const dateEn = new Date(post.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 const dateEs = new Date(post.date + 'T12:00:00').toLocaleDateString('es-CR', { month: 'long', day: 'numeric', year: 'numeric' });
 ---
-<Layout titleEn={post.titleEn} titleEs={post.titleEs} description={post.excerptEn}>
+<Layout titleEn={post.titleEn} titleEs={post.titleEs} description={post.excerptEn} descriptionEs={post.excerptEs} schema={[postSchema]}>
   <article>
     <header class="post-head">
       <div class="wrap post-head__inner">

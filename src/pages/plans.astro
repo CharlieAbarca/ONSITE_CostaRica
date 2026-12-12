@@ -14,8 +14,14 @@ const terms = [
   { icon: 'doc', en: 'Written, itemised proposal', es: 'Propuesta escrita y detallada' },
   { icon: 'sparkle', en: 'Change plans anytime', es: 'Cambia de plan cuando quieras' },
 ];
+const faqSchema = { '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.qEn, acceptedAnswer: { '@type': 'Answer', text: f.aEn } })) };
 ---
-<Layout titleEn="Management plans" titleEs="Planes de administración" description="Four property management plans in Jacó: full rental management, home watch and maintenance, accounting and administration, and HOA administration. Written, itemised proposals.">
+<Layout titleEn="Management plans" titleEs="Planes de administración"
+  seoTitleEn="Property Management Plans in Jacó, Costa Rica | ONSITE"
+  seoTitleEs="Planes de Administración de Propiedades en Jacó, Costa Rica | ONSITE"
+  description="Four property management plans for owners in Costa Rica: full rental management, home watch and maintenance, accounting and administration, and HOA administration. Free written proposal."
+  descriptionEs="Cuatro planes de administración para propietarios en Costa Rica: gestión completa de alquiler, cuidado y mantenimiento, contabilidad y administración, y administración de HOA. Propuesta escrita gratis."
+  schema={[faqSchema]}>
   <PageHero kickerEn="Plans" kickerEs="Planes" titleEn="Management plans built around the property" titleEs="Planes de administración pensados para cada propiedad"
     leadEn="Four ways to work with us. Most owners start with one and add another as the property’s needs become clear."
     leadEs="Cuatro formas de trabajar con nosotros. La mayoría empieza con una y agrega otra cuando las necesidades de la propiedad se aclaran.">

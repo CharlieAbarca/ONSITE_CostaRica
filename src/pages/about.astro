@@ -37,8 +37,14 @@ const faqs = [
     aEn: 'Our office and crew are based in Jacó Beach, Puntarenas, Costa Rica. We are open Monday to Sunday, 9:00 am to 5:00 pm.',
     aEs: 'Nuestra oficina y nuestro equipo están en Playa Jacó, Puntarenas, Costa Rica. Atendemos de lunes a domingo, de 9:00 am a 5:00 pm.' },
 ];
+const faqSchema = { '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.qEn, acceptedAnswer: { '@type': 'Answer', text: f.aEn } })) };
 ---
-<Layout titleEn="About us" titleEs="Nosotros" description="Onsite Costa Rica: a local property management team in Jacó Beach since 2010. Vacation rentals, maintenance, housekeeping, accounting and HOA administration.">
+<Layout titleEn="About us" titleEs="Nosotros"
+  seoTitleEn="About ONSITE | Property Managers in Jacó, Costa Rica since 2010"
+  seoTitleEs="Nosotros | Administradores de Propiedades en Jacó desde 2010"
+  description="ONSITE Costa Rica is a bilingual property management company based in Jacó Beach since 2010, caring for condos, hotels, vacation rentals and second homes for local and foreign owners."
+  descriptionEs="ONSITE Costa Rica es una empresa bilingüe de administración de propiedades en Playa Jacó desde 2010: condominios, hoteles, alquileres vacacionales y segundas viviendas de propietarios locales y extranjeros."
+  schema={[faqSchema]}>
   <PageHero kickerEn="About us" kickerEs="Nosotros" titleEn="A local team in Jacó Beach since 2010" titleEs="Un equipo local en Playa Jacó desde 2010"
     leadEn="Onsite Costa Rica was built on a simple promise: someone is here, on the ground, taking care of the property when the owner cannot be."
     leadEs="Onsite Costa Rica nació de una promesa sencilla: alguien está aquí, en el lugar, cuidando la propiedad cuando el propietario no puede." />

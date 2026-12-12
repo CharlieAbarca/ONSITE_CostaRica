@@ -16,7 +16,11 @@ const extras = [
   ['Emergency response', 'Respuesta a emergencias'],
 ];
 ---
-<Layout titleEn="Services" titleEs="Servicios" description="Property management, vacation rental and Airbnb management, condo and HOA administration, maintenance, housekeeping and accounting in Jacó, Costa Rica.">
+<Layout titleEn="Services" titleEs="Servicios"
+  seoTitleEn="Property Management Services in Costa Rica | ONSITE"
+  seoTitleEs="Servicios de Administración de Propiedades | ONSITE Costa Rica"
+  description="Full property management services in Jacó and Costa Rica's Pacific beaches: vacation rental and Airbnb management, hotel and condo management, HOA administration, maintenance, housekeeping and accounting."
+  descriptionEs="Servicios completos de administración de propiedades en Jacó y las playas del Pacífico de Costa Rica: alquiler vacacional y Airbnb, hoteles y condominios, HOA, mantenimiento, limpieza y contabilidad.">
   <PageHero kickerEn="Services" kickerEs="Servicios" titleEn="Full-service property management" titleEs="Administración de propiedades integral"
     leadEn="From the first booking to the monthly statement, we handle every detail so your property earns more and you worry less."
     leadEs="Desde la primera reserva hasta el estado de cuenta mensual, nos encargamos de cada detalle para que tu propiedad genere más y tú te preocupes menos." />
@@ -24,7 +28,7 @@ const extras = [
   <section class="section">
     <div class="wrap">
       <SectionHead center kickerEn="What we do" kickerEs="Lo que hacemos" titleEn="One team for every need" titleEs="Un equipo para cada necesidad" />
-      <div class="grid grid-4">
+      <div class="grid grid-3">
         {serviceList.map((s, i) => (
           <a class="card svc-card" href={`/services/${s.slug}`}>
             <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>

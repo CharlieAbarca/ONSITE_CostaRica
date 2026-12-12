@@ -8,32 +8,70 @@ import { serviceList } from '../data/services.js';
 const {
   titleEn = 'ONSITE Costa Rica',
   titleEs = titleEn,
-  description = 'ONSITE Costa Rica: property management for vacation rentals, condos, second homes and HOAs in Jacó Beach, Costa Rica. Request a free proposal.',
+  seoTitleEn,
+  seoTitleEs,
+  description = 'Property management in Costa Rica for condos, hotels, vacation rentals and second homes. Local team in Jacó Beach since 2010, serving local and foreign owners on the Pacific coast.',
+  descriptionEs = 'Administración de propiedades en Costa Rica para condominios, hoteles, alquileres vacacionales y segundas viviendas. Equipo local en Playa Jacó desde 2010, para propietarios locales y extranjeros en el Pacífico.',
+  schema = [],
+  noindex = false,
 } = Astro.props;
 
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
 const isActive = (href) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
 const site = Astro.site ?? new URL('https://onsite-costarica.com');
-const canonical = new URL(Astro.url.pathname, site).href;
-const fullTitle = titleEn === 'ONSITE Costa Rica' ? 'ONSITE Costa Rica · Property Management in Jacó' : `${titleEn} · ONSITE Costa Rica`;
-const fullTitleEs = titleEs === 'ONSITE Costa Rica' ? 'ONSITE Costa Rica · Administración de propiedades en Jacó' : `${titleEs} · ONSITE Costa Rica`;
+const origin = site.origin;
+const canonical = origin + (path === '/' ? '/' : path);
+const canonicalEs = origin + (path === '/' ? '/es' : '/es' + path);
+const fullTitle = seoTitleEn ?? (titleEn === 'ONSITE Costa Rica' ? 'Property Management in Costa Rica · Jacó Beach | ONSITE Costa Rica' : `${titleEn} | ONSITE Costa Rica`);
+const fullTitleEs = seoTitleEs ?? (titleEs === 'ONSITE Costa Rica' ? 'Administración de Propiedades en Costa Rica · Playa Jacó | ONSITE' : `${titleEs} | ONSITE Costa Rica`);
+const ogImage = origin + '/images/og.jpg';
 const year = new Date().getFullYear();
 
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'RealEstateAgent',
+const org = {
+  '@type': ['RealEstateAgent', 'LocalBusiness'],
+  '@id': origin + '/#business',
   name: 'ONSITE Costa Rica',
-  description,
-  url: site.href,
-  telephone: contact.phoneDisplay,
+  alternateName: 'ONSITE Costa Rica Property Management',
+  description: 'Property management company in Jacó, Costa Rica, since 2010: vacation rental and Airbnb management, condo and HOA administration, hotel and boutique property management, maintenance, housekeeping and accounting for local and foreign owners on Costa Rica’s Pacific beaches.',
+  url: origin + '/',
+  logo: origin + '/favicon.png',
+  image: ogImage,
+  telephone: '+506-8820-3001',
   email: contact.email,
-  image: new URL('/images/og.jpg', site).href,
-  address: { '@type': 'PostalAddress', addressLocality: 'Jacó', addressRegion: 'Puntarenas', addressCountry: 'CR' },
   foundingDate: '2010',
-  areaServed: ['Jacó', 'Playa Hermosa', 'Herradura'],
-  openingHours: 'Mo-Su 09:00-17:00',
+  address: { '@type': 'PostalAddress', addressLocality: 'Jacó', addressRegion: 'Puntarenas', postalCode: '61101', addressCountry: 'CR' },
+  geo: { '@type': 'GeoCoordinates', latitude: 9.6147, longitude: -84.6287 },
+  areaServed: [
+    { '@type': 'City', name: 'Jacó' }, { '@type': 'Place', name: 'Playa Hermosa, Garabito' }, { '@type': 'Place', name: 'Playa Herradura' },
+    { '@type': 'Place', name: 'Esterillos' }, { '@type': 'AdministrativeArea', name: 'Central Pacific, Costa Rica' }, { '@type': 'Country', name: 'Costa Rica' },
+  ],
+  knowsLanguage: ['en', 'es'],
+  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '09:00', closes: '17:00' }],
+  contactPoint: [{ '@type': 'ContactPoint', telephone: '+506-8820-3001', contactType: 'customer service', availableLanguage: ['English', 'Spanish'] }],
   sameAs: [contact.facebook, contact.youtube],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog', name: 'Property management services',
+    itemListElement: serviceList.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.en, url: `${origin}/services/${s.slug}` } })),
+  },
 };
+
+// Migas de pan a partir de la ruta
+const crumbs = [{ name: 'Home', url: origin + '/' }];
+if (path !== '/') {
+  const parts = path.split('/').filter(Boolean);
+  const labels = { services: 'Services', blog: 'Blog & Resources' };
+  parts.forEach((part, i) => {
+    const last = i === parts.length - 1;
+    crumbs.push({ name: last ? titleEn : labels[part] ?? titleEn, url: origin + '/' + parts.slice(0, i + 1).join('/') });
+  });
+}
+const graph = [
+  org,
+  { '@type': 'WebSite', '@id': origin + '/#website', url: origin + '/', name: 'ONSITE Costa Rica', inLanguage: ['en', 'es'], publisher: { '@id': origin + '/#business' } },
+  ...(path !== '/' && !noindex ? [{ '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })) }] : []),
+  ...schema,
+];
+const ldJson = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 ---
 <!doctype html>
 <html lang="en">
@@ -41,33 +79,60 @@ const schema = {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
-  <meta name="description" content={description} />
-  <link rel="canonical" href={canonical} />
+  <meta name="description" content={description} data-content-es={descriptionEs} />
+  {noindex && <meta name="robots" content="noindex" />}
+  {!noindex && <link rel="canonical" href={canonical} data-href-es={canonicalEs} />}
+  {!noindex && <link rel="alternate" hreflang="en" href={canonical} />}
+  {!noindex && <link rel="alternate" hreflang="es" href={canonicalEs} />}
+  {!noindex && <link rel="alternate" hreflang="x-default" href={canonical} />}
   <meta name="theme-color" content="#0b2545" />
+  <meta name="geo.region" content="CR-P" />
+  <meta name="geo.placename" content="Jacó, Puntarenas, Costa Rica" />
+  <meta name="geo.position" content="9.6147;-84.6287" />
+  <meta name="ICBM" content="9.6147, -84.6287" />
   <link rel="icon" href="/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="/favicon.png" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={path.startsWith('/blog/') ? 'article' : 'website'} />
   <meta property="og:site_name" content="ONSITE Costa Rica" />
-  <meta property="og:title" content={fullTitle} />
-  <meta property="og:description" content={description} />
-  <meta property="og:url" content={canonical} />
-  <meta property="og:image" content={new URL('/images/og.jpg', site).href} />
+  <meta property="og:locale" content="en_US" data-content-es="es_CR" />
+  <meta property="og:locale:alternate" content="es_CR" data-content-es="en_US" />
+  <meta property="og:title" content={fullTitle} data-content-es={fullTitleEs} />
+  <meta property="og:description" content={description} data-content-es={descriptionEs} />
+  <meta property="og:url" content={canonical} data-content-es={canonicalEs} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ONSITE Costa Rica, property management in Jacó Beach" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} data-content-es={fullTitleEs} />
+  <meta name="twitter:description" content={description} data-content-es={descriptionEs} />
+  <meta name="twitter:image" content={ogImage} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Red+Hat+Display:wght@400;500;600;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <script type="application/ld+json" set:html={ldJson} />
   <script is:inline>
     (function () {
-      var d = document.documentElement;
+      // El idioma lo define la URL (/es/... = español). Si el visitante eligió
+      // otro idioma antes (o su navegador está en español en su primera visita),
+      // lo llevamos a la versión equivalente.
+      var d = document.documentElement, p = location.pathname;
+      var isEs = p === '/es' || p.indexOf('/es/') === 0;
+      d.lang = isEs ? 'es' : 'en';
       d.classList.add('js');
       var saved = null;
       try { saved = localStorage.getItem('lang'); } catch (e) {}
-      d.lang = saved || ((navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en');
+      var want = saved || ((navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en');
+      if (!saved && isEs) want = 'es';
+      if (want === 'es' && !isEs && !/bot|crawl|spider|lighthouse/i.test(navigator.userAgent)) {
+        location.replace((p === '/' ? '/es' : '/es' + p) + location.search + location.hash);
+      } else if (want === 'en' && isEs && saved) {
+        location.replace((p.replace(/^\/es/, '') || '/') + location.search + location.hash);
+      }
     })();
   </script>
 </head>
-<body data-title-en={fullTitle} data-title-es={fullTitleEs}>
+<body>
   <a class="skip-link" href="#main"><T en="Skip to content" es="Saltar al contenido" /></a>
 
   <header class="site-header" id="site-header">
@@ -166,28 +231,16 @@ const schema = {
     <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
   </a>
 
-  <script is:inline>
-    // Idioma: aplica el texto guardado antes de mostrar la página
-    window.setLang = function (lang) {
-      var d = document.documentElement;
-      d.lang = lang;
-      document.querySelectorAll('[data-en]').forEach(function (el) { el.textContent = el.dataset[lang]; });
-      document.querySelectorAll('[data-ph-en]').forEach(function (el) { el.placeholder = el.dataset[lang === 'en' ? 'phEn' : 'phEs']; });
-      document.querySelectorAll('[data-al-en]').forEach(function (el) { el.setAttribute('aria-label', el.dataset[lang === 'en' ? 'alEn' : 'alEs']); });
-      var t = document.body.dataset[lang === 'en' ? 'titleEn' : 'titleEs'];
-      if (t) document.title = t;
-      try { localStorage.setItem('lang', lang); } catch (e) {}
-      document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
-    };
-    if (document.documentElement.lang !== 'en') window.setLang(document.documentElement.lang);
-  </script>
 
   <script>
     const root = document.documentElement;
 
     // Cambio de idioma
     document.getElementById('lang-toggle')?.addEventListener('click', () => {
-      window.setLang(root.lang === 'en' ? 'es' : 'en');
+      const toEs = root.lang !== 'es';
+      try { localStorage.setItem('lang', toEs ? 'es' : 'en'); } catch (e) {}
+      const p = location.pathname;
+      location.href = (toEs ? (p === '/' ? '/es' : '/es' + p) : (p.replace(/^\/es/, '') || '/')) + location.search + location.hash;
     });
 
     // Menú móvil

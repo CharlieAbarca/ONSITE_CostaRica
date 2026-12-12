@@ -250,4 +250,37 @@ export const serviceList = [
       ['Reserve planning', 'Plan de reservas', 'A timetable for the large replacements before they fail.', 'Un calendario para los grandes reemplazos antes de que fallen.'],
     ],
   },
+  {
+    slug: 'hotel-management', icon: 'key',
+    en: 'Hotel management', es: 'Administración de hoteles',
+    titleEn: 'Hotel and boutique hotel management in Costa Rica', titleEs: 'Administración de hoteles y hoteles boutique en Costa Rica',
+    leadEn: 'Small hotels, aparthotels and condo-hotels on the beach, run day to day by a local team: bookings, guests, staff, maintenance and the numbers.',
+    leadEs: 'Hoteles pequeños, aparthoteles y condo-hoteles de playa, operados día a día por un equipo local: reservas, huéspedes, personal, mantenimiento y números.',
+    sections: [
+      ['Operations for beach hotels', 'Operación para hoteles de playa', [
+        ['A beach hotel has the same needs as a rental property, multiplied: more rooms, more guests, more staff and more systems running at once. We coordinate reservations, front desk support, housekeeping, laundry and maintenance with the same team and the same standards we use across our rental properties in Jacó.',
+         'Un hotel de playa tiene las mismas necesidades que una propiedad de alquiler, multiplicadas: más habitaciones, más huéspedes, más personal y más sistemas funcionando a la vez. Coordinamos reservas, apoyo a recepción, limpieza, lavandería y mantenimiento con el mismo equipo y los mismos estándares que usamos en nuestras propiedades de alquiler en Jacó.'],
+        ['Rooms are listed on Booking.com, Expedia, Airbnb and VRBO with one calendar, so there are no double bookings and rates follow the season.',
+         'Las habitaciones se publican en Booking.com, Expedia, Airbnb y VRBO con un solo calendario, para evitar dobles reservas y que las tarifas sigan la temporada.'],
+      ]],
+      ['For owners in Costa Rica and abroad', 'Para propietarios en Costa Rica y el extranjero', [
+        ['Many hotel owners do not live at the property. You receive a monthly statement with occupancy, income, expenses and receipts, in English or Spanish, and a named contact who answers when a decision is needed.',
+         'Muchos dueños de hotel no viven en la propiedad. Recibes un estado mensual con ocupación, ingresos, gastos y comprobantes, en inglés o español, y un contacto asignado que responde cuando hace falta una decisión.'],
+        ['Payroll, suppliers, utilities and local obligations are paid on time and documented by the same team that keeps the books.',
+         'Planillas, proveedores, servicios y obligaciones locales se pagan a tiempo y con respaldo, por el mismo equipo que lleva la contabilidad.'],
+      ]],
+      ['Coastal maintenance that protects the building', 'Mantenimiento costero que protege el edificio', [
+        ['Salt air and humidity are hard on rooms, air conditioning, pools and exteriors. A preventive schedule keeps rooms sellable and avoids closing them for repairs in high season.',
+         'La brisa salina y la humedad desgastan habitaciones, aire acondicionado, piscinas y exteriores. Un plan preventivo mantiene las habitaciones vendibles y evita cerrarlas por reparaciones en temporada alta.'],
+      ]],
+    ],
+    features: [
+      ['Channel management', 'Canales de venta', 'Booking.com, Expedia, Airbnb and VRBO on one calendar, with seasonal pricing.', 'Booking.com, Expedia, Airbnb y VRBO en un solo calendario, con precios por temporada.'],
+      ['Guest service', 'Atención a huéspedes', 'Bilingual communication before, during and after each stay.', 'Comunicación bilingüe antes, durante y después de cada estadía.'],
+      ['Housekeeping and laundry', 'Limpieza y lavandería', 'Rooms turned over to a checklist, linens and supplies controlled.', 'Habitaciones listas según checklist, blancos e insumos controlados.'],
+      ['Staff and suppliers', 'Personal y proveedores', 'Schedules, supervision and payments handled locally.', 'Horarios, supervisión y pagos manejados localmente.'],
+      ['Preventive maintenance', 'Mantenimiento preventivo', 'A schedule for air conditioning, pools, seals and exteriors.', 'Un plan para aire acondicionado, piscinas, sellos y exteriores.'],
+      ['Monthly reporting', 'Reporte mensual', 'Occupancy, income, expenses and receipts in one statement.', 'Ocupación, ingresos, gastos y comprobantes en un solo estado.'],
+    ],
+  },
 ];

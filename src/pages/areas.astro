@@ -6,8 +6,14 @@ import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
 import ProposalCta from '../components/ProposalCta.astro';
 import { areas, properties } from '../data/site.js';
+
+const beaches = ['Esterillos', 'Bejuco', 'Playa Hermosa', 'Herradura', 'Los Sueños', 'Punta Leona', 'Quepos', 'Manuel Antonio', 'Dominical', 'Uvita'];
 ---
-<Layout titleEn="Areas we serve" titleEs="Zonas que atendemos" description="Property management in Jacó Center, North and South Jacó, Playa Hermosa, Herradura and the Central Pacific coast of Costa Rica.">
+<Layout titleEn="Areas we serve" titleEs="Zonas que atendemos"
+  seoTitleEn="Property Management in Jacó & Costa Rica Beaches | ONSITE"
+  seoTitleEs="Administración de Propiedades en Jacó y Playas de Costa Rica"
+  description="Property management in Jacó, Playa Hermosa, Herradura, Los Sueños, Esterillos and other beaches of Costa Rica's Pacific coast. Condos, hotels and vacation rentals."
+  descriptionEs="Administración de propiedades en Jacó, Playa Hermosa, Herradura, Los Sueños, Esterillos y otras playas del Pacífico de Costa Rica. Condominios, hoteles y alquileres vacacionales.">
   <PageHero kickerEn="Areas" kickerEs="Zonas" titleEn="Local knowledge in every corner of Jacó" titleEs="Conocimiento local en cada rincón de Jacó"
     leadEn="Each area has its own guests, seasons and rental potential. We know them street by street."
     leadEs="Cada zona tiene sus propios huéspedes, temporadas y potencial de alquiler. Las conocemos calle por calle." />
@@ -30,6 +36,21 @@ import { areas, properties } from '../data/site.js';
       <aside class="map reveal reveal--zoom" aria-label="Map">
         <iframe title="Map of Jacó, Costa Rica" src="https://www.google.com/maps?q=Jac%C3%B3%2C%20Puntarenas%2C%20Costa%20Rica&z=12&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </aside>
+    </div>
+  </section>
+
+
+  <section class="section section--sky" aria-labelledby="beyond-title">
+    <div class="wrap beyond">
+      <div>
+        <p class="eyebrow"><T en="Beyond Jacó" es="Más allá de Jacó" /></p>
+        <T as="h2" id="beyond-title" class="section-title" en="Growing along Costa Rica's beaches" es="Creciendo en las playas de Costa Rica" />
+        <T as="p" class="lead" en="Jacó is home, and we are expanding to other beach towns on the Pacific coast. If your condo, house or hotel is outside our current area, tell us where it is: we will tell you honestly how we can help." es="Jacó es nuestra casa y estamos llegando a otras playas del Pacífico. Si tu condominio, casa u hotel está fuera de nuestra zona actual, dinos dónde está y te diremos con honestidad cómo podemos ayudarte." />
+        <a class="btn btn--primary" href="/contact?location=other#proposal"><T en="Ask about your beach" es="Consulta por tu playa" /><span class="btn__arrow" aria-hidden="true">→</span></a>
+      </div>
+      <ul class="beyond__list">
+        {beaches.map((b) => <li><Icon name="wave" size={18} /><span>{b}</span></li>)}
+      </ul>
     </div>
   </section>
 
@@ -75,6 +96,12 @@ import { areas, properties } from '../data/site.js';
   .prop-card h3, .prop-card p { padding: 0 12px; }
   .prop-card p { flex: 1; margin-bottom: 20px; }
   .prop-card .btn { margin: 0 12px; }
+  .beyond { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+  .beyond .lead { margin-bottom: 24px; }
+  .beyond__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .beyond__list li { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); color: var(--navy); font-weight: 500; }
+  .beyond__list :global(svg) { color: var(--celeste-deep); flex-shrink: 0; }
+  @media (max-width: 900px) { .beyond { grid-template-columns: 1fr; gap: 28px; } }
   @media (max-width: 1000px) { .areas-layout { grid-template-columns: 1fr; } .map { position: static; aspect-ratio: 16 / 10; } }
   @media (max-width: 600px) { .areas-list { grid-template-columns: 1fr; } .map { aspect-ratio: 4 / 4; } }
 </style>
