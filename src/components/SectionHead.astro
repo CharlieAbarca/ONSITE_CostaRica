@@ -1,0 +1,9 @@
+---
+import T from './T.astro';
+const { kickerEn, kickerEs, titleEn, titleEs, leadEn, leadEs, center = false, as = 'h2' } = Astro.props;
+---
+<header class:list={['section-head', { center }]}>
+  <p class="eyebrow reveal"><T en={kickerEn} es={kickerEs} /></p>
+  <T as={as} class="section-title reveal" en={titleEn} es={titleEs} style="--d:.06s" />
+  {leadEn && <T as="p" class="section-lead reveal" en={leadEn} es={leadEs} style="--d:.12s" />}
+</header>

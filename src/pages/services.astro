@@ -1,0 +1,70 @@
+---
+import Layout from '../layouts/Layout.astro';
+import T from '../components/T.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ProposalCta from '../components/ProposalCta.astro';
+import { services } from '../data/site.js';
+
+const extras = [
+  ['English & Spanish spoken', 'Hablamos inglés y español'],
+  ['Vacation planner for guests', 'Planificador de vacaciones para huéspedes'],
+  ['OTA channel manager', 'Administrador de canales OTA'],
+  ['Booking calendar link', 'Enlace al calendario de reservas'],
+  ['Photo reports', 'Reportes con fotos'],
+  ['Emergency response', 'Respuesta a emergencias'],
+];
+---
+<Layout titleEn="Services" titleEs="Servicios" description="Vacation rental management, cleaning, maintenance, bill payment, accounting, concierge and HOA administration in Jacó, Costa Rica.">
+  <PageHero kickerEn="Services" kickerEs="Servicios" titleEn="Full-service property management" titleEs="Administración de propiedades integral"
+    leadEn="From the first booking to the monthly statement, we handle every detail so your property earns more and you worry less."
+    leadEs="Desde la primera reserva hasta el estado de cuenta mensual, nos encargamos de cada detalle para que tu propiedad genere más y tú te preocupes menos." />
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHead center kickerEn="What we do" kickerEs="Lo que hacemos" titleEn="One team for every need" titleEs="Un equipo para cada necesidad" />
+      <div class="grid grid-3">
+        {services.map((s, i) => (
+          <article class="card reveal" style={`--d:${(i % 3) * 0.08}s`}>
+            <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="icon-badge"><Icon name={s.icon} size={26} /></span>
+            <T as="h3" en={s.en} es={s.es} />
+            <T as="p" en={s.dEn} es={s.dEs} />
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sky">
+    <div class="wrap feature">
+      <div class="feature__media reveal reveal--zoom">
+        <img src="/images/owner-remote.webp" alt="Owner reviewing the monthly report from the beach" width="1400" height="933" loading="lazy" />
+      </div>
+      <div>
+        <SectionHead kickerEn="Owner experience" kickerEs="Experiencia del propietario" titleEn="Your property, under control from anywhere" titleEs="Tu propiedad, bajo control desde cualquier lugar"
+          leadEn="You get one point of contact, a monthly statement and photo updates. We take care of the rest."
+          leadEs="Tienes un solo contacto, un estado de cuenta mensual y actualizaciones con fotos. Nosotros nos encargamos del resto." />
+        <ul class="ticks reveal" style="--d:.15s">
+          {extras.map(([en, es]) => <li><Icon name="shield" size={18} /><T en={en} es={es} /></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <ProposalCta />
+</Layout>
+
+<style>
+  .num { position: absolute; top: 26px; right: 28px; font: 300 1.6rem var(--font-display); color: var(--sky-300); transition: color .4s; }
+  .card:hover .num { color: var(--blue); }
+  .feature { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 88px); align-items: center; }
+  .feature__media img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
+  .feature :global(.section-head) { margin-bottom: 28px; }
+  .ticks { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
+  .ticks li { display: flex; gap: 10px; align-items: center; font-weight: 500; color: var(--navy); font-size: .95rem; }
+  .ticks :global(.icon) { color: var(--blue); flex-shrink: 0; }
+  @media (max-width: 900px) { .feature { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .ticks { grid-template-columns: 1fr; } }
+</style>

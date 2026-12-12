@@ -1,0 +1,97 @@
+---
+import Layout from '../layouts/Layout.astro';
+import T from '../components/T.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ProposalCta from '../components/ProposalCta.astro';
+import { stats } from '../data/site.js';
+
+const values = [
+  { icon: 'eye', en: 'Transparency', es: 'Transparencia', dEn: 'Clear numbers every month. You always know where every colón goes.', dEs: 'Números claros cada mes. Siempre sabes a dónde va cada colón.' },
+  { icon: 'shield', en: 'Care', es: 'Cuidado', dEn: 'We look after your property as if it were our own home.', dEs: 'Cuidamos tu propiedad como si fuera nuestra casa.' },
+  { icon: 'clock', en: 'Responsiveness', es: 'Rapidez', dEn: 'Guests and owners get answers fast, every day of the week.', dEs: 'Huéspedes y propietarios reciben respuesta rápida, todos los días.' },
+  { icon: 'leaf', en: 'Local roots', es: 'Raíces locales', dEn: 'Two decades in Jacó, with trusted local staff and suppliers.', dEs: 'Dos décadas en Jacó, con personal y proveedores locales de confianza.' },
+];
+---
+<Layout titleEn="About us" titleEs="Nosotros" description="ONSITE Costa Rica has managed vacation rentals, condos and HOAs in Jacó Beach for 20 years. Meet the local team behind your property.">
+  <PageHero kickerEn="About" kickerEs="Nosotros" titleEn="A local team that treats your property like home" titleEs="Un equipo local que cuida tu propiedad como su casa"
+    leadEn="For 20 years we have helped owners in Jacó earn more from their properties and worry less about them."
+    leadEs="Durante 20 años hemos ayudado a propietarios en Jacó a ganar más con sus propiedades y preocuparse menos." />
+
+  <section class="section">
+    <div class="wrap story">
+      <div>
+        <SectionHead kickerEn="Our story" kickerEs="Nuestra historia" titleEn="Born in Jacó, built on trust" titleEs="Nacimos en Jacó, crecimos con confianza" />
+        <div class="reveal" style="--d:.12s">
+          <T as="p" en="ONSITE Costa Rica was born in Jacó with a simple idea: property owners deserve someone they can trust on the ground. For two decades, owners have trusted us with their keys and their guests keep coming back. Today we manage vacation rentals, second homes and full condo communities in Jacó and its surroundings." es="ONSITE Costa Rica nació en Jacó con una idea sencilla: los propietarios merecen a alguien de confianza en el lugar. Durante dos décadas los propietarios nos han confiado sus llaves y sus huéspedes siguen regresando. Hoy administramos alquileres vacacionales, segundas viviendas y comunidades completas de condominios en Jacó y alrededores." />
+          <T as="p" en="Most of our owners live abroad. That is why we built a service around one simple promise: you should always know what is happening with your property, without having to be here." es="La mayoría de nuestros propietarios vive en el extranjero. Por eso construimos un servicio alrededor de una promesa sencilla: siempre debes saber qué pasa con tu propiedad, sin tener que estar aquí." />
+        </div>
+      </div>
+      <div class="story__media reveal reveal--zoom">
+        <img src="/images/properties/monte-carlo.webp" alt="Monte Carlo condos and pool in Jacó, managed by ONSITE" width="900" height="806" loading="lazy" />
+        <img src="/images/sunset.webp" alt="" width="1280" height="720" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sky">
+    <div class="wrap">
+      <div class="stats reveal">
+        {stats.map((s) => (
+          <div><strong><span data-count={s.value}>{s.value.toLocaleString('en-US')}</span>{s.suffix}</strong><T en={s.en} es={s.es} /></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHead center kickerEn="Our values" kickerEs="Nuestros valores" titleEn="What you can expect from us" titleEs="Lo que puedes esperar de nosotros" />
+      <div class="grid grid-4">
+        {values.map((v, i) => (
+          <article class="card reveal" style={`--d:${i * 0.08}s`}>
+            <span class="icon-badge"><Icon name={v.icon} size={26} /></span>
+            <T as="h3" en={v.en} es={v.es} />
+            <T as="p" en={v.dEn} es={v.dEs} />
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap mission">
+      <div class="mission__card reveal">
+        <Icon name="trend" size={30} />
+        <T as="h3" en="Mission" es="Misión" />
+        <T as="p" en="Protect and grow the value of every property we manage, with honest service that gives owners peace of mind and guests a stay they want to repeat." es="Proteger y aumentar el valor de cada propiedad que administramos, con un servicio honesto que da tranquilidad a los propietarios y una estadía que los huéspedes quieren repetir." />
+      </div>
+      <div class="mission__card reveal" style="--d:.1s">
+        <Icon name="globe" size={30} />
+        <T as="h3" en="Vision" es="Visión" />
+        <T as="p" en="To be the most trusted property management company on Costa Rica’s Central Pacific coast." es="Ser la empresa de administración de propiedades más confiable del Pacífico Central de Costa Rica." />
+      </div>
+    </div>
+  </section>
+
+  <ProposalCta />
+</Layout>
+
+<style>
+  .story { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(40px, 6vw, 90px); align-items: center; }
+  .story p { color: var(--muted); font-size: 1.05rem; }
+  .story__media { position: relative; padding: 0 0 80px 60px; }
+  .story__media img { border-radius: var(--radius-lg); object-fit: cover; box-shadow: var(--shadow-lg); }
+  .story__media img:first-child { width: 100%; aspect-ratio: 4 / 3.4; }
+  .story__media img:last-child { position: absolute; left: 0; bottom: 0; width: 52%; aspect-ratio: 4 / 3; border: 6px solid #fff; animation: float 7s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-10px); } }
+  .mission { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .mission__card { padding: 44px 40px; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--line); color: var(--blue); }
+  .mission__card:last-child { background: linear-gradient(150deg, var(--navy), var(--navy-2)); color: var(--sky-300); border: 0; }
+  .mission__card:last-child h3 { color: #fff; }
+  .mission__card:last-child p { color: rgba(255,255,255,.8); }
+  .mission__card h3 { font-size: 1.6rem; margin: 18px 0 10px; }
+  .mission__card p { color: var(--muted); margin: 0; font-size: 1.05rem; }
+  @media (max-width: 900px) { .story, .mission { grid-template-columns: 1fr; } .story__media { padding-left: 30px; } }
+</style>

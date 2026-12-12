@@ -1,0 +1,16 @@
+---
+import T from './T.astro';
+const { kickerEn, kickerEs, titleEn, titleEs, leadEn, leadEs, img = '/images/hero.webp' } = Astro.props;
+---
+<section class="page-hero">
+  <div class="page-hero__media" aria-hidden="true">
+    <img src={img} alt="" width="1920" height="1080" fetchpriority="high" />
+  </div>
+  <div class="wrap page-hero__inner">
+    <p class="eyebrow reveal"><T en={kickerEn} es={kickerEs} /></p>
+    <T as="h1" class="page-hero__title reveal" en={titleEn} es={titleEs} style="--d:.08s" />
+    {leadEn && <T as="p" class="lead reveal" en={leadEn} es={leadEs} style="--d:.16s" />}
+    <slot />
+  </div>
+  <svg class="wave-divider" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c120 22 240 33 360 33S600 62 720 40s240-33 360-33 240 11 360 33v40H0z" /></svg>
+</section>

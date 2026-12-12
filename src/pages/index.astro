@@ -1,282 +1,333 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import T from '../components/T.astro';
+import Icon from '../components/Icon.astro';
+import SectionHead from '../components/SectionHead.astro';
+import PlanCard from '../components/PlanCard.astro';
+import PostCard from '../components/PostCard.astro';
+import ProposalCta from '../components/ProposalCta.astro';
+import { services, stats, steps, plans, properties, areas, reviews, propertyTypes, locations, needs } from '../data/site.js';
+import { posts } from '../data/posts.js';
 
-const t = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-
-const servicios = [
-  [t('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'), "List your property online (Airbnb, Vrbo, Expedia, Booking.com and more)", "Publica tu propiedad en línea (Airbnb, Vrbo, Expedia, Booking.com y más)"],
-  [t('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8 6.2 21l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>'), "Maintenance and repairs", "Mantenimiento y reparaciones"],
-  [t('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16v4M17 18h4"/>'), "Cleaning", "Limpieza"],
-  [t('<path d="M4 18h16M6 18a6 6 0 0 1 12 0M12 8V6M10 6h4"/>'), "Concierge services", "Servicio de conserjería"],
-  [t('<rect x="3" y="6" width="18" height="12" rx="1"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/>'), "Pay the bills monthly", "Pago mensual de las cuentas"],
-  [t('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/><path d="M19 20c0 1.5-2 2-5 2"/>'), "24/7 Customer service", "Servicio al cliente 24/7"],
-  [t('<path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/>'), "Professional accounting", "Contabilidad profesional"],
-  [t('<path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/>'), "Real Estate services", "Servicios de bienes raíces"],
-  [t('<rect x="5" y="3" width="14" height="18"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"/>'), "HOA Administration", "Administración de condominios (HOA)"],
-];
-
-const detalles = [
-  ["Photos, pricing and calendar sync handled for you, so your unit stays booked.", "Fotos, precios y calendario sincronizado a cargo nuestro, para que tu unidad siempre esté reservada."],
-  ["From a dripping tap to a full repair, we fix it fast so your condo is always guest-ready.", "Desde una gotera hasta una reparación completa, lo resolvemos rápido para que tu condominio siempre esté listo."],
-  ["Spotless turnovers between every stay, so each guest arrives to a perfect unit.", "Limpieza impecable entre cada estadía, para que cada huésped llegue a una unidad perfecta."],
-  ["Excursions, rides and local tips for your guests, so they leave happy and come back.", "Excursiones, transporte y recomendaciones locales para tus huéspedes, para que salgan felices y regresen."],
-  ["Electricity, water, internet and fees paid on time, every month.", "Electricidad, agua, internet y cuotas pagadas a tiempo, cada mes."],
-  ["Someone always answers the phone, so you never get a late-night call from a guest.", "Siempre hay alguien que contesta, así que nunca recibes la llamada de un huésped de madrugada."],
-  ["Clear monthly statements of income and expenses. No spreadsheets, no surprises.", "Estados mensuales claros de ingresos y gastos. Sin hojas de cálculo ni sorpresas."],
-  ["Buying, selling or valuing a unit in Jacó? We guide you with local market knowledge.", "¿Comprar, vender o valorar una unidad en Jacó? Te guiamos con conocimiento del mercado local."],
-  ["Budgets, staff, grounds and owner communication for your condo community.", "Presupuestos, personal, áreas comunes y comunicación con propietarios de tu comunidad."],
-];
-
-const penas = [
-  ["The 2 a.m. message from a guest.", "El mensaje del huésped a las 2 a.m."],
-  ["The leak nobody can fix while you’re abroad.", "La gotera que nadie arregla mientras estás en el extranjero."],
-  ["The empty weeks on your calendar.", "Las semanas vacías en tu calendario."],
-  ["The bills, the fees, the paperwork.", "Las cuentas, las cuotas y el papeleo."],
-];
-
-const resenas = [
-  ["I have owned my condo (#19) since 2012. I have to say that Cristian and his team have done an excellent job of both keeping the complex beautifully maintained but also well rented. I have never regretted my decision to buy my unit. Harold and Arliss do a wonderful job keeping the grounds looking wonderful. My rental money comes in handy when I come down there making my vacation “free” for me. I call is playing with Monte Carlo money :) Cristian has become a friend as well as the property manager over the years and is a pleasure to work with at all times. We have the best pool in the area and I often bring a group of friends down with me. Cristian sets us up with excursions, rides to and from everything and makes sure everyone is happy!", "David Rubnitz"],
-  ["Great place to stay in Jaco. So, we had an issue with our Airbnb not being what we expected and had to find another place to stay. We don't like hotels because there isn't enough room and we didn't want to chance another Airbnb, so luckily we found this place. It was perfect. First, the location is within walking distance to anything you could need (restaurants, shopping, groceries, the beach). Second, the service is incredible. There was always someone there to answer the phone when we had issues or questions and everything was responded to immediately.", "Miranda H"],
-  ["Great place and trip. This is my second time coming to this location and have booked again. I honestly can't say enough about All the staff. They are all very helpful, pleasant and happy. What ever you need they will help you arrange. The location is perfect and close to everything. the condo was very spacious and had everything needed for a great stay. The pool and bbq areas are also very nice and i enjoyed both with all the friendly people also staying in the complex.", "Jeff Hamilton"],
-];
-
-const propiedades = [
-  ["MONTE CARLO VACATION RENTAL", "monte-carlo.jpg", "Center of Jaco", "Centro de Jacó", "19 fully equipped Vacation Rentals", "19 alquileres vacacionales totalmente equipados", "https://www.jacomontecarlo.com/"],
-  ["LA FLOR VACATION RENTAL", "la-flor.jpg", "North side of Jaco", "Lado norte de Jacó", "2 fully equipped Condos", "2 condominios totalmente equipados", "https://laflorjacobeach.com/"],
-  ["SUNSET BOULEVARD CONDO", "sunset-boulevard.jpg", "Southern side of Jaco", "Lado sur de Jacó", "", ""],
-];
-
-const cifras = [
-  ["3000+", "Client list", "Lista de clientes"],
-  ["20", "Years in the business", "Años en el negocio"],
-  ["99%", "Owner response", "Respuesta a propietarios"],
-  ["5000+", "Generated rentals", "Alquileres generados"],
-];
-
-const extras = [
-  ["English Spoken", "Hablamos inglés"],
-  ["Vacation planner", "Planificador de vacaciones"],
-  ["OTAS Channel manager", "Administrador de canales OTAs"],
-  ["Booking calendar link", "Enlace al calendario de reservas"],
+const highlights = [
+  { icon: 'trend', en: 'More income', es: 'Más ingresos', dEn: 'Smart pricing on every channel', dEs: 'Precios inteligentes en todos los canales' },
+  { icon: 'shield', en: 'Total peace of mind', es: 'Tranquilidad total', dEn: 'Local team, 7 days a week', dEs: 'Equipo local, los 7 días' },
+  { icon: 'chart', en: 'Clear reporting', es: 'Reportes claros', dEn: 'Monthly owner statements', dEs: 'Estados de cuenta mensuales' },
 ];
 ---
-<Layout titulo="ONSITE Costa Rica">
-  <main>
-    <section class="portada">
-      <video class="video" autoplay muted loop playsinline>
-        <source src="/videos/playa.mp4" type="video/mp4" />
+<Layout>
+  <!-- PORTADA -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__media" aria-hidden="true">
+      <video autoplay muted loop playsinline preload="metadata" poster="/images/hero.webp">
+        <source src="/videos/hero.mp4" type="video/mp4" />
       </video>
-      <div class="velo"></div>
-      <div class="marco"></div>
-      <div class="texto">
-        <span class="kicker">Beach · Costa Rica</span>
-        <h1>ONSITE Costa Rica</h1>
-        <p class="sub" data-en="(Property Management Vacation Rentals)" data-es="(Administración de propiedades y alquileres vacacionales)">(Property Management Vacation Rentals)</p>
-        <p class="cita" data-en="Experience worry-free property management in the heart of Jacó Beach, where your investment meets paradise." data-es="Disfruta de una administración de propiedades sin preocupaciones en el corazón de Playa Jacó, donde tu inversión se encuentra con el paraíso.">Experience worry-free property management in the heart of Jacó Beach, where your investment meets paradise.</p>
-        <p class="firma" data-en="We’re here, taking care when you can’t be." data-es="Estamos aquí, cuidando cuando tú no puedes.">We’re here, taking care when you can’t be.</p>
-        <a href="/reserva" class="boton" data-en="Book now" data-es="Reservar">Book now</a>
-      </div>
-    </section>
+    </div>
+    <div class="hero__shade" aria-hidden="true"></div>
 
-    <section class="dolor">
-      <div class="ancho">
-        <span class="kicker" data-en="Sound familiar?" data-es="¿Le suena familiar?">Sound familiar?</span>
-        <h2 data-en="Managing a vacation rental shouldn’t feel like a second job." data-es="Administrar un alquiler vacacional no debería sentirse como un segundo trabajo.">Managing a vacation rental shouldn’t feel like a second job.</h2>
-        <ul class="penas">
-          {penas.map(([en, es]) => <li data-en={en} data-es={es}>{en}</li>)}
-        </ul>
-        <p class="cierre" data-en="We take all of it off your hands." data-es="Nosotros nos encargamos de todo eso.">We take all of it off your hands.</p>
-      </div>
-    </section>
+    <div class="wrap hero__inner">
+      <p class="eyebrow reveal"><T en="Property management · Jacó, Costa Rica" es="Administración de propiedades · Jacó, Costa Rica" /></p>
+      <h1 id="hero-title" class="hero__title">
+        <T class="hero__line reveal" en="We take care of your property in" es="Cuidamos tu propiedad en" style="--d:.08s" />
+        <T class="hero__line hero__line--bold reveal" en="Jacó, Costa Rica" es="Jacó, Costa Rica" style="--d:.16s" />
+      </h1>
+      <T as="p" class="hero__lead reveal" style="--d:.24s"
+        en="Vacation rentals, second homes and condo communities managed by a local team that treats your investment like its own."
+        es="Alquileres vacacionales, segundas viviendas y condominios administrados por un equipo local que cuida tu inversión como propia." />
 
-    <section class="seccion ancho">
-      <span class="kicker centro" data-en="01 · Services" data-es="01 · Servicios">01 · Services</span>
-      <h2 class="titulo centro" data-en="Our Services" data-es="Nuestros servicios">Our Services</h2>
-      <ul class="servicios">
-        {servicios.map(([icono, en, es], i) => (
-          <li>
-            <span class="icono" set:html={icono}></span>
-            <h3 data-en={en} data-es={es}>{en}</h3>
-            <p class="det" data-en={detalles[i][0]} data-es={detalles[i][1]}>{detalles[i][0]}</p>
+      <form class="quick reveal" style="--d:.32s" action="/contact#proposal" method="get" aria-label="Quick proposal">
+        <label class="quick__field">
+          <Icon name="home" size={22} />
+          <span class="quick__text">
+            <T class="quick__label" en="Property type" es="Tipo de propiedad" />
+            <select name="type">
+              {propertyTypes.map((o) => <option value={o.value} data-en={o.en} data-es={o.es}>{o.en}</option>)}
+            </select>
+          </span>
+        </label>
+        <label class="quick__field">
+          <Icon name="pin" size={22} />
+          <span class="quick__text">
+            <T class="quick__label" en="Location" es="Ubicación" />
+            <select name="location">
+              {locations.map((o) => <option value={o.value} data-en={o.en} data-es={o.es}>{o.en}</option>)}
+            </select>
+          </span>
+        </label>
+        <label class="quick__field">
+          <Icon name="key" size={22} />
+          <span class="quick__text">
+            <T class="quick__label" en="I need" es="Necesito" />
+            <select name="need">
+              {needs.map((o) => <option value={o.value} data-en={o.en} data-es={o.es}>{o.en}</option>)}
+            </select>
+          </span>
+        </label>
+        <button class="btn btn--primary quick__btn" type="submit"><T en="Get my proposal" es="Obtener propuesta" /><span class="btn__arrow" aria-hidden="true">→</span></button>
+      </form>
+    </div>
+
+    <div class="hero__strip">
+      <svg class="hero__curve" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C240 10 480 0 720 22s480 58 720 38v30H0z" /></svg>
+      <ul class="wrap hero__highlights">
+        {highlights.map((h, i) => (
+          <li class="reveal" style={`--d:${0.1 * i}s`}>
+            <Icon name={h.icon} size={30} stroke={1.3} />
+            <T as="strong" en={h.en} es={h.es} />
+            <T en={h.dEn} es={h.dEs} />
           </li>
         ))}
       </ul>
-    </section>
+    </div>
+  </section>
 
-    <section class="seccion banda">
-      <div class="ancho">
-        <span class="kicker centro" data-en="02 · Properties" data-es="02 · Propiedades">02 · Properties</span>
-        <h2 class="titulo centro" data-en="Properties" data-es="Propiedades">Properties</h2>
-        <div class="tarjetas">
-          {propiedades.map(([nombre, foto, lugarEn, lugarEs, detalleEn, detalleEs, url], i) => (
-            <article>
-              <div class="foto">
-                <img src={`/images/propiedades/${foto}`} alt={nombre} onerror="this.style.display='none'" />
-              </div>
-              <span class="kicker num">N° 0{i + 1}</span>
-              <h3>
-                {url ? (
-                  <a class="enlace-prop" href={url} target="_blank" rel="noopener noreferrer">{nombre}<span class="solo-lector" data-en=" (opens the website in a new tab)" data-es=" (abre el sitio web en una pestaña nueva)"> (opens the website in a new tab)</span></a>
-                ) : nombre}
-              </h3>
-              {url && <span class="visitar" aria-hidden="true" data-en="Visit website →" data-es="Visitar sitio web →">Visit website →</span>}
-              <p class="lugar" data-en={lugarEn} data-es={lugarEs}>{lugarEn}</p>
-              {detalleEn && <p class="detalle" data-en={detalleEn} data-es={detalleEs}>{detalleEn}</p>}
-            </article>
-          ))}
+  <!-- NOSOTROS -->
+  <section class="section about">
+    <div class="wrap about__grid">
+      <div class="about__media reveal reveal--zoom">
+        <img src="/images/owner-remote.webp" alt="Property owner checking her rental from the beach on a laptop" width="1400" height="933" loading="lazy" />
+        <div class="about__badge">
+          <strong>20</strong>
+          <T en="years caring for properties in Jacó" es="años cuidando propiedades en Jacó" />
         </div>
       </div>
-    </section>
-
-    <section class="seccion ancho">
-      <div class="duo">
-        <div class="foto alta">
-          <img src="/images/administracion.jpg" alt="Project Management" onerror="this.style.display='none'" />
-        </div>
-        <div>
-          <span class="kicker" data-en="03 · Management" data-es="03 · Gestión">03 · Management</span>
-          <h2 class="titulo" data-en="Project Management" data-es="Administración de proyectos">Project Management</h2>
-          <p class="lead" data-en="Let us handle all the hassle of managing your Vacation rental condo or Condo HOA." data-es="Déjanos encargarnos de todas las molestias de administrar tu condominio de alquiler vacacional o la administración de tu condominio (HOA).">Let us handle all the hassle of managing your Vacation rental condo or Condo HOA.</p>
-          <p class="capital" data-en="We have vast experience in Maintenance, administration, Staff, etc. We also rent your individual condo to maximize your income." data-es="Tenemos amplia experiencia en mantenimiento, administración, personal, etc. También alquilamos tu condominio individual para maximizar tus ingresos.">We have vast experience in Maintenance, administration, Staff, etc. We also rent your individual condo to maximize your income.</p>
-        </div>
+      <div>
+        <SectionHead kickerEn="About ONSITE" kickerEs="Sobre ONSITE"
+          titleEn="We’re here, taking care when you can’t be." titleEs="Estamos aquí, cuidando cuando tú no puedes."
+          leadEn="Managing a property from far away shouldn’t feel like a second job. We take the late-night calls, the repairs and the paperwork off your plate, so your investment works for you."
+          leadEs="Administrar una propiedad a la distancia no debería ser un segundo trabajo. Nos encargamos de las llamadas de madrugada, las reparaciones y el papeleo, para que tu inversión trabaje para ti." />
+        <ul class="checks reveal" style="--d:.18s">
+          <li><T en="Bilingual team based in Jacó" es="Equipo bilingüe con base en Jacó" /></li>
+          <li><T en="One contact for everything" es="Un solo contacto para todo" /></li>
+          <li><T en="Transparent monthly statements" es="Estados de cuenta mensuales transparentes" /></li>
+        </ul>
+        <a class="link-arrow reveal" style="--d:.24s" href="/about"><T en="Meet ONSITE" es="Conoce ONSITE" /><span aria-hidden="true">→</span></a>
       </div>
-    </section>
+    </div>
+    <div class="wrap stats about__stats reveal">
+      {stats.map((s) => (
+        <div><strong><span data-count={s.value}>{s.value.toLocaleString('en-US')}</span>{s.suffix}</strong><T en={s.en} es={s.es} /></div>
+      ))}
+    </div>
+  </section>
 
-    <section class="valor">
-      <video class="video" autoplay muted loop playsinline>
-        <source src="/videos/propuesta-valor.mp4" type="video/mp4" />
-      </video>
-      <div class="capa"></div>
-      <div class="contenido">
-        <span class="kicker" data-en="04 · Why us" data-es="04 · Por qué nosotros">04 · Why us</span>
-        <h2 data-en="Our Value Proposition" data-es="Nuestra propuesta de valor">Our Value Proposition</h2>
-        <div class="cifras">
-          {cifras.map(([numero, en, es]) => (
-            <div><strong>{numero}</strong><span data-en={en} data-es={es}>{en}</span></div>
-          ))}
-        </div>
-        <div class="extras">
-          {extras.map(([en, es]) => <p data-en={en} data-es={es}>{en}</p>)}
-        </div>
+  <!-- SERVICIOS -->
+  <section class="section section--tint">
+    <div class="wrap">
+      <div class="split-head">
+        <SectionHead kickerEn="Services" kickerEs="Servicios" titleEn="Everything your property needs, in one place" titleEs="Todo lo que tu propiedad necesita, en un solo lugar" />
+        <a class="btn btn--outline reveal" href="/services"><T en="All services" es="Todos los servicios" /><span class="btn__arrow" aria-hidden="true">→</span></a>
       </div>
-    </section>
-
-    <section class="seccion ancho">
-      <span class="kicker centro" data-en="05 · Reviews" data-es="05 · Opiniones">05 · Reviews</span>
-      <h2 class="titulo centro" data-en="What our clients are saying" data-es="Lo que dicen nuestros clientes">What our clients are saying</h2>
-      <div class="resenas">
-        {resenas.map(([texto, autor]) => (
-          <blockquote lang="en">
-            <p>“{texto}”</p>
-            <cite>— {autor}</cite>
-          </blockquote>
+      <div class="grid grid-3">
+        {services.slice(0, 6).map((s, i) => (
+          <article class="card reveal" style={`--d:${(i % 3) * 0.08}s`}>
+            <span class="icon-badge"><Icon name={s.icon} size={26} /></span>
+            <T as="h3" en={s.en} es={s.es} />
+            <T as="p" en={s.dEn} es={s.dEs} />
+          </article>
         ))}
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="cta">
-      <span class="kicker" data-en="Own a property in Jacó?" data-es="¿Tiene una propiedad en Jacó?">Own a property in Jacó?</span>
-      <h2 class="titulo" data-en="Stop managing. Start earning." data-es="Deje de administrar. Empiece a ganar.">Stop managing. Start earning.</h2>
-      <p data-en="Tell us about your condo and we’ll take the late-night calls, the repairs and the paperwork off your plate." data-es="Cuéntenos de su condominio y nosotros nos quedamos con las llamadas de madrugada, las reparaciones y el papeleo.">Tell us about your condo and we’ll take the late-night calls, the repairs and the paperwork off your plate.</p>
-      <a href="/contacto" class="boton" data-en="Contact Us" data-es="Contáctenos">Contact Us</a>
-    </section>
-  </main>
+  <!-- CÓMO FUNCIONA -->
+  <section class="section">
+    <div class="wrap">
+      <SectionHead center kickerEn="How it works" kickerEs="Cómo funciona" titleEn="From first message to worry-free income" titleEs="Del primer mensaje a ingresos sin preocupaciones" />
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="reveal" style={`--d:${i * 0.1}s`}>
+            <span class="steps__num">{String(i + 1).padStart(2, '0')}</span>
+            <T as="h3" en={s.en} es={s.es} />
+            <T as="p" en={s.dEn} es={s.dEs} />
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- PLANES -->
+  <section class="section section--sky">
+    <div class="wrap">
+      <SectionHead center kickerEn="Plans" kickerEs="Planes" titleEn="A plan for every kind of owner" titleEs="Un plan para cada tipo de propietario"
+        leadEn="Choose one or combine them into Full Management. Every proposal is tailored to your property."
+        leadEs="Elige uno o combínalos en Administración completa. Cada propuesta se adapta a tu propiedad." />
+      <div class="grid grid-4">
+        {plans.map((p, i) => <PlanCard plan={p} compact delay={i * 0.08} />)}
+      </div>
+      <p class="center-link reveal"><a class="link-arrow" href="/plans"><T en="Compare plans in detail" es="Comparar planes en detalle" /><span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <!-- ZONAS Y PROPIEDADES -->
+  <section class="section">
+    <div class="wrap">
+      <div class="split-head">
+        <SectionHead kickerEn="Areas & properties" kickerEs="Zonas y propiedades" titleEn="Local experts across Jacó" titleEs="Expertos locales en todo Jacó"
+          leadEn="Some of the properties we proudly manage today." leadEs="Algunas de las propiedades que administramos hoy con orgullo." />
+        <a class="btn btn--outline reveal" href="/areas"><T en="See areas" es="Ver zonas" /><span class="btn__arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="grid grid-3">
+        {properties.map((p, i) => (
+          <article class="prop reveal" style={`--d:${i * 0.1}s`}>
+            <img src={`/images/properties/${p.img}.webp`} alt={`${p.name}, Jacó`} width="900" height="800" loading="lazy" />
+            <div class="prop__info">
+              <h3>{p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer">{p.name}<span class="sr-only" data-en=" (opens in a new tab)" data-es=" (abre en una pestaña nueva)"> (opens in a new tab)</span></a> : p.name}</h3>
+              <T as="p" en={p.en} es={p.es} />
+            </div>
+          </article>
+        ))}
+      </div>
+      <ul class="chips reveal">
+        {areas.map((a) => <li><a href={`/areas#${a.slug}`}><Icon name="pin" size={16} /><T en={a.en} es={a.es} /></a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- OPINIONES -->
+  <section class="section section--tint">
+    <div class="wrap">
+      <SectionHead center kickerEn="Reviews" kickerEs="Opiniones" titleEn="What owners and guests say" titleEs="Lo que dicen propietarios y huéspedes" />
+      <div class="grid grid-3">
+        {reviews.map((r, i) => (
+          <figure class="review reveal" style={`--d:${i * 0.1}s`}>
+            <div class="review__stars" aria-label="5/5">★★★★★</div>
+            <blockquote lang="en"><p>“{r.text}”</p></blockquote>
+            <figcaption><strong>{r.author}</strong><T en={r.roleEn} es={r.roleEs} /></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section class="section">
+    <div class="wrap">
+      <div class="split-head">
+        <SectionHead kickerEn="Blog & resources" kickerEs="Blog y recursos" titleEn="Guides for property owners" titleEs="Guías para propietarios" />
+        <a class="btn btn--outline reveal" href="/blog"><T en="All articles" es="Todos los artículos" /><span class="btn__arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="grid grid-3">
+        {posts.map((p, i) => <PostCard post={p} delay={i * 0.1} />)}
+      </div>
+    </div>
+  </section>
+
+  <ProposalCta />
 </Layout>
 
 <style>
-  .centro { text-align: center; }
-  .titulo { font-size: clamp(2.4rem, 5vw, 3.8rem); }
-  .seccion { padding: 120px 40px; }
-  .ancho { max-width: 1200px; margin: 0 auto; }
-  .banda { background: var(--secundario); }
+  /* Portada */
+  .hero { position: relative; min-height: min(100svh, 940px); padding-top: var(--header-h); display: flex; flex-direction: column; overflow: hidden; background: var(--sky-50); }
+  .hero__media { position: absolute; inset: 0; }
+  .hero__media video { width: 100%; height: 100%; object-fit: cover; object-position: 65% 50%; animation: slowzoom 26s ease-in-out infinite alternate; }
+  .hero__shade { position: absolute; inset: 0; background:
+    linear-gradient(90deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.92) 30%, rgba(255,255,255,.55) 52%, rgba(255,255,255,0) 72%),
+    linear-gradient(180deg, rgba(255,255,255,.35) 0%, rgba(255,255,255,0) 25%); }
+  .hero__inner { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; padding: clamp(40px, 7vh, 90px) 0 clamp(120px, 16vh, 170px); }
+  .hero__title { max-width: 720px; margin: 6px 0 22px; font-size: clamp(2.6rem, 6.4vw, 5.1rem); line-height: 1.04; letter-spacing: -.025em; }
+  .hero__line { display: block; font-weight: 300; }
+  .hero__line--bold { font-weight: 700; }
+  .hero__lead { max-width: 520px; font-size: clamp(1.05rem, 1.7vw, 1.25rem); color: #33475f; margin-bottom: 36px; }
 
-  .portada { position: relative; min-height: 100vh; display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: #222; }
-  .video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .velo { position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,18,12,.8), rgba(20,18,12,.1) 65%); }
-  .marco { position: absolute; inset: 84px 28px 28px; border: 1px solid rgba(255,255,255,.55); pointer-events: none; }
-  .portada .texto { position: relative; padding: 0 9vw 12vh; max-width: 980px; }
-  .portada h1 { font-size: clamp(2.8rem, 7vw, 6rem); font-weight: 500; margin-bottom: 4px; }
-  .sub { font: 500 .8rem var(--sans); letter-spacing: .25em; text-transform: uppercase; margin: 0 0 28px; }
-  .cita { font: italic 400 clamp(1.4rem, 2.6vw, 2rem)/1.35 var(--serif); max-width: 700px; margin: 0 0 14px; }
-  .firma { margin: 0 0 32px; opacity: .85; }
-  .portada .boton { border-color: #fff; }
+  .quick { display: flex; align-items: stretch; width: fit-content; max-width: 100%; padding: 10px; gap: 4px; background: rgba(255,255,255,.96); border-radius: 18px; box-shadow: var(--shadow-lg); border: 1px solid rgba(255,255,255,.8); }
+  .quick__field { position: relative; display: flex; align-items: center; gap: 12px; padding: 8px 18px; border-radius: 12px; cursor: pointer; transition: background .25s; color: var(--navy); }
+  .quick__field + .quick__field::before { content: ''; position: absolute; left: -2px; top: 14px; bottom: 14px; width: 1px; background: var(--line); }
+  .quick__field:hover, .quick__field:focus-within { background: var(--sky-50); }
+  .quick__text { display: grid; }
+  .quick__label { font-size: .75rem; color: var(--muted); }
+  .quick select { appearance: none; border: 0; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230b2545' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right center no-repeat; padding: 2px 20px 2px 0; font: 600 .95rem var(--font-display); color: var(--navy); cursor: pointer; max-width: 190px; text-overflow: ellipsis; }
+  .quick select:focus { outline: none; }
+  .quick__btn { border-radius: 12px; margin-left: 6px; padding-inline: 26px; }
 
-  .servicios { list-style: none; margin: 64px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--linea); border-left: 1px solid var(--linea); }
-  .servicios li { border-right: 1px solid var(--linea); border-bottom: 1px solid var(--linea); padding: 48px 28px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px; }
-  .servicios p { margin: 0; max-width: 260px; }
-  .icono { display: block; width: 46px; height: 46px; }
-  .icono :global(svg) { width: 100%; height: 100%; }
+  .hero__strip { position: relative; margin-top: -90px; background: linear-gradient(transparent 89px, #fff 89px); }
+  .hero__curve { display: block; width: 100%; height: 90px; fill: #fff; }
+  .hero__highlights { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); background: #fff; padding: 6px 0 30px; }
+  .hero__highlights li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 20px; text-align: center; color: var(--muted); font-size: .92rem; }
+  .hero__highlights li + li { border-left: 1px solid var(--line); }
+  .hero__highlights :global(.icon) { color: var(--navy-2); margin-bottom: 8px; }
+  .hero__highlights strong { font: 500 1.15rem var(--font-display); color: var(--navy); }
 
-  .tarjetas { margin-top: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 44px; }
-  .foto { aspect-ratio: 3 / 4; overflow: hidden; border: 1px solid var(--tinta); margin-bottom: 22px; background: var(--fondo); }
-  .foto.alta { aspect-ratio: 4 / 5; margin: 0; }
-  .foto img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s; }
-  .foto:hover img { transform: scale(1.05); }
-  .num { margin-bottom: 8px; }
-  .tarjetas h3 { font-size: 2rem; }
-  .lugar { font: 500 .75rem var(--sans); letter-spacing: .25em; text-transform: uppercase; margin: 0 0 6px; }
-  .detalle { font: italic 400 1.25rem var(--serif); margin: 0; }
-
-  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
-  .lead { font: italic 400 1.6rem/1.35 var(--serif); }
-  .capital::first-letter { font: 500 4.2rem/.8 var(--serif); float: left; padding: 6px 12px 0 0; }
-
-  .valor { position: relative; padding: 130px 40px; color: #fff; overflow: hidden; background: #222; }
-  .capa { position: absolute; inset: 0; background: rgba(0, 0, 0, .65); }
-  .contenido { position: relative; max-width: 1200px; margin: 0 auto; text-align: center; }
-  .contenido h2 { font-size: clamp(2.4rem, 5vw, 4rem); margin-bottom: 64px; }
-  .cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-  .cifras div { padding: 8px 16px; }
-  .cifras div + div { border-left: 1px solid rgba(255,255,255,.3); }
-  .cifras strong { display: block; font: 400 clamp(3rem, 6vw, 4.6rem)/1.1 var(--serif); }
-  .cifras span { font: 500 .75rem var(--sans); letter-spacing: .25em; text-transform: uppercase; }
-  .extras { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 56px; margin-top: 72px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,.3); font: italic 400 1.6rem var(--serif); }
-  .extras p { margin: 0; }
-
-  @media (max-width: 900px) { .servicios { grid-template-columns: repeat(2, 1fr); } .duo { grid-template-columns: 1fr; gap: 40px; } .seccion { padding: 80px 24px; } }
-  @media (max-width: 600px) {
-    .portada { min-height: 88svh; align-items: flex-end; }
-    .marco { inset: 68px 12px 12px; }
-    .portada .texto { width: 100%; padding: 0 24px 48px; }
-    .portada h1 { font-size: clamp(2.8rem, 15vw, 4rem); }
-    .sub { line-height: 1.7; letter-spacing: .16em; }
-    .cita { font-size: 1.35rem; }
-    .seccion, .dolor { padding: 72px 18px; }
-    .titulo, .dolor h2 { font-size: 2.35rem; }
-    .penas { grid-template-columns: 1fr; gap: 18px; margin-top: 36px; }
-    .servicios { margin-top: 40px; grid-template-columns: 1fr; }
-    .servicios li { padding: 36px 20px; }
-    .tarjetas { grid-template-columns: 1fr; gap: 36px; margin-top: 40px; }
-    .foto { aspect-ratio: 4 / 5; }
-    .duo { gap: 28px; }
-    .foto.alta { aspect-ratio: 4 / 5; }
-    .valor { padding: 76px 18px; }
-    .contenido h2 { margin-bottom: 40px; }
-    .cifras { grid-template-columns: repeat(2, 1fr); gap: 28px 0; }
-    .cifras div + div { border-left: none; }
-    .cifras strong { font-size: 2.8rem; }
-    .extras { display: grid; gap: 18px; margin-top: 44px; padding-top: 28px; font-size: 1.25rem; }
-    .resenas { grid-template-columns: 1fr; gap: 32px; margin-top: 40px; }
-    .resenas p { font-size: 1.1rem; }
-    .cta { padding: 72px 18px; }
+  @media (max-width: 980px) {
+    .hero__shade { background: linear-gradient(90deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.85) 55%, rgba(255,255,255,.5) 100%); }
+    .quick { flex-wrap: wrap; width: 100%; }
+    .quick__field { flex: 1 1 30%; }
+    .quick__btn { flex: 1 1 100%; margin: 6px 0 0; }
   }
-  .dolor { background: var(--tinta); color: #f3eadb; padding: 120px 40px; }
-  .dolor h2 { font-size: clamp(2.4rem, 5vw, 4rem); max-width: 900px; }
-  .penas { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; }
-  .penas li { border-top: 1px solid rgba(255,255,255,.35); padding-top: 24px; font: italic 400 1.6rem/1.25 var(--serif); }
-  .cierre { margin-top: 56px; font: 500 .8rem var(--sans); letter-spacing: .25em; text-transform: uppercase; color: var(--secundario); }
-  .servicios h3 { font-size: 1.5rem; margin: 0; }
-  .servicios .det { opacity: .85; font-size: .98rem; }
-  .tarjetas article { position: relative; }
-  .enlace-prop { color: inherit; text-decoration: none; }
-  .enlace-prop::after { content: ''; position: absolute; inset: 0; }
-  .tarjetas article:hover .enlace-prop { text-decoration: underline; }
-  .tarjetas article:has(a:focus-visible) { outline: 3px solid var(--tinta); outline-offset: 10px; }
-  .visitar { display: block; font: 500 .72rem var(--sans); letter-spacing: .25em; text-transform: uppercase; margin-bottom: 10px; }
-  .resenas { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; margin-top: 64px; }
-  .resenas blockquote { margin: 0; border-top: 2px solid var(--tinta); padding-top: 20px; }
-  .resenas p { font: italic 400 1.2rem/1.5 var(--serif); }
-  .resenas cite { font: 500 .75rem var(--sans); letter-spacing: .25em; text-transform: uppercase; font-style: normal; }
-  .cta { background: var(--secundario); text-align: center; padding: 110px 24px; }
-  .cta p { max-width: 620px; margin: 0 auto 32px; }
+  @media (max-width: 760px) {
+    .hero { min-height: auto; }
+    .hero__media { bottom: auto; height: 46vh; }
+    .hero__shade { bottom: auto; height: 46vh; background: linear-gradient(180deg, rgba(255,255,255,.2) 0%, rgba(255,255,255,0) 40%, rgba(243,249,253,1) 100%); }
+    .hero__inner { padding: calc(46vh - var(--header-h) - 70px) 0 120px; }
+    .hero__inner .eyebrow { background: rgba(255,255,255,.92); padding: 8px 12px; border-radius: 999px; width: fit-content; max-width: 100%; font-size: .62rem; letter-spacing: .12em; line-height: 1.4; }
+    .hero__inner .eyebrow::after { display: none; }
+    .quick { flex-direction: column; }
+    .quick__field { flex: auto; }
+    .quick__field + .quick__field::before { left: 14px; right: 14px; top: -2px; bottom: auto; width: auto; height: 1px; }
+    .quick select { max-width: none; width: 100%; }
+    .hero__highlights { grid-template-columns: 1fr; gap: 22px; }
+    .hero__highlights li + li { border-left: 0; border-top: 1px solid var(--line); padding-top: 22px; }
+  }
+
+  /* Nosotros */
+  .about__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 88px); align-items: center; }
+  .about__media { position: relative; }
+  .about__media img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
+  .about__badge { position: absolute; right: -20px; bottom: -28px; display: flex; align-items: center; gap: 14px; max-width: 250px; padding: 18px 22px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); font-size: .88rem; color: var(--muted); animation: float 6s ease-in-out infinite; }
+  .about__badge strong { font: 300 2.6rem/1 var(--font-display); color: var(--blue); }
+  @keyframes float { 50% { transform: translateY(-10px); } }
+  .about .section-head { margin-bottom: 28px; }
+  .checks { list-style: none; display: grid; gap: 12px; margin-bottom: 30px; }
+  .checks li { display: flex; gap: 12px; align-items: center; font-weight: 500; color: var(--navy); }
+  .checks li::before { content: ''; width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; background: var(--sky-100) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f6fd1' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat; }
+  .about__stats { margin-top: clamp(64px, 8vw, 100px); padding-top: 48px; border-top: 1px solid var(--line); }
+  @media (max-width: 900px) {
+    .about__grid { grid-template-columns: 1fr; }
+    .about__badge { right: 12px; }
+  }
+
+  .split-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 56px; }
+  .split-head :global(.section-head) { margin-bottom: 0; }
+
+  /* Pasos */
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; position: relative; }
+  .steps::before { content: ''; position: absolute; top: 30px; left: 8%; right: 8%; height: 2px; background: repeating-linear-gradient(90deg, var(--sky-300) 0 8px, transparent 8px 16px); }
+  .steps li { position: relative; text-align: center; padding: 0 8px; }
+  .steps__num { display: grid; place-items: center; width: 62px; height: 62px; margin: 0 auto 22px; border-radius: 50%; background: #fff; border: 2px solid var(--sky-300); font: 500 1.1rem var(--font-display); color: var(--blue); box-shadow: 0 0 0 8px #fff; transition: background .35s, color .35s, transform .35s var(--ease); }
+  .steps li:hover .steps__num { background: var(--navy); color: #fff; border-color: var(--navy); transform: scale(1.08); }
+  .steps h3 { font-size: 1.15rem; font-weight: 600; }
+  .steps p { color: var(--muted); font-size: .95rem; }
+  @media (max-width: 900px) {
+    .steps { grid-template-columns: 1fr 1fr; row-gap: 44px; }
+    .steps::before { display: none; }
+  }
+  @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+
+  .center-link { text-align: center; margin: 44px 0 0; }
+
+  /* Propiedades */
+  .prop { position: relative; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4 / 4.4; background: var(--navy); box-shadow: var(--shadow); }
+  .prop img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .prop:hover img { transform: scale(1.07); }
+  .prop::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(11, 37, 69, .88)); pointer-events: none; }
+  .prop__info { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 26px; color: rgba(255,255,255,.85); transition: transform .5s var(--ease); }
+  .prop:hover .prop__info { transform: translateY(-6px); }
+  .prop h3 { color: #fff; font-size: 1.5rem; font-weight: 500; margin-bottom: 4px; }
+  .prop h3 a { color: inherit; text-decoration: none; }
+  .prop h3 a::after { content: ''; position: absolute; inset: -400px 0 0; }
+  .prop:has(a:focus-visible) { outline: 3px solid var(--sky); outline-offset: 3px; }
+  .prop p { margin: 0; font-size: .92rem; }
+  .chips { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 40px; }
+  .chips a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--navy); text-decoration: none; font: 500 .9rem var(--font-display); transition: background .3s, color .3s, border-color .3s, transform .3s var(--ease); }
+  .chips a:hover { background: var(--navy); color: #fff; border-color: var(--navy); transform: translateY(-2px); }
+  .chips :global(.icon) { color: var(--sky); }
+
+  /* Opiniones */
+  .review { margin: 0; display: flex; flex-direction: column; padding: 32px 30px; background: #fff; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow-sm); transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+  .review:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+  .review__stars { color: #f2b632; letter-spacing: 3px; margin-bottom: 16px; }
+  .review blockquote { margin: 0 0 22px; flex: 1; }
+  .review blockquote p { margin: 0; color: #33475f; font-size: 1rem; line-height: 1.7; }
+  .review figcaption { display: grid; padding-top: 18px; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  .review figcaption strong { font: 600 1rem var(--font-display); color: var(--navy); }
 </style>

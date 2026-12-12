@@ -1,0 +1,379 @@
+---
+import T from './T.astro';
+import Icon from './Icon.astro';
+import { needs, propertyTypes, locations, bedrooms, contact } from '../data/site.js';
+
+// Si se define PUBLIC_FORM_ENDPOINT (Formspree, Web3Forms, etc.), el formulario envía ahí.
+// Si no, al validar ofrece enviar la solicitud por WhatsApp o correo con los datos ya escritos.
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+---
+<form
+  class="proposal"
+  id="proposal-form"
+  action={endpoint || `mailto:${contact.email}`}
+  method="post"
+  enctype={endpoint ? undefined : 'text/plain'}
+  data-endpoint={endpoint}
+  data-whatsapp={contact.whatsapp}
+  data-email={contact.email}
+  aria-labelledby="proposal-title"
+>
+  <div class="proposal__head">
+    <p class="eyebrow"><T en="Free, no commitment" es="Gratis y sin compromiso" /></p>
+    <T as="h2" id="proposal-title" en="Request a Proposal" es="Solicita una propuesta" />
+    <T as="p" en="Tell us about you and your property. Fields marked * are required." es="Cuéntanos sobre ti y tu propiedad. Los campos con * son obligatorios." />
+  </div>
+
+  <div class="proposal__body" id="proposal-body">
+    <fieldset>
+      <legend><span class="step">1</span><T en="About you" es="Sobre ti" /></legend>
+      <div class="row">
+        <div class="field">
+          <label for="f-name"><T en="Full name" es="Nombre completo" /> <span aria-hidden="true">*</span></label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="100" aria-describedby="e-name" />
+          <p class="field__error" id="e-name"></p>
+        </div>
+        <div class="field">
+          <label for="f-email"><T en="Email" es="Correo electrónico" /> <span aria-hidden="true">*</span></label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="e-email" />
+          <p class="field__error" id="e-email"></p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="f-phone"><T en="Phone or WhatsApp" es="Teléfono o WhatsApp" /> <span aria-hidden="true">*</span></label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="+1 555 123 4567" aria-describedby="e-phone" />
+          <p class="field__error" id="e-phone"></p>
+        </div>
+        <div class="field">
+          <label for="f-residence"><T en="Where do you live?" es="¿Dónde vives?" /> <span aria-hidden="true">*</span></label>
+          <input id="f-residence" name="residence" type="text" autocomplete="country-name" required maxlength="100" data-ph-en="City, country" data-ph-es="Ciudad, país" placeholder="City, country" aria-describedby="e-residence" />
+          <p class="field__error" id="e-residence"></p>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="step">2</span><T en="Your property" es="Tu propiedad" /></legend>
+      <div class="row row--3">
+        <div class="field">
+          <label for="f-type"><T en="Property type" es="Tipo de propiedad" /> <span aria-hidden="true">*</span></label>
+          <select id="f-type" name="property_type" required aria-describedby="e-type">
+            <option value="" data-en="Select…" data-es="Selecciona…">Select…</option>
+            {propertyTypes.map((o) => <option value={o.value} data-en={o.en} data-es={o.es}>{o.en}</option>)}
+          </select>
+          <p class="field__error" id="e-type"></p>
+        </div>
+        <div class="field">
+          <label for="f-location"><T en="Location" es="Ubicación" /> <span aria-hidden="true">*</span></label>
+          <select id="f-location" name="location" required aria-describedby="e-location">
+            <option value="" data-en="Select…" data-es="Selecciona…">Select…</option>
+            {locations.map((o) => <option value={o.value} data-en={o.en} data-es={o.es}>{o.en}</option>)}
+          </select>
+          <p class="field__error" id="e-location"></p>
+        </div>
+        <div class="field">
+          <label for="f-bedrooms"><T en="Bedrooms" es="Habitaciones" /> <span aria-hidden="true">*</span></label>
+          <select id="f-bedrooms" name="bedrooms" required aria-describedby="e-bedrooms">
+            <option value="" data-en="Select…" data-es="Selecciona…">Select…</option>
+            {bedrooms.map((o) => <option value={o.value} data-en={o.en} data-es={o.es}>{o.en}</option>)}
+          </select>
+          <p class="field__error" id="e-bedrooms"></p>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="needs" aria-describedby="e-needs">
+      <legend><span class="step">3</span><T en="What do you need? *" es="¿Qué necesitas? *" /></legend>
+      <T as="p" class="hint" en="Choose one or more." es="Elige una o más opciones." />
+      <div class="needs__grid">
+        {needs.map((n) => (
+          <label class="need">
+            <input type="checkbox" name="needs" value={n.value} data-label-en={n.en} data-label-es={n.es} />
+            <span class="need__box">
+              <span class="need__check" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <T en={n.en} es={n.es} />
+            </span>
+          </label>
+        ))}
+      </div>
+      <p class="field__error" id="e-needs"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="step">4</span><T en="Anything we should know?" es="¿Algo más que debamos saber?" /></legend>
+      <div class="field">
+        <label for="f-message" class="sr-only"><T en="Anything we should know?" es="¿Algo más que debamos saber?" /></label>
+        <textarea id="f-message" name="message" rows="4" maxlength="1500" data-ph-en="Current rental situation, dates, number of units, questions…" data-ph-es="Situación actual de alquiler, fechas, número de unidades, preguntas…" placeholder="Current rental situation, dates, number of units, questions…" aria-describedby="e-message"></textarea>
+        <p class="field__error" id="e-message"></p>
+      </div>
+    </fieldset>
+
+    <div class="hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off" /></label></div>
+
+    <div class="proposal__submit">
+      <button class="btn btn--primary" type="submit" id="proposal-btn">
+        <T en="Send my request" es="Enviar mi solicitud" /><span class="btn__arrow" aria-hidden="true">→</span>
+      </button>
+      <p class="privacy"><Icon name="shield" size={16} /><T en="Your information is only used to prepare your proposal." es="Tu información solo se usa para preparar tu propuesta." /></p>
+    </div>
+    <p class="form-status" id="form-status" role="alert"></p>
+  </div>
+
+  <div class="proposal__done" id="proposal-done" hidden tabindex="-1">
+    <span class="done__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <div data-mode="sent" hidden>
+      <T as="h3" en="Thank you! Your request was sent." es="¡Gracias! Tu solicitud fue enviada." />
+      <T as="p" en="Our team will review your property and contact you soon with a tailored proposal." es="Nuestro equipo revisará tu propiedad y te contactará pronto con una propuesta a la medida." />
+    </div>
+    <div data-mode="handoff" hidden>
+      <T as="h3" en="Almost done! Send your request" es="¡Casi listo! Envía tu solicitud" />
+      <T as="p" en="Your details are ready. Choose how to send them to our team and we will reply with your proposal." es="Tus datos están listos. Elige cómo enviarlos a nuestro equipo y te responderemos con tu propuesta." />
+      <div class="btn-row">
+        <a class="btn btn--primary" id="send-wa" href="#" target="_blank" rel="noopener noreferrer"><T en="Send via WhatsApp" es="Enviar por WhatsApp" /><span class="btn__arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--outline" id="send-mail" href="#"><T en="Send via email" es="Enviar por correo" /></a>
+      </div>
+    </div>
+    <button class="link-arrow again" type="button" id="proposal-again"><T en="Edit my request" es="Editar mi solicitud" /></button>
+  </div>
+</form>
+
+<script>
+  const form = document.getElementById('proposal-form') as HTMLFormElement | null;
+  if (form) {
+    form.noValidate = true;
+    const lang = () => (document.documentElement.lang === 'es' ? 'es' : 'en');
+    const msgs = {
+      en: {
+        required: 'This field is required.',
+        name: 'Please enter your full name.',
+        email: 'Please enter a valid email, e.g. name@email.com.',
+        phone: 'Please enter a valid phone number (at least 7 digits).',
+        select: 'Please choose an option.',
+        needs: 'Please choose at least one option.',
+        long: 'Please keep it under 1,500 characters.',
+        summary: 'Please check the highlighted fields.',
+        error: 'We could not send your request. Please try again or contact us on WhatsApp.',
+        sending: 'Sending…',
+      },
+      es: {
+        required: 'Este campo es obligatorio.',
+        name: 'Escribe tu nombre completo.',
+        email: 'Escribe un correo válido, p. ej. nombre@correo.com.',
+        phone: 'Escribe un teléfono válido (mínimo 7 dígitos).',
+        select: 'Elige una opción.',
+        needs: 'Elige al menos una opción.',
+        long: 'Usa menos de 1.500 caracteres.',
+        summary: 'Revisa los campos marcados.',
+        error: 'No pudimos enviar tu solicitud. Inténtalo de nuevo o escríbenos por WhatsApp.',
+        sending: 'Enviando…',
+      },
+    };
+    type Key = keyof typeof msgs.en;
+    const t = (k: Key) => msgs[lang()][k];
+
+    const $ = <T extends Element>(sel: string) => form.querySelector(sel) as T;
+    const fields: Record<string, { el: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement; err: HTMLElement; check: (v: string) => Key | '' }> = {
+      name: { el: $('#f-name'), err: $('#e-name'), check: (v) => (v.trim().length < 2 ? 'name' : '') },
+      email: { el: $('#f-email'), err: $('#e-email'), check: (v) => (!v.trim() ? 'required' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'email') },
+      phone: { el: $('#f-phone'), err: $('#e-phone'), check: (v) => (!v.trim() ? 'required' : /^[+()\d\s.-]+$/.test(v.trim()) && v.replace(/\D/g, '').length >= 7 ? '' : 'phone') },
+      residence: { el: $('#f-residence'), err: $('#e-residence'), check: (v) => (v.trim().length < 2 ? 'required' : '') },
+      type: { el: $('#f-type'), err: $('#e-type'), check: (v) => (v ? '' : 'select') },
+      location: { el: $('#f-location'), err: $('#e-location'), check: (v) => (v ? '' : 'select') },
+      bedrooms: { el: $('#f-bedrooms'), err: $('#e-bedrooms'), check: (v) => (v ? '' : 'select') },
+      message: { el: $('#f-message'), err: $('#e-message'), check: (v) => (v.length > 1500 ? 'long' : '') },
+    };
+    const needBoxes = [...form.querySelectorAll<HTMLInputElement>('input[name="needs"]')];
+    const needsErr = $('#e-needs') as HTMLElement;
+    const needsSet = $('.needs') as HTMLElement;
+    const status = $('#form-status') as HTMLElement;
+    let submitted = false;
+
+    const showError = (f: (typeof fields)[string], key: Key | '') => {
+      f.err.textContent = key ? t(key) : '';
+      f.err.dataset.key = key;
+      f.el.setAttribute('aria-invalid', key ? 'true' : 'false');
+      f.el.closest('.field')?.classList.toggle('has-error', !!key);
+      f.el.closest('.field')?.classList.toggle('is-valid', !key && !!f.el.value);
+    };
+    const validateField = (name: string) => {
+      const f = fields[name];
+      const key = f.check(f.el.value);
+      showError(f, key);
+      return !key;
+    };
+    const validateNeeds = () => {
+      const ok = needBoxes.some((b) => b.checked);
+      needsErr.textContent = ok ? '' : t('needs');
+      needsErr.dataset.key = ok ? '' : 'needs';
+      needsSet.classList.toggle('has-error', !ok);
+      return ok;
+    };
+
+    Object.entries(fields).forEach(([name, f]) => {
+      f.el.addEventListener('blur', () => { if (f.el.value || submitted) validateField(name); });
+      f.el.addEventListener('input', () => { if (submitted || f.el.closest('.field')?.classList.contains('has-error')) validateField(name); });
+      f.el.addEventListener('change', () => { if (submitted || f.el.tagName === 'SELECT') validateField(name); });
+    });
+    needBoxes.forEach((b) => b.addEventListener('change', () => { if (submitted) validateNeeds(); }));
+
+    // Traduce los mensajes visibles al cambiar de idioma
+    document.addEventListener('langchange', () => {
+      form.querySelectorAll<HTMLElement>('.field__error').forEach((el) => { if (el.dataset.key) el.textContent = t(el.dataset.key as Key); });
+      if (status.dataset.key) status.textContent = t(status.dataset.key as Key);
+    });
+
+    // Prellenar desde la URL (?type=&location=&need=)
+    const params = new URLSearchParams(location.search);
+    const preset = (sel: HTMLSelectElement, v: string | null) => { if (v && [...sel.options].some((o) => o.value === v)) sel.value = v; };
+    preset(fields.type.el as HTMLSelectElement, params.get('type'));
+    preset(fields.location.el as HTMLSelectElement, params.get('location'));
+    params.getAll('need').forEach((v) => needBoxes.forEach((b) => { if (b.value === v) b.checked = true; }));
+
+    const label = (sel: HTMLSelectElement) => sel.selectedOptions[0]?.textContent?.trim() || '';
+    const summary = () => {
+      const es = lang() === 'es';
+      const chosen = needBoxes.filter((b) => b.checked).map((b) => (es ? b.dataset.labelEs : b.dataset.labelEn)).join(', ');
+      const lines = es
+        ? ['Hola ONSITE, quiero solicitar una propuesta de administración.', '',
+          `Nombre: ${fields.name.el.value.trim()}`, `Correo: ${fields.email.el.value.trim()}`, `Teléfono/WhatsApp: ${fields.phone.el.value.trim()}`,
+          `Vivo en: ${fields.residence.el.value.trim()}`, `Tipo de propiedad: ${label(fields.type.el as HTMLSelectElement)}`,
+          `Ubicación: ${label(fields.location.el as HTMLSelectElement)}`, `Habitaciones: ${label(fields.bedrooms.el as HTMLSelectElement)}`, `Necesito: ${chosen}`]
+        : ['Hello ONSITE, I would like to request a management proposal.', '',
+          `Name: ${fields.name.el.value.trim()}`, `Email: ${fields.email.el.value.trim()}`, `Phone/WhatsApp: ${fields.phone.el.value.trim()}`,
+          `I live in: ${fields.residence.el.value.trim()}`, `Property type: ${label(fields.type.el as HTMLSelectElement)}`,
+          `Location: ${label(fields.location.el as HTMLSelectElement)}`, `Bedrooms: ${label(fields.bedrooms.el as HTMLSelectElement)}`, `I need: ${chosen}`];
+      const note = fields.message.el.value.trim();
+      if (note) lines.push(`${es ? 'Notas' : 'Notes'}: ${note}`);
+      return lines.join('\n');
+    };
+
+    const body = $('#proposal-body') as HTMLElement;
+    const done = $('#proposal-done') as HTMLElement;
+    const showDone = (mode: 'sent' | 'handoff') => {
+      done.querySelectorAll<HTMLElement>('[data-mode]').forEach((el) => (el.hidden = el.dataset.mode !== mode));
+      body.hidden = true;
+      done.hidden = false;
+      done.focus();
+      done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+    $('#proposal-again').addEventListener('click', () => {
+      done.hidden = true;
+      body.hidden = false;
+      fields.name.el.focus();
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitted = true;
+      const results = Object.keys(fields).map((n) => validateField(n));
+      const needsOk = validateNeeds();
+      if (results.includes(false) || !needsOk) {
+        status.dataset.key = 'summary';
+        status.textContent = t('summary');
+        const firstBad = form.querySelector<HTMLElement>('[aria-invalid="true"]') || needBoxes[0];
+        firstBad.focus();
+        return;
+      }
+      status.dataset.key = '';
+      status.textContent = '';
+      if ((form.querySelector('input[name="company"]') as HTMLInputElement).value) return; // bot
+
+      const endpoint = form.dataset.endpoint;
+      if (endpoint) {
+        const btn = $('#proposal-btn') as HTMLButtonElement;
+        btn.disabled = true;
+        btn.classList.add('is-loading');
+        try {
+          const data = new FormData(form);
+          data.set('needs', needBoxes.filter((b) => b.checked).map((b) => b.value).join(', '));
+          data.set('_subject', 'New proposal request · ONSITE website');
+          const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+          if (!res.ok) throw new Error(String(res.status));
+          showDone('sent');
+          form.reset();
+        } catch {
+          status.dataset.key = 'error';
+          status.textContent = t('error');
+        } finally {
+          btn.disabled = false;
+          btn.classList.remove('is-loading');
+        }
+        return;
+      }
+
+      const text = summary();
+      ($('#send-wa') as HTMLAnchorElement).href = `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(text)}`;
+      ($('#send-mail') as HTMLAnchorElement).href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(lang() === 'es' ? 'Solicitud de propuesta' : 'Proposal request')}&body=${encodeURIComponent(text)}`;
+      showDone('handoff');
+    });
+  }
+</script>
+
+<style>
+  .proposal { position: relative; background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--line); box-shadow: var(--shadow-lg); padding: clamp(28px, 4vw, 48px); overflow: hidden; }
+  .proposal::before { content: ''; position: absolute; inset: 0 0 auto; height: 5px; background: linear-gradient(90deg, var(--navy), var(--blue), var(--sky)); background-size: 200% 100%; animation: shimmer 6s linear infinite; }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+  .proposal__head h2 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); font-weight: 600; margin-bottom: 8px; }
+  .proposal__head p:not(.eyebrow) { color: var(--muted); }
+  .proposal__head { margin-bottom: 18px; }
+
+  fieldset { border: 0; padding: 0; margin: 0 0 8px; min-width: 0; }
+  legend { display: flex; align-items: center; gap: 12px; padding: 22px 0 16px; font: 600 1.05rem var(--font-display); color: var(--navy); }
+  .step { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--sky-100); color: var(--blue); font-size: .82rem; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  .row--3 { grid-template-columns: repeat(3, 1fr); }
+  .field { display: grid; gap: 6px; margin-bottom: 4px; }
+  .field label { font-size: .88rem; font-weight: 500; color: #33475f; }
+  .field label span[aria-hidden] { color: var(--blue); }
+  input, select, textarea {
+    width: 100%; min-height: 50px; padding: 12px 16px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--sky-50);
+    font: 400 1rem var(--font-body); color: var(--ink); transition: border-color .25s, background .25s, box-shadow .25s;
+  }
+  select { appearance: none; padding-right: 40px; cursor: pointer; background: var(--sky-50) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230b2545' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 16px center no-repeat; }
+  textarea { resize: vertical; min-height: 120px; }
+  input::placeholder, textarea::placeholder { color: #8b9ab0; }
+  input:hover, select:hover, textarea:hover { border-color: var(--sky-300); }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); background-color: #fff; box-shadow: 0 0 0 4px rgba(31, 111, 209, .12); }
+  .field.is-valid input, .field.is-valid select { border-color: rgba(26, 138, 90, .45); }
+  .field.has-error input, .field.has-error select, .field.has-error textarea { border-color: var(--error); background-color: #fff7f6; }
+  .field__error { min-height: 1.35em; margin: 0; font-size: .82rem; color: var(--error); }
+  .field.has-error input, .needs.has-error .need__box { animation: shake .4s; }
+  @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+  .hint { margin: -8px 0 12px; font-size: .88rem; color: var(--muted); }
+  .needs__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .need { position: relative; cursor: pointer; }
+  .need input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; }
+  .need__box { display: flex; align-items: center; gap: 12px; height: 100%; padding: 14px 16px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--sky-50); font-weight: 500; font-size: .95rem; color: var(--navy); transition: border-color .25s, background .25s, transform .25s var(--ease), box-shadow .25s; }
+  .need:hover .need__box { border-color: var(--sky-300); transform: translateY(-2px); }
+  .need__check { display: grid; place-items: center; flex-shrink: 0; width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid #b8c7d8; background: #fff; color: transparent; transition: background .25s, border-color .25s, color .25s; }
+  .need input:checked + .need__box { border-color: var(--blue); background: #fff; box-shadow: 0 6px 16px -10px rgba(31, 111, 209, .6); }
+  .need input:checked + .need__box .need__check { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .need input:focus-visible + .need__box { outline: 3px solid var(--sky); outline-offset: 2px; }
+  .needs.has-error .need__box { border-color: rgba(194, 54, 43, .5); }
+  .needs .field__error { margin-top: 8px; }
+
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .proposal__submit { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 18px; }
+  .proposal__submit .btn { min-width: 220px; min-height: 54px; font-size: 1.02rem; }
+  .btn.is-loading { opacity: .7; pointer-events: none; }
+  .privacy { display: flex; align-items: center; gap: 8px; margin: 0; font-size: .85rem; color: var(--muted); }
+  .privacy :global(.icon) { color: var(--ok); }
+  .form-status { margin: 14px 0 0; color: var(--error); font-weight: 500; }
+  .form-status:empty { display: none; }
+
+  .proposal__done { text-align: center; padding: 28px 0 8px; animation: pop .6s var(--ease); }
+  .proposal__done:focus { outline: none; }
+  @keyframes pop { from { opacity: 0; transform: scale(.96); } }
+  .done__icon { display: grid; place-items: center; width: 76px; height: 76px; margin: 0 auto 22px; border-radius: 50%; background: linear-gradient(140deg, var(--blue), var(--sky)); color: #fff; box-shadow: 0 0 0 10px var(--sky-100); }
+  .proposal__done h3 { font-size: 1.6rem; }
+  .proposal__done p { color: var(--muted); max-width: 460px; margin-inline: auto; }
+  .proposal__done .btn-row { justify-content: center; margin-top: 22px; }
+  .again { margin-top: 22px; border: 0; background: none; cursor: pointer; text-decoration: underline; color: var(--muted); }
+
+  @media (max-width: 760px) {
+    .row, .row--3 { grid-template-columns: 1fr; }
+    .proposal__submit .btn { width: 100%; }
+  }
+</style>

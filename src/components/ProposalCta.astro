@@ -1,0 +1,19 @@
+---
+import T from './T.astro';
+import { contact } from '../data/site.js';
+---
+<section class="cta-band" aria-labelledby="cta-title">
+  <video class="cta-band__video" autoplay muted loop playsinline preload="none" poster="/images/sunset.webp" aria-hidden="true">
+    <source src="/videos/sunset.mp4" type="video/mp4" />
+  </video>
+  <div class="cta-band__overlay" aria-hidden="true"></div>
+  <div class="wrap cta-band__inner">
+    <p class="eyebrow eyebrow--light reveal"><T en="Own a property in Jacó?" es="¿Tienes una propiedad en Jacó?" /></p>
+    <T as="h2" id="cta-title" class="cta-band__title reveal" en="Stop managing. Start earning." es="Deja de administrar. Empieza a ganar." style="--d:.06s" />
+    <T as="p" class="reveal" en="Tell us about your property and receive a tailored management proposal. No cost, no commitment." es="Cuéntanos de tu propiedad y recibe una propuesta de administración a la medida. Sin costo ni compromiso." style="--d:.12s" />
+    <div class="btn-row reveal" style="--d:.18s">
+      <a class="btn btn--light" href="/contact#proposal"><T en="Request a Proposal" es="Solicitar propuesta" /><span class="btn__arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost-light" href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    </div>
+  </div>
+</section>

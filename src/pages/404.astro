@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import T from '../components/T.astro';
+---
+<Layout titleEn="Page not found" titleEs="Página no encontrada">
+  <section class="nf">
+    <div class="wrap">
+      <p class="nf__code">404</p>
+      <T as="h1" en="This page went to the beach" es="Esta página se fue a la playa" />
+      <T as="p" en="The page you are looking for doesn’t exist or was moved." es="La página que buscas no existe o fue movida." />
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/"><T en="Back home" es="Volver al inicio" /></a>
+        <a class="btn btn--outline" href="/contact"><T en="Contact us" es="Contáctanos" /></a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .nf { min-height: 80vh; display: grid; place-items: center; text-align: center; padding: calc(var(--header-h) + 40px) 0 80px; background: linear-gradient(180deg, var(--sky-50), #fff); }
+  .nf__code { font: 200 clamp(6rem, 18vw, 11rem)/1 var(--font-display); background: linear-gradient(120deg, var(--navy), var(--sky)); -webkit-background-clip: text; background-clip: text; color: transparent; margin: 0; }
+  .nf p { color: var(--muted); }
+  .btn-row { justify-content: center; margin-top: 24px; }
+</style>

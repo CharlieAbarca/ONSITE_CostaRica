@@ -1,0 +1,80 @@
+---
+import Layout from '../layouts/Layout.astro';
+import T from '../components/T.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ProposalCta from '../components/ProposalCta.astro';
+import { areas, properties } from '../data/site.js';
+---
+<Layout titleEn="Areas we serve" titleEs="Zonas que atendemos" description="Property management in Jacó Center, North and South Jacó, Playa Hermosa, Herradura and the Central Pacific coast of Costa Rica.">
+  <PageHero kickerEn="Areas" kickerEs="Zonas" titleEn="Local knowledge in every corner of Jacó" titleEs="Conocimiento local en cada rincón de Jacó"
+    leadEn="Each area has its own guests, seasons and rental potential. We know them street by street."
+    leadEs="Cada zona tiene sus propios huéspedes, temporadas y potencial de alquiler. Las conocemos calle por calle." />
+
+  <section class="section">
+    <div class="wrap areas-layout">
+      <div class="areas-list">
+        {areas.map((a, i) => (
+          <article class="area reveal" id={a.slug} style={`--d:${(i % 2) * 0.08}s`}>
+            <span class="area__pin"><Icon name="pin" size={22} /></span>
+            <div>
+              <T class="area__tag" en={a.tagEn} es={a.tagEs} />
+              <T as="h2" en={a.en} es={a.es} />
+              <T as="p" en={a.dEn} es={a.dEs} />
+              <a class="link-arrow" href={`/contact?location=${a.slug}#proposal`}><T en="Request a proposal here" es="Solicitar propuesta aquí" /><span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <aside class="map reveal reveal--zoom" aria-label="Map">
+        <iframe title="Map of Jacó, Costa Rica" src="https://www.google.com/maps?q=Jac%C3%B3%2C%20Puntarenas%2C%20Costa%20Rica&z=12&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap">
+      <SectionHead center kickerEn="Our properties" kickerEs="Nuestras propiedades" titleEn="Properties we manage" titleEs="Propiedades que administramos"
+        leadEn="Planning a holiday? Book directly with the properties below." leadEs="¿Planeas unas vacaciones? Reserva directamente en estas propiedades." />
+      <div class="grid grid-3">
+        {properties.map((p, i) => (
+          <article class="card prop-card reveal" style={`--d:${i * 0.1}s`}>
+            <div class="prop-card__img"><img src={`/images/properties/${p.img}.webp`} alt={`${p.name}, Jacó`} width="900" height="800" loading="lazy" /></div>
+            <h3>{p.name}</h3>
+            <T as="p" en={p.en} es={p.es} />
+            {p.url
+              ? <a class="btn btn--outline" href={p.url} target="_blank" rel="noopener noreferrer"><T en="Visit website" es="Visitar sitio web" /><span class="btn__arrow" aria-hidden="true">↗</span><span class="sr-only" data-en=" (opens in a new tab)" data-es=" (abre en una pestaña nueva)"> (opens in a new tab)</span></a>
+              : <a class="btn btn--outline" href="/contact"><T en="Ask about availability" es="Consultar disponibilidad" /><span class="btn__arrow" aria-hidden="true">→</span></a>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ProposalCta />
+</Layout>
+
+<style>
+  .areas-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start; }
+  .areas-list { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .area { display: flex; gap: 16px; padding: 26px 24px; border-radius: var(--radius); border: 1px solid var(--line); background: #fff; transition: transform .45s var(--ease), box-shadow .45s var(--ease), border-color .45s; }
+  .area:hover, .area:target { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--sky-300); }
+  .area__pin { flex-shrink: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--sky-50); color: var(--blue); transition: background .4s, color .4s; }
+  .area:hover .area__pin { background: var(--navy); color: #fff; }
+  .area__tag { display: inline-block; font: 600 .68rem var(--font-display); letter-spacing: .12em; text-transform: uppercase; color: var(--blue); margin-bottom: 6px; }
+  .area h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: 6px; }
+  .area p { color: var(--muted); font-size: .93rem; margin-bottom: 12px; }
+  .area .link-arrow { font-size: .88rem; }
+  .map { position: sticky; top: calc(var(--header-h) + 24px); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); aspect-ratio: 4 / 5; background: var(--sky-100); }
+  .map iframe { width: 100%; height: 100%; border: 0; }
+  .prop-card { display: flex; flex-direction: column; padding: 14px 14px 26px; }
+  .prop-card__img { border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 11; margin-bottom: 20px; }
+  .prop-card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+  .prop-card:hover img { transform: scale(1.06); }
+  .prop-card h3, .prop-card p { padding: 0 12px; }
+  .prop-card p { flex: 1; margin-bottom: 20px; }
+  .prop-card .btn { margin: 0 12px; }
+  @media (max-width: 1000px) { .areas-layout { grid-template-columns: 1fr; } .map { position: static; aspect-ratio: 16 / 10; } }
+  @media (max-width: 600px) { .areas-list { grid-template-columns: 1fr; } .map { aspect-ratio: 4 / 4; } }
+</style>

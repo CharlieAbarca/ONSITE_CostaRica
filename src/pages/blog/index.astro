@@ -1,0 +1,54 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import T from '../../components/T.astro';
+import Icon from '../../components/Icon.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import PostCard from '../../components/PostCard.astro';
+import ProposalCta from '../../components/ProposalCta.astro';
+import { posts } from '../../data/posts.js';
+import { contact } from '../../data/site.js';
+
+const resources = [
+  { icon: 'doc', en: 'Owner checklist', es: 'Lista para propietarios', dEn: 'What to prepare before renting your property.', dEs: 'Qué preparar antes de alquilar tu propiedad.', href: '/blog/second-home-checklist-costa-rica' },
+  { icon: 'trend', en: 'Income estimate', es: 'Estimación de ingresos', dEn: 'Find out what your property could earn.', dEs: 'Descubre cuánto podría generar tu propiedad.', href: '/contact?need=vacation-rental#proposal' },
+  { icon: 'chat', en: 'Talk to an expert', es: 'Habla con un experto', dEn: 'Quick answers on WhatsApp, in English or Spanish.', dEs: 'Respuestas rápidas por WhatsApp, en inglés o español.', href: `https://wa.me/${contact.whatsapp}` },
+];
+---
+<Layout titleEn="Blog & Resources" titleEs="Blog y recursos" description="Guides and resources for property owners in Jacó, Costa Rica: vacation rentals, long-term rentals and second homes.">
+  <PageHero kickerEn="Blog & resources" kickerEs="Blog y recursos" titleEn="Ideas to get more from your property" titleEs="Ideas para sacarle más a tu propiedad"
+    leadEn="Practical guides from 20 years of managing properties in Jacó." leadEs="Guías prácticas basadas en 20 años administrando propiedades en Jacó." />
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHead kickerEn="Latest articles" kickerEs="Artículos recientes" titleEn="From our blog" titleEs="Desde nuestro blog" />
+      <div class="grid grid-3">
+        {posts.map((p, i) => <PostCard post={p} delay={i * 0.1} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sky">
+    <div class="wrap">
+      <SectionHead center kickerEn="Resources" kickerEs="Recursos" titleEn="Tools for owners" titleEs="Herramientas para propietarios" />
+      <div class="grid grid-3">
+        {resources.map((r, i) => (
+          <a class="card res reveal" style={`--d:${i * 0.08}s`} href={r.href} {...(r.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+            <span class="icon-badge"><Icon name={r.icon} size={26} /></span>
+            <T as="h3" en={r.en} es={r.es} />
+            <T as="p" en={r.dEn} es={r.dEs} />
+            <span class="link-arrow" aria-hidden="true"><T en="Open" es="Abrir" /><span>→</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ProposalCta />
+</Layout>
+
+<style>
+  .res { display: block; text-decoration: none; }
+  .res .link-arrow { margin-top: 18px; }
+  .res:hover .link-arrow span:last-child { transform: translateX(4px); }
+</style>

@@ -1,0 +1,5 @@
+---
+// Texto bilingüe: <T as="h2" en="Hello" es="Hola" />
+const { as: Tag = 'span', en, es, ...rest } = Astro.props;
+---
+<Tag data-en={en} data-es={es} {...rest}>{en}</Tag>
