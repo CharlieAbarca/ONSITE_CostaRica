@@ -3,9 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import T from '../components/T.astro';
 import Icon from '../components/Icon.astro';
 import SectionHead from '../components/SectionHead.astro';
-import PlanCard from '../components/PlanCard.astro';
 import ProposalCta from '../components/ProposalCta.astro';
-import { stats, steps, plans, properties, areas, reviews, propertyTypes, locations, needs } from '../data/site.js';
+import { stats, steps, properties, areas, reviews, propertyTypes, locations, needs } from '../data/site.js';
 import { serviceList } from '../data/services.js';
 
 const highlights = [
@@ -147,16 +146,28 @@ const highlights = [
     </div>
   </section>
 
-  <!-- PLANES -->
-  <section class="section section--sky">
+  <!-- ZONAS Y PROPIEDADES -->
+  <section class="section">
     <div class="wrap">
-      <SectionHead center kickerEn="Plans" kickerEs="Planes" titleEn="A plan for every kind of owner" titleEs="Un plan para cada tipo de propietario"
-        leadEn="Four ways to work with us. Most owners start with one and add another as the property’s needs become clear."
-        leadEs="Cuatro formas de trabajar con nosotros. La mayoría empieza con una y agrega otra cuando las necesidades de la propiedad se aclaran." />
-      <div class="grid grid-4">
-        {plans.map((p, i) => <PlanCard plan={p} compact delay={i * 0.08} />)}
+      <div class="split-head">
+        <SectionHead kickerEn="Areas & properties" kickerEs="Zonas y propiedades" titleEn="Local experts across Jacó" titleEs="Expertos locales en todo Jacó"
+          leadEn="Some of the properties we proudly manage today." leadEs="Algunas de las propiedades que administramos hoy con orgullo." />
+        <a class="btn btn--outline reveal" href="/areas"><T en="See areas" es="Ver zonas" /><span class="btn__arrow" aria-hidden="true">→</span></a>
       </div>
-      <p class="center-link reveal"><a class="link-arrow" href="/plans"><T en="Compare plans in detail" es="Comparar planes en detalle" /><span aria-hidden="true">→</span></a></p>
+      <div class="grid grid-3">
+        {properties.map((p, i) => (
+          <article class="prop reveal" style={`--d:${i * 0.1}s`}>
+            <img src={`/images/properties/${p.img}.webp`} alt={`${p.name}, Jacó`} width="900" height="800" loading="lazy" />
+            <div class="prop__info">
+              <h3>{p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer">{p.name}<span class="sr-only" data-en=" (opens in a new tab)" data-es=" (abre en una pestaña nueva)"> (opens in a new tab)</span></a> : p.name}</h3>
+              <T as="p" en={p.en} es={p.es} />
+            </div>
+          </article>
+        ))}
+      </div>
+      <ul class="chips reveal">
+        {areas.map((a) => <li><a href={`/areas#${a.slug}`}><Icon name="pin" size={16} /><T en={a.en} es={a.es} /></a></li>)}
+      </ul>
     </div>
   </section>
 
@@ -180,31 +191,6 @@ const highlights = [
           </figure>
         ))}
       </div>
-    </div>
-  </section>
-
-  <!-- ZONAS Y PROPIEDADES -->
-  <section class="section">
-    <div class="wrap">
-      <div class="split-head">
-        <SectionHead kickerEn="Areas & properties" kickerEs="Zonas y propiedades" titleEn="Local experts across Jacó" titleEs="Expertos locales en todo Jacó"
-          leadEn="Some of the properties we proudly manage today." leadEs="Algunas de las propiedades que administramos hoy con orgullo." />
-        <a class="btn btn--outline reveal" href="/areas"><T en="See areas" es="Ver zonas" /><span class="btn__arrow" aria-hidden="true">→</span></a>
-      </div>
-      <div class="grid grid-3">
-        {properties.map((p, i) => (
-          <article class="prop reveal" style={`--d:${i * 0.1}s`}>
-            <img src={`/images/properties/${p.img}.webp`} alt={`${p.name}, Jacó`} width="900" height="800" loading="lazy" />
-            <div class="prop__info">
-              <h3>{p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer">{p.name}<span class="sr-only" data-en=" (opens in a new tab)" data-es=" (abre en una pestaña nueva)"> (opens in a new tab)</span></a> : p.name}</h3>
-              <T as="p" en={p.en} es={p.es} />
-            </div>
-          </article>
-        ))}
-      </div>
-      <ul class="chips reveal">
-        {areas.map((a) => <li><a href={`/areas#${a.slug}`}><Icon name="pin" size={16} /><T en={a.en} es={a.es} /></a></li>)}
-      </ul>
     </div>
   </section>
 
