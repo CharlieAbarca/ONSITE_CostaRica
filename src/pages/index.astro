@@ -110,6 +110,29 @@ import { serviceList } from '../data/services.js';
     </div>
   </section>
 
+  <!-- OPINIONES -->
+  <section class="section reviews">
+    <div class="reviews__bg" aria-hidden="true"></div>
+    <div class="wrap reviews__inner">
+      <header class="section-head center">
+        <p class="eyebrow eyebrow--light"><T en="Reviews" es="Opiniones" /></p>
+        <T as="h2" class="section-title reviews__title" en="What owners and guests say" es="Lo que dicen propietarios y huéspedes" />
+      </header>
+      <div class="grid grid-3 reviews__grid">
+        {reviews.map((r) => (
+          <figure class="review">
+            <div class="review__stars" aria-label="5/5">★★★★★</div>
+            <blockquote lang="en">
+              {r.title && <p class="review__title">{r.title}</p>}
+              <p>“{r.text}”</p>
+            </blockquote>
+            <figcaption><strong>{r.author}</strong><T en={r.roleEn} es={r.roleEs} /></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- ZONAS Y PROPIEDADES -->
   <section class="section">
     <div class="wrap">
@@ -132,29 +155,6 @@ import { serviceList } from '../data/services.js';
       <ul class="chips reveal">
         {areas.map((a) => <li><a href={`/areas#${a.slug}`}><Icon name="pin" size={16} /><T en={a.en} es={a.es} /></a></li>)}
       </ul>
-    </div>
-  </section>
-
-  <!-- OPINIONES -->
-  <section class="section reviews">
-    <div class="reviews__bg" aria-hidden="true"></div>
-    <div class="wrap reviews__inner">
-      <header class="section-head center">
-        <p class="eyebrow eyebrow--light"><T en="Reviews" es="Opiniones" /></p>
-        <T as="h2" class="section-title reviews__title" en="What owners and guests say" es="Lo que dicen propietarios y huéspedes" />
-      </header>
-      <div class="grid grid-3 reviews__grid">
-        {reviews.map((r) => (
-          <figure class="review">
-            <div class="review__stars" aria-label="5/5">★★★★★</div>
-            <blockquote lang="en">
-              {r.title && <p class="review__title">{r.title}</p>}
-              <p>“{r.text}”</p>
-            </blockquote>
-            <figcaption><strong>{r.author}</strong><T en={r.roleEn} es={r.roleEs} /></figcaption>
-          </figure>
-        ))}
-      </div>
     </div>
   </section>
 
