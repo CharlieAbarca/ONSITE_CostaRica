@@ -1,7 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import T from '../../components/T.astro';
-import Icon from '../../components/Icon.astro';
 import PageHero from '../../components/PageHero.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import PostCard from '../../components/PostCard.astro';
@@ -9,14 +8,9 @@ import ProposalCta from '../../components/ProposalCta.astro';
 import { posts } from '../../data/posts.js';
 import { contact } from '../../data/site.js';
 
-const resources = [
-  { icon: 'doc', en: 'Maintenance calendar', es: 'Calendario de mantenimiento', dEn: 'A month-by-month maintenance calendar for coastal homes.', dEs: 'Un calendario de mantenimiento mes a mes para casas de costa.', href: '/blog/coastal-maintenance-calendar-jaco' },
-  { icon: 'trend', en: 'Income estimate', es: 'Estimación de ingresos', dEn: 'Find out what your property could earn.', dEs: 'Descubre cuánto podría generar tu propiedad.', href: '/contact?need=vacation-rental#proposal' },
-  { icon: 'chat', en: 'Talk to an expert', es: 'Habla con un experto', dEn: 'Quick answers on WhatsApp, in English or Spanish.', dEs: 'Respuestas rápidas por WhatsApp, en inglés o español.', href: `https://wa.me/${contact.whatsapp}` },
-];
 ---
 <Layout titleEn="Blog & Resources" titleEs="Blog y recursos"
-  seoTitleEn="Costa Rica Property Owner Blog & Resources | ONSITE"
+  seoTitleEn="Costa Rica Property Owner Blog | ONSITE"
   seoTitleEs="Blog para Propietarios en Costa Rica | ONSITE"
   description="Guides for property owners in Costa Rica: renting a condo in Jacó, managing a property from abroad, coastal maintenance and vacation rental tips."
   descriptionEs="Guías para propietarios en Costa Rica: alquilar un condominio en Jacó, administrar una propiedad desde el extranjero, mantenimiento costero y consejos de alquiler vacacional.">
@@ -32,21 +26,6 @@ const resources = [
     </div>
   </section>
 
-  <section class="section section--sky">
-    <div class="wrap">
-      <SectionHead center kickerEn="Resources" kickerEs="Recursos" titleEn="Tools for owners" titleEs="Herramientas para propietarios" />
-      <div class="grid grid-3">
-        {resources.map((r, i) => (
-          <a class="card res reveal" style={`--d:${i * 0.08}s`} href={r.href} {...(r.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-            <span class="icon-badge"><Icon name={r.icon} size={26} /></span>
-            <T as="h3" en={r.en} es={r.es} />
-            <T as="p" en={r.dEn} es={r.dEs} />
-            <span class="link-arrow" aria-hidden="true"><T en="Open" es="Abrir" /><span>→</span></span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
 
   <ProposalCta />
 </Layout>

@@ -20,7 +20,7 @@ const serviceSchema = {
 };
 ---
 <Layout titleEn={service.titleEn} titleEs={service.titleEs} description={service.leadEn} descriptionEs={service.leadEs} schema={[serviceSchema]}>
-  <PageHero kickerEn={service.en} kickerEs={service.es} titleEn={service.titleEn} titleEs={service.titleEs} leadEn={service.leadEn} leadEs={service.leadEs}>
+  <PageHero img={`/images/services/${service.slug}.webp`} kickerEn={service.en} kickerEs={service.es} titleEn={service.titleEn} titleEs={service.titleEs} leadEn={service.leadEn} leadEs={service.leadEs}>
     <div class="btn-row hero-actions">
       <a class="btn btn--primary" href="/contact#proposal"><T en="Request a proposal" es="Solicitar propuesta" /><span class="btn__arrow" aria-hidden="true">→</span></a>
       <a class="btn btn--outline" href="/plans"><T en="See management plans" es="Ver planes" /></a>

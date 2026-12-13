@@ -278,7 +278,7 @@ html[lang='en'] .lang-toggle [data-l='en'], html[lang='es'] .lang-toggle [data-l
 .cta-band p { max-width: 520px; color: rgba(255, 255, 255, .86); font-size: 1.1rem; margin-bottom: 32px; }
 
 /* ---------- Pie de página ---------- */
-.site-footer { background: var(--navy); color: rgba(255, 255, 255, .78); padding: 88px 0 32px; position: relative; overflow: hidden; border-top: 4px solid var(--celeste); }
+.site-footer { background: var(--navy); color: rgba(255, 255, 255, .78); padding: 88px 0 32px; position: relative; overflow: hidden; }
 .site-footer::before { content: ''; position: absolute; width: 520px; height: 520px; right: -160px; top: -220px; border-radius: 50%; background: radial-gradient(circle, rgba(79, 182, 230, .22), transparent 65%); }
 .site-footer__grid { position: relative; display: grid; grid-template-columns: 1.4fr 1fr 1.3fr 1.2fr; gap: 48px; }
 .site-footer__brand p { margin: 22px 0 24px; max-width: 320px; }

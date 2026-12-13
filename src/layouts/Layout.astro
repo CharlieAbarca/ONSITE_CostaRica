@@ -16,7 +16,7 @@ const {
   noindex = false,
 } = Astro.props;
 
-const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '').replace(/^\/es(?=\/|$)/, '') || '/';
 const isActive = (href) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
 const site = Astro.site ?? new URL('https://onsite-costarica.com');
 const origin = site.origin;

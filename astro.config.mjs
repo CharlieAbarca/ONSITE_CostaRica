@@ -5,6 +5,6 @@ import { defineConfig } from 'astro/config';
 // La versión en español (/es/...) la genera scripts/i18n.mjs después del build.
 export default defineConfig({
   site: 'https://onsite-costarica.com',
-  trailingSlash: 'never',
+  trailingSlash: 'ignore',
   build: { format: 'file' },
 });

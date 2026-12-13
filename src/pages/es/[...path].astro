@@ -1,0 +1,14 @@
+---
+// Versión en español de cada página: muestra la página en inglés equivalente
+// y src/middleware.js la traduce. Todas las rutas se listan aquí.
+import { serviceList } from '../../data/services.js';
+import { posts } from '../../data/posts.js';
+
+export function getStaticPaths() {
+  const paths = [undefined, 'about', 'services', 'areas', 'plans', 'blog', 'contact',
+    ...serviceList.map((s) => `services/${s.slug}`), ...posts.map((p) => `blog/${p.slug}`)];
+  return paths.map((path) => ({ params: { path } }));
+}
+const { path } = Astro.params;
+return Astro.rewrite('/' + (path ?? ''));
+---

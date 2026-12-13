@@ -1,0 +1,29 @@
+{"message":"connected.","label":"vite","level":"info"}
+{"message":"Generated 1ms","label":"types","level":"info"}
+{"message":"connected.","label":"vite","level":"info"}
+{"message":"Re-optimizing dependencies because vite config has changed","label":"vite","level":"info"}
+{"message":" astro  v7.5.1 ready in 320 ms\n┃ Local    http://localhost:4330/\n┃ Network  use --host to expose","label":"SKIP_FORMAT","level":"info"}
+{"message":"watching for file changes...","label":null,"level":"info"}
+{"message":"[200] (rewrite) /es 149ms","label":null,"level":"info"}
+{"message":"[200] (rewrite) /es/about 40ms","label":null,"level":"info"}
+{"message":"[200] (rewrite) /es/services/hotel-management 29ms","label":null,"level":"info"}
+{"message":"[200] (rewrite) /es/blog/rent-your-jaco-condo-well 44ms","label":null,"level":"info"}
+{"message":"[200] /about 7ms","label":null,"level":"info"}
+{"message":"Configuration file updated. Restarting...","label":null,"level":"info"}
+{"message":"connected.","label":"vite","level":"info"}
+{"message":"connected.","label":"vite","level":"info"}
+{"message":"server restarted.","label":"vite","level":"info"}
+{"message":"[200] (rewrite) /es 130ms","label":null,"level":"info"}
+{"message":"[200] (rewrite) /es 13ms","label":null,"level":"info"}
+{"message":"[200] (rewrite) /es/contact 64ms","label":null,"level":"info"}
+{"message":"[200] /about 11ms","label":null,"level":"info"}
+{"message":"[200] (rewrite) /es/about 13ms","label":null,"level":"info"}
+{"message":"[200] /plans 15ms","label":null,"level":"info"}
+{"message":"[200] (rewrite) /es/plans 20ms","label":null,"level":"info"}
+{"message":"[200] (rewrite) /es/contact 16ms","label":null,"level":"info"}
+{"message":"[200] /contact 4ms","label":null,"level":"info"}
+{"message":"[200] /services 12ms","label":null,"level":"info"}
+{"message":"[200] (rewrite) /es/services 14ms","label":null,"level":"info"}
+{"message":"/src/styles/global.css","label":"watch","level":"info"}
+{"message":"/src/pages/services.astro?astro&type=style&index=0&lang.css","label":"watch","level":"info"}
+{"message":"/src/pages/services.astro?astro&type=style&index=0&lang.css","label":"watch","level":"info"}

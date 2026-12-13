@@ -31,6 +31,7 @@ const extras = [
       <div class="grid grid-3">
         {serviceList.map((s, i) => (
           <a class="card svc-card" href={`/services/${s.slug}`}>
+            <span class="svc-card__img"><img src={`/images/services/${s.slug}.webp`} alt="" width="1400" height="875" loading={i < 3 ? 'eager' : 'lazy'} /></span>
             <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <span class="icon-badge"><Icon name={s.icon} size={26} /></span>
             <T as="h3" en={s.en} es={s.es} />
@@ -62,8 +63,12 @@ const extras = [
 </Layout>
 
 <style>
-  .num { position: absolute; top: 26px; right: 28px; font: 300 1.6rem var(--font-heading); color: var(--sky-300); transition: color .4s; }
-  .card:hover .num { color: var(--blue); }
+  .svc-card { padding-top: 0; overflow: hidden; }
+  .svc-card__img { display: block; margin: 0 -28px -26px; aspect-ratio: 16 / 9; overflow: hidden; }
+  .svc-card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+  .svc-card:hover .svc-card__img img { transform: scale(1.05); }
+  .svc-card .icon-badge { position: relative; box-shadow: 0 0 0 5px #fff; background: #fff; }
+  .num { position: absolute; top: 14px; right: 20px; font: 400 1.5rem var(--font-heading); color: #fff; text-shadow: 0 1px 8px rgba(11,37,69,.5); }
   .feature { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 88px); align-items: center; }
   .feature__media img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
   .feature :global(.section-head) { margin-bottom: 28px; }
