@@ -144,17 +144,12 @@ export const locations = [
   { value: 'other', en: 'Other location', es: 'Otra ubicación' },
 ];
 
-// Reseñas de Google por propiedad: rating (ej. 4.8), count y reviews [{ name, stars, text }]
-// copiadas tal cual de Google. Si reviews está vacío solo se muestra el enlace a Google.
 export const properties = [
   { name: 'Monte Carlo', img: 'monte-carlo', url: 'https://www.jacomontecarlo.com/',
-    google: 'https://www.google.com/travel/search?q=monte%20carlo%20luxury&g2lbs=ALtlIY0vnxFLrfFqZdnHDjCGzATwOT7E1MGK0qQnKMSxRJCvc_U-MhWnLIjBduQ-8AtHCd1gJLDgOz4A011DbpP14Z86VGVvIWMEHtHX6TfyYVBh30tusuvuy_i1LG7DNt18PGvomfQ79DXOppSo9jx8y8Te0v88v6AIYvR9l1_DLP9MOLHC17prmWHdjm7MLxoCfqVQdKGBFdRdHi7hAizOkfWfA9XTOBHXMMTpUMBYHsp-C6NgYl0%3D&hl=es-419&gl=cr&cs=1&ssta=1&ts=CAEaKwopEicyJTB4OGZhMWM3M2ZlNTRiNDQ0NzoweDM4YWVkOWJkY2VkNmJiYzg&qs=CAEyE0Nnb0l5UGZhOXR5M3R0YzRFQUU4Ag&ap=ugEHcmV2aWV3cw&ictx=111',
     en: 'Center of Jacó · 19 fully equipped vacation rentals', es: 'Centro de Jacó · 19 alquileres vacacionales equipados' },
   { name: 'La Flor', img: 'la-flor', url: 'https://onsite-costarica.com/laflorcondojaco',
-    google: 'https://maps.app.goo.gl/JpsRCKzVDfBzAr8t6',
     en: 'North Jacó · 2 fully equipped condos', es: 'Jacó Norte · 2 condominios equipados' },
   { name: 'Sunset Boulevard', img: 'sunset-boulevard', url: 'https://onsite-costarica.com/sunsetboulevartjacocondo',
-    google: 'https://maps.app.goo.gl/QwoLr4HD1CNb7uaLA',
     en: 'South Jacó · Ocean-view condo tower', es: 'Jacó Sur · Torre de condominios con vista al mar' },
 ];
 
