@@ -188,6 +188,8 @@ html[lang='en'] .lang-toggle [data-l='en'], html[lang='es'] .lang-toggle [data-l
   .has-sub__caret { display: none; }
   .main-nav .sub-menu { gap: 0; }
   .sub-menu { position: static; opacity: 1; visibility: visible; transform: none; min-width: 0; margin: -6px 0 12px; padding: 0 0 0 8px; border: 0; box-shadow: none; background: none; grid-template-columns: 1fr 1fr; }
+  /* Hereda la visibilidad del menú móvil: si el menú está cerrado, los enlaces no se pueden tocar */
+  .main-nav .sub-menu, .main-nav .has-sub:hover .sub-menu, .main-nav .has-sub:focus-within .sub-menu { visibility: inherit; }
   .sub-menu::before { display: none; }
   .main-nav .sub-menu li { border: 0; }
   .main-nav .sub-menu a:not(.btn) { font-size: .95rem; padding: 8px 6px; }
