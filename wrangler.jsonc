@@ -8,5 +8,7 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   },
+  // Conserva las variables creadas en el panel de Cloudflare (MAIL_TO, MAIL_FROM) en cada despliegue
+  "keep_vars": true,
   "observability": { "enabled": true }
 }

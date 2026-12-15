@@ -4,7 +4,7 @@ import Icon from './Icon.astro';
 import { needs, propertyTypes, locations, bedrooms, contact } from '../data/site.js';
 
 // El formulario envía a /api/proposal (worker/index.js), que manda el correo al dueño.
-// Si el envío falla (o en `npm run dev`, donde no hay Worker), ofrece WhatsApp o correo como respaldo.
+// Si el envío falla (o en `npm run dev`, donde no hay Worker), ofrece reintentar o WhatsApp.
 // Si no, al validar ofrece enviar la solicitud por WhatsApp o correo con los datos ya escritos.
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '/api/proposal';
 ---
@@ -128,11 +128,11 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '/api/proposal';
       <T as="p" en="We will reply with a written proposal, normally within one business day." es="Te responderemos con una propuesta por escrito, normalmente en un día hábil." />
     </div>
     <div data-mode="handoff" hidden>
-      <T as="h3" en="Almost done! Send your request" es="¡Casi listo! Envía tu solicitud" />
-      <T as="p" en="Your details are ready. Choose how to send them to our team and we will reply with your proposal." es="Tus datos están listos. Elige cómo enviarlos a nuestro equipo y te responderemos con tu propuesta." />
+      <T as="h3" en="We could not send your request" es="No pudimos enviar tu solicitud" />
+      <T as="p" en="Please try again in a moment, or send the same details to our team on WhatsApp with one tap." es="Inténtalo de nuevo en un momento, o envía los mismos datos a nuestro equipo por WhatsApp con un toque." />
       <div class="btn-row">
         <a class="btn btn--primary" id="send-wa" href="#" target="_blank" rel="noopener noreferrer"><T en="Send via WhatsApp" es="Enviar por WhatsApp" /><span class="btn__arrow" aria-hidden="true">→</span></a>
-        <a class="btn btn--outline" id="send-mail" href="#"><T en="Send via email" es="Enviar por correo" /></a>
+        <button class="btn btn--outline" type="button" id="send-retry"><T en="Try again" es="Intentar de nuevo" /></button>
       </div>
     </div>
     <button class="link-arrow again" type="button" id="proposal-again"><T en="Edit my request" es="Editar mi solicitud" /></button>
@@ -258,6 +258,11 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '/api/proposal';
       done.focus();
       done.scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
+    $('#send-retry').addEventListener('click', () => {
+      done.hidden = true;
+      body.hidden = false;
+      form.requestSubmit();
+    });
     $('#proposal-again').addEventListener('click', () => {
       done.hidden = true;
       body.hidden = false;
@@ -282,7 +287,6 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '/api/proposal';
 
       const text = summary();
       ($('#send-wa') as HTMLAnchorElement).href = `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(text)}`;
-      ($('#send-mail') as HTMLAnchorElement).href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(lang() === 'es' ? 'Solicitud de propuesta' : 'Proposal request')}&body=${encodeURIComponent(text)}`;
 
       const btn = $('#proposal-btn') as HTMLButtonElement;
       btn.disabled = true;
@@ -308,7 +312,7 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '/api/proposal';
           method: 'POST', headers: { 'content-type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload),
         });
         const out = await res.json().catch(() => ({}));
-        if (!res.ok || !out.ok) throw new Error(String(res.status));
+        if (!res.ok || !out.ok) { console.warn('proposal send failed', res.status, out); throw new Error(String(res.status)); }
         showDone('sent');
         form.reset();
         submitted = false;

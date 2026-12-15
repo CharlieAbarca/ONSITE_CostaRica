@@ -15,7 +15,18 @@ const json = (status, body) =>
 
 const clip = (v, n) => String(v ?? '').trim().slice(0, n);
 
+// GET /api/proposal: diagnóstico rápido (no muestra claves)
+function status(env) {
+  return json(200, {
+    ok: !!env.RESEND_API_KEY && !!env.MAIL_TO,
+    resend_api_key: env.RESEND_API_KEY ? 'configurada' : 'FALTA (Settings > Variables and Secrets del Worker, tipo Secret)',
+    mail_to: env.MAIL_TO ? 'configurado' : 'FALTA (se usará info@onsite-costarica.com)',
+    mail_from: env.MAIL_FROM || 'ONSITE Website <onboarding@resend.dev> (por defecto)',
+  });
+}
+
 export async function handleProposal(request, env) {
+  if (request.method === 'GET') return status(env);
   if (request.method !== 'POST') return json(405, { ok: false, error: 'method' });
 
   // Solo aceptamos envíos desde el propio sitio
@@ -74,7 +85,7 @@ export async function handleProposal(request, env) {
 
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
-    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json', 'user-agent': 'onsite-costarica-worker/1.0' },
     body: JSON.stringify({
       from: env.MAIL_FROM || 'ONSITE Website <onboarding@resend.dev>',
       to,
@@ -85,8 +96,11 @@ export async function handleProposal(request, env) {
     }),
   });
   if (!res.ok) {
-    console.log('resend error', res.status, await res.text());
-    return json(502, { ok: false, error: 'send' });
+    const detail = await res.text();
+    console.log('resend error', res.status, detail);
+    let message = '';
+    try { message = JSON.parse(detail).message || ''; } catch {}
+    return json(502, { ok: false, error: 'send', status: res.status, detail: message.slice(0, 300) });
   }
   return json(200, { ok: true });
 }
