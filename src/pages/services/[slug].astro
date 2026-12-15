@@ -15,11 +15,11 @@ const serviceSchema = {
   '@type': 'Service', name: service.titleEn, serviceType: service.en, description: service.leadEn,
   url: `https://onsite-costarica.com/services/${service.slug}`,
   provider: { '@id': 'https://onsite-costarica.com/#business' },
-  areaServed: [{ '@type': 'City', name: 'Jacó' }, { '@type': 'Country', name: 'Costa Rica' }],
+  areaServed: [{ '@type': 'City', name: 'Jacó' }, { '@type': 'Place', name: 'Playa Hermosa' }, { '@type': 'Place', name: 'Playa Herradura' }, { '@type': 'Country', name: 'Costa Rica' }],
   availableLanguage: ['English', 'Spanish'],
 };
 ---
-<Layout titleEn={service.titleEn} titleEs={service.titleEs} description={service.leadEn} descriptionEs={service.leadEs} schema={[serviceSchema]}>
+<Layout titleEn={service.titleEn} titleEs={service.titleEs} seoTitleEn={service.seoTitleEn} seoTitleEs={service.seoTitleEs} description={service.leadEn} descriptionEs={service.leadEs} schema={[serviceSchema]}>
   <PageHero img={`/images/services/${service.slug}.webp`} kickerEn={service.en} kickerEs={service.es} titleEn={service.titleEn} titleEs={service.titleEs} leadEn={service.leadEn} leadEs={service.leadEs}>
     <div class="btn-row hero-actions">
       <a class="btn btn--primary" href="/contact#proposal"><T en="Request a proposal" es="Solicitar propuesta" /><span class="btn__arrow" aria-hidden="true">→</span></a>

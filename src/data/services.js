@@ -5,7 +5,9 @@ export const serviceList = [
   {
     slug: 'property-management', icon: 'home',
     en: 'Property management', es: 'Administración de propiedades',
-    titleEn: 'Property management in Jacó, Costa Rica', titleEs: 'Administración de propiedades en Jacó, Costa Rica',
+    titleEn: 'Property management in Jacó, Costa Rica',
+    seoTitleEn: 'Jacó Property Management Services, Costa Rica | ONSITE',
+    seoTitleEs: 'Administración de Propiedades en Jacó, Costa Rica · Servicios | ONSITE', titleEs: 'Administración de propiedades en Jacó, Costa Rica',
     leadEn: 'One local team for the whole property: maintenance, housekeeping, rentals, bills and reporting, with someone on the ground in Jacó every day.',
     leadEs: 'Un solo equipo local para toda la propiedad: mantenimiento, limpieza, alquileres, cuentas y reportes, con alguien en Jacó todos los días.',
     sections: [
@@ -40,7 +42,9 @@ export const serviceList = [
   {
     slug: 'vacation-rental-management', icon: 'trend',
     en: 'Vacation rental management', es: 'Alquiler vacacional',
-    titleEn: 'Vacation rental management in Jacó Beach', titleEs: 'Administración de alquiler vacacional en Playa Jacó',
+    titleEn: 'Vacation rental management in Jacó Beach',
+    seoTitleEn: 'Vacation Rental Management in Costa Rica · Jacó | ONSITE',
+    seoTitleEs: 'Administración de Alquiler Vacacional en Costa Rica · Jacó | ONSITE', titleEs: 'Administración de alquiler vacacional en Playa Jacó',
     leadEn: 'We list, price, clean, maintain and support the property, so it earns while you are away and looks right when you arrive.',
     leadEs: 'Publicamos, ponemos precio, limpiamos, mantenemos y atendemos la propiedad, para que genere mientras no estás y esté impecable cuando llegues.',
     sections: [

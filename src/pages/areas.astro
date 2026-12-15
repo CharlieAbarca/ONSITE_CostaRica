@@ -6,8 +6,10 @@ import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
 import ProposalCta from '../components/ProposalCta.astro';
 import { areas, properties } from '../data/site.js';
+import { beaches } from '../data/beaches.js';
+const pageFor = (slug) => beaches.find((b) => b.areaSlug === slug);
 
-const beaches = ['Esterillos', 'Bejuco', 'Playa Hermosa', 'Herradura', 'Los Sueños', 'Punta Leona', 'Quepos', 'Manuel Antonio', 'Dominical', 'Uvita'];
+const beachNames = ['Esterillos', 'Bejuco', 'Playa Hermosa', 'Herradura', 'Los Sueños', 'Punta Leona', 'Quepos', 'Manuel Antonio', 'Dominical', 'Uvita'];
 ---
 <Layout titleEn="Areas we serve" titleEs="Zonas que atendemos"
   seoTitleEn="Property Management in Jacó & Costa Rica Beaches | ONSITE"
@@ -28,6 +30,7 @@ const beaches = ['Esterillos', 'Bejuco', 'Playa Hermosa', 'Herradura', 'Los Sue�
               <T class="area__tag" en={a.tagEn} es={a.tagEs} />
               <T as="h2" en={a.en} es={a.es} />
               <T as="p" en={a.dEn} es={a.dEs} />
+              {pageFor(a.slug) && <a class="link-arrow area__more" href={`/areas/${pageFor(a.slug).slug}`}><T en={`Property management in ${pageFor(a.slug).en}`} es={`Administración en ${pageFor(a.slug).es}`} /><span aria-hidden="true">→</span></a>}
               <a class="link-arrow" href={`/contact?location=${a.slug}#proposal`}><T en="Request a proposal here" es="Solicitar propuesta aquí" /><span aria-hidden="true">→</span></a>
             </div>
           </article>
@@ -49,7 +52,7 @@ const beaches = ['Esterillos', 'Bejuco', 'Playa Hermosa', 'Herradura', 'Los Sue�
         <a class="btn btn--primary" href="/contact?location=other#proposal"><T en="Ask about your beach" es="Consulta por tu playa" /><span class="btn__arrow" aria-hidden="true">→</span></a>
       </div>
       <ul class="beyond__list">
-        {beaches.map((b) => <li><Icon name="wave" size={18} /><span>{b}</span></li>)}
+        {beachNames.map((b) => { const pg = beaches.find((x) => b === x.en || x.en.startsWith(b)); return <li><Icon name="wave" size={18} />{pg ? <a href={`/areas/${pg.slug}`}>{b}</a> : <span>{b}</span>}</li>; })}
       </ul>
     </div>
   </section>
@@ -89,6 +92,8 @@ const beaches = ['Esterillos', 'Bejuco', 'Playa Hermosa', 'Herradura', 'Los Sue�
   .area h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: 6px; }
   .area p { color: var(--muted); font-size: .93rem; margin-bottom: 12px; }
   .area .link-arrow { font-size: .88rem; }
+  .area .area__more { display: block; margin-bottom: 6px; }
+  .beyond__list a { color: inherit; }
   .map { position: sticky; top: calc(var(--header-h) + 24px); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); aspect-ratio: 4 / 5; background: var(--sky-100); }
   .map iframe { width: 100%; height: 100%; border: 0; }
   .prop-card { display: flex; flex-direction: column; padding: 14px 14px 26px; }

@@ -3,10 +3,11 @@
 // y src/middleware.js la traduce. Todas las rutas se listan aquí.
 import { serviceList } from '../../data/services.js';
 import { posts } from '../../data/posts.js';
+import { beaches } from '../../data/beaches.js';
 
 export function getStaticPaths() {
   const paths = [undefined, 'about', 'services', 'areas', 'plans', 'blog', 'contact', 'laflorcondojaco', 'sunsetboulevartjacocondo',
-    ...serviceList.map((s) => `services/${s.slug}`), ...posts.map((p) => `blog/${p.slug}`)];
+    ...serviceList.map((s) => `services/${s.slug}`), ...posts.map((p) => `blog/${p.slug}`), ...beaches.map((b) => `areas/${b.slug}`)];
   return paths.map((path) => ({ params: { path } }));
 }
 const { path } = Astro.params;

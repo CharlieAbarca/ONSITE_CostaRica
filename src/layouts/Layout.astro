@@ -4,6 +4,7 @@ import T from '../components/T.astro';
 import Icon from '../components/Icon.astro';
 import { nav, contact } from '../data/site.js';
 import { serviceList } from '../data/services.js';
+import { beaches } from '../data/beaches.js';
 
 const {
   titleEn = 'ONSITE Costa Rica',
@@ -14,6 +15,7 @@ const {
   descriptionEs = 'Administración de propiedades en Costa Rica para condominios, hoteles, alquileres vacacionales y segundas viviendas. Equipo local en Playa Jacó desde 2010, para propietarios locales y extranjeros en el Pacífico.',
   schema = [],
   noindex = false,
+  preloadImage,
 } = Astro.props;
 
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '').replace(/^\/es(?=\/|$)/, '') || '/';
@@ -34,7 +36,7 @@ const org = {
   alternateName: 'ONSITE Costa Rica Property Management',
   description: 'Property management company in Jacó, Costa Rica, since 2010: vacation rental and Airbnb management, condo and HOA administration, hotel and boutique property management, maintenance, housekeeping and accounting for local and foreign owners on Costa Rica’s Pacific beaches.',
   url: origin + '/',
-  logo: origin + '/favicon.png',
+  logo: { '@type': 'ImageObject', url: origin + '/images/logo.png', width: 600, height: 400 },
   image: ogImage,
   telephone: '+506-8820-3001',
   email: contact.email,
@@ -59,7 +61,7 @@ const org = {
 const crumbs = [{ name: 'Home', url: origin + '/' }];
 if (path !== '/') {
   const parts = path.split('/').filter(Boolean);
-  const labels = { services: 'Services', blog: 'Blog & Resources' };
+  const labels = { services: 'Services', blog: 'Blog & Resources', areas: 'Areas' };
   parts.forEach((part, i) => {
     const last = i === parts.length - 1;
     crumbs.push({ name: last ? titleEn : labels[part] ?? titleEn, url: origin + '/' + parts.slice(0, i + 1).join('/') });
@@ -90,6 +92,7 @@ const ldJson = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
   <meta name="geo.placename" content="Jacó, Puntarenas, Costa Rica" />
   <meta name="geo.position" content="9.6147;-84.6287" />
   <meta name="ICBM" content="9.6147, -84.6287" />
+  {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
   <link rel="icon" href="/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="/favicon.png" />
   <meta property="og:type" content={path.startsWith('/blog/') ? 'article' : 'website'} />
@@ -228,6 +231,12 @@ const ldJson = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
           <a class="btn btn--light" href="/contact#proposal"><T en="Request a Proposal" es="Solicitar propuesta" /><span class="btn__arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
+      <nav class="site-footer__areas" aria-label="Areas">
+        <T en="Property management in:" es="Administración de propiedades en:" />
+        <a href="/services/property-management">Jacó</a>
+        {beaches.map((b) => <a href={`/areas/${b.slug}`} data-en={b.en} data-es={b.es}>{b.en}</a>)}
+        <a href="/services/hotel-management" data-en="Hotels in Costa Rica" data-es="Hoteles en Costa Rica">Hotels in Costa Rica</a>
+      </nav>
       <div class="site-footer__bottom">
         <p>© {year} ONSITE Costa Rica · <T en="Jacó Beach, Costa Rica" es="Playa Jacó, Costa Rica" /></p>
         <a href="#main" class="to-top"><T en="Back to top ↑" es="Volver arriba ↑" /></a>

@@ -49,6 +49,54 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://onsite-costarica.com/areas"/>
   </url>
   <url>
+    <loc>https://onsite-costarica.com/areas/esterillos</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onsite-costarica.com/areas/esterillos"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onsite-costarica.com/es/areas/esterillos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onsite-costarica.com/areas/esterillos"/>
+  </url>
+  <url>
+    <loc>https://onsite-costarica.com/es/areas/esterillos</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onsite-costarica.com/areas/esterillos"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onsite-costarica.com/es/areas/esterillos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onsite-costarica.com/areas/esterillos"/>
+  </url>
+  <url>
+    <loc>https://onsite-costarica.com/areas/herradura-los-suenos</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onsite-costarica.com/areas/herradura-los-suenos"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onsite-costarica.com/es/areas/herradura-los-suenos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onsite-costarica.com/areas/herradura-los-suenos"/>
+  </url>
+  <url>
+    <loc>https://onsite-costarica.com/es/areas/herradura-los-suenos</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onsite-costarica.com/areas/herradura-los-suenos"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onsite-costarica.com/es/areas/herradura-los-suenos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onsite-costarica.com/areas/herradura-los-suenos"/>
+  </url>
+  <url>
+    <loc>https://onsite-costarica.com/areas/playa-hermosa</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onsite-costarica.com/areas/playa-hermosa"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onsite-costarica.com/es/areas/playa-hermosa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onsite-costarica.com/areas/playa-hermosa"/>
+  </url>
+  <url>
+    <loc>https://onsite-costarica.com/es/areas/playa-hermosa</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onsite-costarica.com/areas/playa-hermosa"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onsite-costarica.com/es/areas/playa-hermosa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onsite-costarica.com/areas/playa-hermosa"/>
+  </url>
+  <url>
     <loc>https://onsite-costarica.com/blog</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.7</priority>

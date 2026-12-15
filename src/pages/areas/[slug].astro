@@ -1,0 +1,102 @@
+---
+// Página de cada playa: /areas/playa-hermosa, /areas/herradura-los-suenos, /areas/esterillos
+import Layout from '../../layouts/Layout.astro';
+import T from '../../components/T.astro';
+import Icon from '../../components/Icon.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProposalCta from '../../components/ProposalCta.astro';
+import { beaches } from '../../data/beaches.js';
+import { serviceList } from '../../data/services.js';
+
+export function getStaticPaths() {
+  return beaches.map((beach) => ({ params: { slug: beach.slug }, props: { beach } }));
+}
+const { beach } = Astro.props;
+const origin = 'https://onsite-costarica.com';
+const url = `${origin}/areas/${beach.slug}`;
+const services = beach.services.map((s) => serviceList.find((x) => x.slug === s)).filter(Boolean);
+const others = beaches.filter((b) => b.slug !== beach.slug);
+
+const schema = [
+  {
+    '@type': 'Service', name: beach.titleEn, serviceType: 'Property management', description: beach.descEn, url,
+    provider: { '@id': origin + '/#business' },
+    areaServed: { '@type': 'Place', name: beach.place, geo: { '@type': 'GeoCoordinates', ...beach.geo } },
+    availableLanguage: ['English', 'Spanish'],
+  },
+  { '@type': 'FAQPage', mainEntity: beach.faqs.map(([q, , a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<Layout titleEn={beach.en} titleEs={beach.es} seoTitleEn={beach.seoTitleEn} seoTitleEs={beach.seoTitleEs}
+  description={beach.descEn} descriptionEs={beach.descEs} schema={schema}>
+  <PageHero kickerEn="Areas we serve" kickerEs="Zonas que atendemos" titleEn={beach.titleEn} titleEs={beach.titleEs} leadEn={beach.leadEn} leadEs={beach.leadEs}>
+    <div class="btn-row hero-actions">
+      <a class="btn btn--primary" href={`/contact?location=${beach.areaSlug}#proposal`}><T en="Request a proposal" es="Solicitar propuesta" /><span class="btn__arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn--outline" href="/areas"><T en="All areas" es="Todas las zonas" /></a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap beach">
+      <div class="beach__text">
+        {beach.sections.map(([en, es, paras]) => (
+          <div>
+            <T as="h2" en={en} es={es} />
+            {paras.map(([pe, ps]) => <T as="p" en={pe} es={ps} />)}
+          </div>
+        ))}
+      </div>
+      <aside class="beach__aside">
+        <T as="h2" en={`Services in ${beach.en}`} es={`Servicios en ${beach.es}`} />
+        <ul>
+          {services.map((s) => (
+            <li><a href={`/services/${s.slug}`}><Icon name={s.icon} size={18} /><T en={s.en} es={s.es} /><span aria-hidden="true">→</span></a></li>
+          ))}
+        </ul>
+        <T as="p" en="Tell us about the property. We reply with a written proposal, normally within one business day." es="Cuéntanos sobre la propiedad. Respondemos con una propuesta por escrito, normalmente en un día hábil." />
+        <a class="btn btn--primary btn--block" href={`/contact?location=${beach.areaSlug}#proposal`}><T en="Request a proposal" es="Solicitar propuesta" /><span class="btn__arrow" aria-hidden="true">→</span></a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--sky">
+    <div class="wrap">
+      <T as="h2" class="section-title center" en={`Questions from owners in ${beach.en}`} es={`Preguntas de propietarios en ${beach.es}`} />
+      <div class="faq">
+        {beach.faqs.map(([qe, qs, ae, ase], i) => (
+          <details open={i === 0}>
+            <summary><T en={qe} es={qs} /></summary>
+            <T as="p" en={ae} es={ase} />
+          </details>
+        ))}
+      </div>
+      <nav class="nearby" aria-label="Nearby areas">
+        <T as="span" en="Nearby:" es="Cerca:" />
+        <a href="/services/property-management"><T en="Jacó" es="Jacó" /></a>
+        {others.map((b) => <a href={`/areas/${b.slug}`}><T en={b.en} es={b.es} /></a>)}
+      </nav>
+    </div>
+  </section>
+
+  <ProposalCta />
+</Layout>
+
+<style>
+  .hero-actions { margin-top: 24px; }
+  .beach { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); align-items: start; }
+  .beach__text { display: grid; gap: 36px; }
+  .beach__text h2 { font-size: clamp(1.45rem, 2.5vw, 1.85rem); font-weight: 600; }
+  .beach__text p { color: #33475f; font-size: 1.05rem; line-height: 1.75; }
+  .beach__aside { position: sticky; top: calc(var(--header-h) + 24px); padding: 26px 24px; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: var(--radius); }
+  .beach__aside h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: 14px; }
+  .beach__aside ul { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; }
+  .beach__aside li a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--navy); font-weight: 500; }
+  .beach__aside li a:hover { border-color: var(--sky-300); }
+  .beach__aside li a :global(.icon) { color: var(--blue); }
+  .beach__aside li a span:last-child { margin-left: auto; color: var(--blue); }
+  .beach__aside p { font-size: .9rem; color: var(--muted); }
+  .section-title.center { text-align: center; margin-bottom: 24px; }
+  .nearby { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; margin-top: 28px; font-weight: 500; }
+  .nearby span { color: var(--muted); }
+  @media (max-width: 900px) { .beach { grid-template-columns: 1fr; } .beach__aside { position: static; } }
+</style>

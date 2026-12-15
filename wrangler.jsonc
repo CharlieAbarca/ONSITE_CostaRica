@@ -6,6 +6,8 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
+    // Páginas inexistentes devuelven 404.html con estado 404 (antes respondía vacío)
+    "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]
   },
   // Conserva las variables creadas en el panel de Cloudflare (MAIL_TO, MAIL_FROM) en cada despliegue
