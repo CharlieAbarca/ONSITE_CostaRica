@@ -147,9 +147,9 @@ export const locations = [
 export const properties = [
   { name: 'Monte Carlo', img: 'monte-carlo', url: 'https://www.jacomontecarlo.com/',
     en: 'Center of Jacó · 19 fully equipped vacation rentals', es: 'Centro de Jacó · 19 alquileres vacacionales equipados' },
-  { name: 'La Flor', img: 'la-flor', url: 'https://onsite-costarica.com/laflorcondojaco',
+  { name: 'La Flor', img: 'la-flor', url: '/laflorcondojaco',
     en: 'North Jacó · 2 fully equipped condos', es: 'Jacó Norte · 2 condominios equipados' },
-  { name: 'Sunset Boulevard', img: 'sunset-boulevard', url: 'https://onsite-costarica.com/sunsetboulevartjacocondo',
+  { name: 'Sunset Boulevard', img: 'sunset-boulevard', url: '/sunsetboulevartjacocondo',
     en: 'South Jacó · Ocean-view condo tower', es: 'Jacó Sur · Torre de condominios con vista al mar' },
 ];
 

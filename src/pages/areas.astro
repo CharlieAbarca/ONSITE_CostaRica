@@ -64,7 +64,9 @@ const beaches = ['Esterillos', 'Bejuco', 'Playa Hermosa', 'Herradura', 'Los Sue�
             <div class="prop-card__img"><img src={`/images/properties/${p.img}.webp`} alt={`${p.name}, Jacó`} width="900" height="800" loading="lazy" /></div>
             <h3>{p.name}</h3>
             <T as="p" en={p.en} es={p.es} />
-            {p.url
+            {p.url && !p.url.startsWith('http')
+              ? <a class="btn btn--outline" href={p.url}><T en="See the property" es="Ver la propiedad" /><span class="btn__arrow" aria-hidden="true">→</span></a>
+              : p.url
               ? <a class="btn btn--outline" href={p.url} target="_blank" rel="noopener noreferrer"><T en="Visit website" es="Visitar sitio web" /><span class="btn__arrow" aria-hidden="true">↗</span><span class="sr-only" data-en=" (opens in a new tab)" data-es=" (abre en una pestaña nueva)"> (opens in a new tab)</span></a>
               : <a class="btn btn--outline" href="/contact"><T en="Ask about availability" es="Consultar disponibilidad" /><span class="btn__arrow" aria-hidden="true">→</span></a>}
           </article>

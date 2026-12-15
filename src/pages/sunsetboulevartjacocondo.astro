@@ -1,0 +1,6 @@
+---
+import StayPage from '../components/StayPage.astro';
+import { stays } from '../data/stays.js';
+const stay = stays.find((s) => s.slug === 'sunsetboulevartjacocondo');
+---
+<StayPage stay={stay} />

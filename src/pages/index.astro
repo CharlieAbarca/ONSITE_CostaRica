@@ -146,7 +146,7 @@ import { serviceList } from '../data/services.js';
           <article class="prop">
             <img src={`/images/properties/${p.img}.webp`} alt={`${p.name}, Jacó`} width="900" height="800" loading="lazy" />
             <div class="prop__info">
-              <h3>{p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer">{p.name}<span class="sr-only" data-en=" (opens in a new tab)" data-es=" (abre en una pestaña nueva)"> (opens in a new tab)</span></a> : p.name}</h3>
+              <h3>{p.url?.startsWith('http') ? <a href={p.url} target="_blank" rel="noopener noreferrer">{p.name}<span class="sr-only" data-en=" (opens in a new tab)" data-es=" (abre en una pestaña nueva)"> (opens in a new tab)</span></a> : p.url ? <a href={p.url}>{p.name}</a> : p.name}</h3>
               <T as="p" en={p.en} es={p.es} />
             </div>
           </article>

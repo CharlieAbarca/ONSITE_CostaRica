@@ -5,7 +5,7 @@ import { serviceList } from '../../data/services.js';
 import { posts } from '../../data/posts.js';
 
 export function getStaticPaths() {
-  const paths = [undefined, 'about', 'services', 'areas', 'plans', 'blog', 'contact',
+  const paths = [undefined, 'about', 'services', 'areas', 'plans', 'blog', 'contact', 'laflorcondojaco', 'sunsetboulevartjacocondo',
     ...serviceList.map((s) => `services/${s.slug}`), ...posts.map((p) => `blog/${p.slug}`)];
   return paths.map((path) => ({ params: { path } }));
 }
