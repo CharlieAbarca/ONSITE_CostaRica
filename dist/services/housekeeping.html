@@ -7,6 +7,14 @@
       var isEs = p === '/es' || p.indexOf('/es/') === 0;
       d.lang = isEs ? 'es' : 'en';
       d.classList.add('js');
+      // Origen de la visita (primera página, sitio de procedencia, UTM) para el formulario
+      try {
+        if (!sessionStorage.getItem('onsite_src')) {
+          var q = new URLSearchParams(location.search), utm = {};
+          ['source', 'medium', 'campaign', 'term', 'content'].forEach(function (k) { if (q.get('utm_' + k)) utm[k] = q.get('utm_' + k); });
+          sessionStorage.setItem('onsite_src', JSON.stringify({ landing: location.pathname + location.search, referrer: document.referrer, utm: utm }));
+        }
+      } catch (e) {}
       var saved = null;
       try { saved = localStorage.getItem('lang'); } catch (e) {}
       var want = saved || ((navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en');

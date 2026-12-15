@@ -3,9 +3,10 @@ import T from './T.astro';
 import Icon from './Icon.astro';
 import { needs, propertyTypes, locations, bedrooms, contact } from '../data/site.js';
 
-// Si se define PUBLIC_FORM_ENDPOINT (Formspree, Web3Forms, etc.), el formulario envía ahí.
+// El formulario envía a /api/proposal (worker/index.js), que manda el correo al dueño.
+// Si el envío falla (o en `npm run dev`, donde no hay Worker), ofrece WhatsApp o correo como respaldo.
 // Si no, al validar ofrece enviar la solicitud por WhatsApp o correo con los datos ya escritos.
-const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '/api/proposal';
 ---
 <form
   class="proposal"
@@ -16,6 +17,7 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
   data-endpoint={endpoint}
   data-whatsapp={contact.whatsapp}
   data-email={contact.email}
+  data-form-name="Página de contacto · Request a Proposal"
   aria-labelledby="proposal-title"
 >
   <div class="proposal__head">
@@ -278,33 +280,45 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
       status.textContent = '';
       if ((form.querySelector('input[name="company"]') as HTMLInputElement).value) return; // bot
 
-      const endpoint = form.dataset.endpoint;
-      if (endpoint) {
-        const btn = $('#proposal-btn') as HTMLButtonElement;
-        btn.disabled = true;
-        btn.classList.add('is-loading');
-        try {
-          const data = new FormData(form);
-          data.set('needs', needBoxes.filter((b) => b.checked).map((b) => b.value).join(', '));
-          data.set('_subject', 'New proposal request · ONSITE website');
-          const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-          if (!res.ok) throw new Error(String(res.status));
-          showDone('sent');
-          form.reset();
-        } catch {
-          status.dataset.key = 'error';
-          status.textContent = t('error');
-        } finally {
-          btn.disabled = false;
-          btn.classList.remove('is-loading');
-        }
-        return;
-      }
-
       const text = summary();
       ($('#send-wa') as HTMLAnchorElement).href = `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(text)}`;
       ($('#send-mail') as HTMLAnchorElement).href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(lang() === 'es' ? 'Solicitud de propuesta' : 'Proposal request')}&body=${encodeURIComponent(text)}`;
-      showDone('handoff');
+
+      const btn = $('#proposal-btn') as HTMLButtonElement;
+      btn.disabled = true;
+      btn.classList.add('is-loading');
+      try {
+        let src: { landing?: string; referrer?: string; utm?: Record<string, string> } = {};
+        try { src = JSON.parse(sessionStorage.getItem('onsite_src') || '{}'); } catch {}
+        const pre = ['type', 'location', 'need'].filter((k) => params.get(k)).map((k) => `${k}=${params.getAll(k).join(',')}`).join(' · ');
+        const payload = {
+          name: fields.name.el.value, email: fields.email.el.value, phone: fields.phone.el.value, residence: fields.residence.el.value,
+          property_type: fields.type.el.value, location: fields.location.el.value, bedrooms: fields.bedrooms.el.value,
+          needs: needBoxes.filter((b) => b.checked).map((b) => b.value), message: fields.message.el.value,
+          company: (form.querySelector('input[name="company"]') as HTMLInputElement).value, lang: lang(),
+          source: {
+            form: form.dataset.formName || 'Request a Proposal',
+            page: location.pathname + location.hash, pageTitle: document.title,
+            landing: src.landing || '', referrer: src.referrer ?? document.referrer, utm: src.utm || {},
+            prefill: pre ? `${pre} (desde ${document.referrer ? new URL(document.referrer).pathname : 'enlace directo'})` : '',
+            device: matchMedia('(pointer: coarse)').matches ? (innerWidth < 768 ? 'Celular' : 'Tablet') : 'Computadora',
+          },
+        };
+        const res = await fetch(form.dataset.endpoint || '/api/proposal', {
+          method: 'POST', headers: { 'content-type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload),
+        });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || !out.ok) throw new Error(String(res.status));
+        showDone('sent');
+        form.reset();
+        submitted = false;
+      } catch {
+        // Respaldo: que la persona nos lo mande por WhatsApp o correo
+        showDone('handoff');
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('is-loading');
+      }
     });
   }
 </script>
