@@ -26,7 +26,20 @@ function status(env) {
 }
 
 export async function handleProposal(request, env) {
-  if (request.method === 'GET') return status(env);
+  if (request.method === 'GET') {
+    // /api/proposal?test=<correo de MAIL_TO> envía un correo de prueba y muestra la respuesta de Resend
+    const test = new URL(request.url).searchParams.get('test');
+    if (test && env.RESEND_API_KEY && test.trim().toLowerCase() === String(env.MAIL_TO || '').split(',')[0].trim().toLowerCase()) {
+      const r = await sendEmail(env, {
+        to: [test.trim()],
+        subject: 'Prueba de correo · ONSITE website',
+        html: '<p>Si recibes este correo, el formulario <b>Request a Proposal</b> ya puede enviar correos.</p>',
+        text: 'Si recibes este correo, el formulario Request a Proposal ya puede enviar correos.',
+      });
+      return json(r.ok ? 200 : 502, { test: r.ok ? 'enviado' : 'falló', resend_status: r.status, resend_respuesta: r.body });
+    }
+    return status(env);
+  }
   if (request.method !== 'POST') return json(405, { ok: false, error: 'method' });
 
   // Solo aceptamos envíos desde el propio sitio
@@ -83,26 +96,27 @@ export async function handleProposal(request, env) {
   const { subject, html, text } = buildProposalEmail(f, source, site);
   const to = String(env.MAIL_TO || 'info@onsite-costarica.com').split(',').map((x) => x.trim()).filter(Boolean);
 
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json', 'user-agent': 'onsite-costarica-worker/1.0' },
-    body: JSON.stringify({
-      from: env.MAIL_FROM || 'ONSITE Website <onboarding@resend.dev>',
-      to,
-      reply_to: f.email,
-      subject,
-      html,
-      text,
-    }),
-  });
-  if (!res.ok) {
-    const detail = await res.text();
-    console.log('resend error', res.status, detail);
+  const r = await sendEmail(env, { to, reply_to: f.email, subject, html, text });
+  if (!r.ok) {
+    console.error(`Resend rechazó el envío (HTTP ${r.status}): ${r.body}`);
     let message = '';
-    try { message = JSON.parse(detail).message || ''; } catch {}
-    return json(502, { ok: false, error: 'send', status: res.status, detail: message.slice(0, 300) });
+    try { message = JSON.parse(r.body).message || ''; } catch {}
+    return json(502, { ok: false, error: 'send', status: r.status, detail: message.slice(0, 300) });
   }
   return json(200, { ok: true });
+}
+
+async function sendEmail(env, msg) {
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${String(env.RESEND_API_KEY).trim()}`, 'content-type': 'application/json', 'user-agent': 'onsite-costarica-worker/1.0' },
+      body: JSON.stringify({ from: env.MAIL_FROM || 'ONSITE Website <onboarding@resend.dev>', ...msg }),
+    });
+    return { ok: res.ok, status: res.status, body: (await res.text()).slice(0, 1000) };
+  } catch (e) {
+    return { ok: false, status: 0, body: String(e) };
+  }
 }
 
 export default {
