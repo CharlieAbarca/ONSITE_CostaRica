@@ -20,6 +20,7 @@ Una página principal por búsqueda, para que las páginas del sitio no compitan
 | `/areas/esterillos` | property management esterillos | administración de propiedades esterillos |
 | `/blog/choose-property-management-company-costa-rica` | how to choose a property manager costa rica | cómo elegir administrador de propiedades costa rica |
 | `/blog/property-management-fees-costa-rica` | property management fees costa rica, cost | cuánto cobra un administrador de propiedades costa rica |
+| `/blog/buying-a-condo-in-costa-rica` | buying a condo in costa rica, what to know before buying property costa rica | comprar condominio en costa rica |
 | `/blog/managing-costa-rica-property-from-abroad` | manage costa rica property from abroad | administrar propiedad en costa rica desde el extranjero |
 
 ## Reglas
