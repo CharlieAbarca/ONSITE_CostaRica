@@ -46,7 +46,7 @@ const channels = [
         </ul>
         <ul class="facts reveal">
           <li><Icon name="clock" size={20} /><span><T as="strong" en="Office hours" es="Horario" /><T en={contact.hours.en} es={contact.hours.es} /></span></li>
-          <li><Icon name="pin" size={20} /><span><T as="strong" en="Location" es="Ubicación" /><T en={contact.location.en} es={contact.location.es} /></span></li>
+          <li><Icon name="pin" size={20} /><span><T as="strong" en="Location" es="Ubicación" /><a href={contact.googleMaps} target="_blank" rel="noopener noreferrer"><T en={contact.addressLine.en} es={contact.addressLine.es} /></a></span></li>
         </ul>
       </aside>
 

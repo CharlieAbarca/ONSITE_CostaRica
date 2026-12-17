@@ -41,7 +41,8 @@ const org = {
   telephone: '+506-8820-3001',
   email: contact.email,
   foundingDate: '2010',
-  address: { '@type': 'PostalAddress', addressLocality: 'Jacó', addressRegion: 'Puntarenas', postalCode: '61101', addressCountry: 'CR' },
+  address: { '@type': 'PostalAddress', streetAddress: contact.street, addressLocality: 'Jacó', addressRegion: 'Puntarenas', postalCode: contact.postalCode, addressCountry: 'CR' },
+  hasMap: contact.googleMaps,
   geo: { '@type': 'GeoCoordinates', latitude: 9.6147, longitude: -84.6287 },
   areaServed: [
     { '@type': 'City', name: 'Jacó' }, { '@type': 'Place', name: 'Playa Hermosa, Garabito' }, { '@type': 'Place', name: 'Playa Herradura' },
@@ -221,7 +222,7 @@ const ldJson = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
           <ul class="site-footer__contact">
             <li><Icon name="phone" size={18} /><a href={contact.phoneHref}>{contact.phoneDisplay}</a></li>
             <li><Icon name="mail" size={18} /><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
-            <li><Icon name="pin" size={18} /><T en={contact.location.en} es={contact.location.es} /></li>
+            <li><Icon name="pin" size={18} /><a href={contact.googleMaps} target="_blank" rel="noopener noreferrer"><T en={contact.addressLine.en} es={contact.addressLine.es} /></a></li>
             <li><Icon name="clock" size={18} /><T en={contact.hours.en} es={contact.hours.es} /></li>
           </ul>
         </div>

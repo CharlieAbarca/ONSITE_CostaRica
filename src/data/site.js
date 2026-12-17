@@ -9,6 +9,12 @@ export const contact = {
   youtube: 'https://www.youtube.com/@onsitecostarica2151',
   hours: { en: 'Monday to Sunday · 9:00 am – 5:00 pm', es: 'Lunes a domingo · 9:00 am – 5:00 pm' },
   location: { en: 'Jacó Beach, Puntarenas, Costa Rica', es: 'Playa Jacó, Puntarenas, Costa Rica' },
+  // Dirección tal como aparece en el Perfil de Negocio de Google (debe coincidir exactamente)
+  street: 'A vei 8',
+  postalCode: '61101',
+  addressLine: { en: 'A vei 8, Jacó, Puntarenas 61101, Costa Rica', es: 'A vei 8, Jacó, Puntarenas 61101, Costa Rica' },
+  // Enlace al perfil de Google (cambiar por el enlace de "Compartir" del perfil cuando esté disponible)
+  googleMaps: 'https://www.google.com/maps/search/?api=1&query=ONSITE-+COSTARICA+PROPERTY+MANAGEMENT+SERVICES+Jac%C3%B3',
 };
 
 export const nav = [
