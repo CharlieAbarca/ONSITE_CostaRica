@@ -25,11 +25,11 @@ import { serviceList } from '../data/services.js';
     <div class="hero__shade" aria-hidden="true"></div>
 
     <div class="wrap hero__inner">
-      <p class="eyebrow reveal"><T en="Property management · Jacó, Costa Rica" es="Administración de propiedades · Jacó, Costa Rica" /></p>
-      <h1 id="hero-title" class="hero__title">
+      <h1 id="hero-title" class="eyebrow reveal"><T en="Property management · Jacó, Costa Rica" es="Administración de propiedades · Jacó, Costa Rica" /></h1>
+      <p class="hero__title">
         <T class="hero__line reveal" en="We take care of your property in" es="Cuidamos tu propiedad en" style="--d:.08s" />
         <T class="hero__line hero__line--bold reveal" en="Jacó, Costa Rica" es="Jacó, Costa Rica" style="--d:.16s" />
-      </h1>
+      </p>
       <T as="p" class="hero__lead reveal" style="--d:.24s"
         en="Condos, hotels, vacation rentals and second homes on Costa Rica’s Pacific beaches, managed by a local team for owners in Costa Rica and abroad."
         es="Condominios, hoteles, alquileres vacacionales y segundas viviendas en las playas del Pacífico, administrados por un equipo local para propietarios en Costa Rica y el extranjero." />
@@ -80,8 +80,8 @@ import { serviceList } from '../data/services.js';
     <div class="services-home__bg" aria-hidden="true"></div>
     <div class="wrap services-home__grid">
       <div class="services-home__intro">
-        <SectionHead kickerEn="Services" kickerEs="Servicios" titleEn="Everything your property needs, in one place" titleEs="Todo lo que tu propiedad necesita, en un solo lugar"
-          leadEn="One local team for maintenance, housekeeping, rentals, bills and reporting." leadEs="Un solo equipo local para mantenimiento, limpieza, alquileres, cuentas y reportes." />
+        <SectionHead kickerEn="Services" kickerEs="Servicios" titleEn="Property management services in Costa Rica" titleEs="Servicios de administración de propiedades en Costa Rica"
+          leadEn="Everything your property needs, in one place: one local team for rentals, maintenance, housekeeping, bills and reporting." leadEs="Todo lo que tu propiedad necesita, en un solo lugar: un equipo local para alquileres, mantenimiento, limpieza, cuentas y reportes." />
         <a class="btn btn--primary" href="/services"><T en="All services" es="Todos los servicios" /><span class="btn__arrow" aria-hidden="true">→</span></a>
       </div>
       <div class="services-home__cards">
@@ -199,7 +199,7 @@ import { serviceList } from '../data/services.js';
   .hero__shade { position: absolute; inset: 0; background:
     linear-gradient(90deg, rgba(255,255,255,.82) 0%, rgba(255,255,255,.6) 28%, rgba(255,255,255,.15) 50%, rgba(255,255,255,0) 62%); }
   .hero__inner { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; padding: clamp(40px, 7vh, 90px) 0 clamp(120px, 16vh, 170px); }
-  .hero__title { max-width: 720px; margin: 6px 0 22px; font-size: clamp(2.6rem, 6.4vw, 5.1rem); line-height: 1.04; letter-spacing: -.025em; }
+  .hero__title { font-family: var(--font-heading); color: var(--navy); text-wrap: balance; max-width: 720px; margin: 6px 0 22px; font-size: clamp(2.6rem, 6.4vw, 5.1rem); line-height: 1.04; letter-spacing: -.025em; }
   .hero__line { display: block; font-weight: 300; text-wrap: balance; }
   .hero__line--bold { font-weight: 700; }
   .hero__lead { max-width: 520px; font-size: clamp(1.05rem, 1.7vw, 1.25rem); color: #33475f; margin-bottom: 36px; }

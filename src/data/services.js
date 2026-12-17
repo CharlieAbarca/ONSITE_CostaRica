@@ -77,7 +77,9 @@ export const serviceList = [
   {
     slug: 'airbnb-management', icon: 'globe',
     en: 'Airbnb management', es: 'Administración de Airbnb',
-    titleEn: 'Airbnb management in Jacó, Costa Rica', titleEs: 'Administración de Airbnb en Jacó, Costa Rica',
+    titleEn: 'Airbnb management in Jacó, Costa Rica',
+    seoTitleEn: 'Airbnb Management in Jacó & Costa Rica | Airbnb Co-Host | ONSITE',
+    seoTitleEs: 'Administración de Airbnb en Jacó y Costa Rica | Co-anfitrión | ONSITE', titleEs: 'Administración de Airbnb en Jacó, Costa Rica',
     leadEn: 'A listing is only as good as the team behind it. We handle the calendar, the guests, the cleaning and the repairs, and you see the numbers each month.',
     leadEs: 'Un anuncio es tan bueno como el equipo que lo respalda. Nos encargamos del calendario, los huéspedes, la limpieza y las reparaciones, y tú ves los números cada mes.',
     sections: [
@@ -105,7 +107,9 @@ export const serviceList = [
   {
     slug: 'condo-management', icon: 'building',
     en: 'Condo management', es: 'Administración de condominios',
-    titleEn: 'Condo management in Jacó Beach', titleEs: 'Administración de condominios en Playa Jacó',
+    titleEn: 'Condo management in Jacó Beach',
+    seoTitleEn: 'Condo Management in Jacó, Costa Rica | Condo Rentals | ONSITE',
+    seoTitleEs: 'Administración de Condominios en Jacó, Costa Rica | ONSITE', titleEs: 'Administración de condominios en Playa Jacó',
     leadEn: 'Individual units or whole buildings, managed by a team that already knows how condominiums in Jacó work.',
     leadEs: 'Unidades individuales o edificios completos, administrados por un equipo que ya conoce cómo funcionan los condominios en Jacó.',
     sections: [
@@ -135,7 +139,9 @@ export const serviceList = [
   {
     slug: 'property-maintenance', icon: 'wrench',
     en: 'Property maintenance', es: 'Mantenimiento',
-    titleEn: 'Property maintenance in Jacó Beach', titleEs: 'Mantenimiento de propiedades en Playa Jacó',
+    titleEn: 'Property maintenance in Jacó Beach',
+    seoTitleEn: 'Property Maintenance & Home Watch in Jacó, Costa Rica | ONSITE',
+    seoTitleEs: 'Mantenimiento de Propiedades y Vigilancia en Jacó, Costa Rica | ONSITE', titleEs: 'Mantenimiento de propiedades en Playa Jacó',
     leadEn: 'Coastal properties need attention on a schedule, not only when something breaks.',
     leadEs: 'Las propiedades de costa necesitan atención con calendario, no solo cuando algo se daña.',
     sections: [
@@ -166,7 +172,9 @@ export const serviceList = [
   {
     slug: 'housekeeping', icon: 'sparkle',
     en: 'Housekeeping', es: 'Limpieza',
-    titleEn: 'Housekeeping services in Jacó Beach', titleEs: 'Servicio de limpieza en Playa Jacó',
+    titleEn: 'Housekeeping services in Jacó Beach',
+    seoTitleEn: 'Vacation Rental Cleaning & Housekeeping in Jacó | ONSITE',
+    seoTitleEs: 'Limpieza de Alquileres Vacacionales en Jacó, Costa Rica | ONSITE', titleEs: 'Servicio de limpieza en Playa Jacó',
     leadEn: 'A clean property is the difference between a good review and a complaint, and it is the first thing a guest notices.',
     leadEs: 'Una propiedad limpia marca la diferencia entre una buena reseña y una queja, y es lo primero que nota un huésped.',
     sections: [
@@ -196,7 +204,9 @@ export const serviceList = [
   {
     slug: 'property-accounting', icon: 'chart',
     en: 'Property accounting', es: 'Contabilidad',
-    titleEn: 'Property accounting and financial reporting', titleEs: 'Contabilidad y reportes financieros',
+    titleEn: 'Property accounting and financial reporting',
+    seoTitleEn: 'Property Accounting for Owners in Costa Rica | ONSITE',
+    seoTitleEs: 'Contabilidad de Propiedades en Costa Rica para Propietarios | ONSITE', titleEs: 'Contabilidad y reportes financieros',
     leadEn: 'Clear books for a property held abroad, prepared by the team that already pays the bills.',
     leadEs: 'Cuentas claras para una propiedad que tienes a la distancia, preparadas por el mismo equipo que paga las cuentas.',
     sections: [
@@ -224,7 +234,9 @@ export const serviceList = [
   {
     slug: 'hoa-management', icon: 'users',
     en: 'HOA management', es: 'Administración de HOA',
-    titleEn: 'HOA and condominium administration in Jacó', titleEs: 'Administración de condominios (HOA) en Jacó',
+    titleEn: 'HOA and condominium administration in Jacó',
+    seoTitleEn: 'HOA Management & Condominium Administration in Jacó | ONSITE',
+    seoTitleEs: 'Administración de Condominios y HOA en Jacó, Costa Rica | ONSITE', titleEs: 'Administración de condominios (HOA) en Jacó',
     leadEn: 'Professional administration for condominium boards that need the building run properly and the numbers to be clear.',
     leadEs: 'Administración profesional para juntas de condominio que necesitan el edificio bien manejado y los números claros.',
     sections: [
@@ -257,7 +269,9 @@ export const serviceList = [
   {
     slug: 'hotel-management', icon: 'key',
     en: 'Hotel management', es: 'Administración de hoteles',
-    titleEn: 'Hotel and boutique hotel management in Costa Rica', titleEs: 'Administración de hoteles y hoteles boutique en Costa Rica',
+    titleEn: 'Hotel and boutique hotel management in Costa Rica',
+    seoTitleEn: 'Hotel Management Company in Costa Rica · Boutique Hotels | ONSITE',
+    seoTitleEs: 'Administración de Hoteles en Costa Rica · Hoteles Boutique | ONSITE', titleEs: 'Administración de hoteles y hoteles boutique en Costa Rica',
     leadEn: 'Small hotels, aparthotels and condo-hotels on the beach, run day to day by a local team: bookings, guests, staff, maintenance and the numbers.',
     leadEs: 'Hoteles pequeños, aparthoteles y condo-hoteles de playa, operados día a día por un equipo local: reservas, huéspedes, personal, mantenimiento y números.',
     sections: [
@@ -285,6 +299,41 @@ export const serviceList = [
       ['Staff and suppliers', 'Personal y proveedores', 'Schedules, supervision and payments handled locally.', 'Horarios, supervisión y pagos manejados localmente.'],
       ['Preventive maintenance', 'Mantenimiento preventivo', 'A schedule for air conditioning, pools, seals and exteriors.', 'Un plan para aire acondicionado, piscinas, sellos y exteriores.'],
       ['Monthly reporting', 'Reporte mensual', 'Occupancy, income, expenses and receipts in one statement.', 'Ocupación, ingresos, gastos y comprobantes en un solo estado.'],
+    ],
+  },
+  {
+    slug: 'long-term-rental-management', icon: 'calendar',
+    en: 'Long-term rental management', es: 'Alquiler a largo plazo',
+    titleEn: 'Long-term rental management in Jacó, Costa Rica', titleEs: 'Administración de alquileres a largo plazo en Jacó, Costa Rica',
+    seoTitleEn: 'Long-Term Rental Management in Jacó, Costa Rica | ONSITE',
+    seoTitleEs: 'Administración de Alquileres a Largo Plazo en Jacó, Costa Rica | ONSITE',
+    leadEn: 'Monthly and yearly tenants for your house or condo: we find them, check them, collect the rent and look after the property while they live there.',
+    leadEs: 'Inquilinos por meses o por año para tu casa o condominio: los buscamos, los verificamos, cobramos el alquiler y cuidamos la propiedad mientras viven ahí.',
+    sections: [
+      ['When a long-term rental makes more sense', 'Cuándo conviene más un alquiler a largo plazo', [
+        ['Not every property should be a vacation rental. Some buildings in Jacó do not allow short stays, some owners prefer a steady monthly income with less wear, and some homes are simply better suited to a family or a professional who stays for a year.',
+         'No toda propiedad debe ser un alquiler vacacional. Algunos edificios de Jacó no permiten estadías cortas, algunos propietarios prefieren un ingreso mensual estable con menos desgaste, y algunas casas son más adecuadas para una familia o un profesional que se queda un año.'],
+        ['We help you compare both options with real numbers for your property before you decide, and we can switch strategy later if your plans change.',
+         'Te ayudamos a comparar ambas opciones con números reales de tu propiedad antes de decidir, y podemos cambiar de estrategia después si tus planes cambian.'],
+      ]],
+      ['From the listing to the monthly payment', 'Del anuncio al pago mensual', [
+        ['We advertise the property locally and online, show it to interested tenants, check references and prepare the lease in Spanish and English. At move-in we record the condition of the property with photos and an inventory, so there is a clear reference at the end of the contract.',
+         'Publicamos la propiedad en medios locales y en línea, la mostramos a los interesados, verificamos referencias y preparamos el contrato en español e inglés. Al ingreso documentamos el estado de la propiedad con fotos e inventario, para tener una referencia clara al final del contrato.'],
+        ['Every month we collect the rent, pay the bills and HOA fees that correspond to the owner, and send you a statement with receipts.',
+         'Cada mes cobramos el alquiler, pagamos las cuentas y cuotas de condominio que corresponden al propietario, y te enviamos un estado con comprobantes.'],
+      ]],
+      ['The property is still looked after', 'La propiedad sigue cuidada', [
+        ['A tenant in the house does not mean nobody is watching it. We schedule inspections with notice, handle repair requests through our own maintenance team and keep you informed before any significant expense.',
+         'Que haya un inquilino no significa que nadie cuide la casa. Programamos inspecciones con aviso, atendemos las solicitudes de reparación con nuestro equipo de mantenimiento y te consultamos antes de cualquier gasto importante.'],
+      ]],
+    ],
+    features: [
+      ['Tenant search', 'Búsqueda de inquilinos', 'Advertising, showings and reference checks.', 'Publicación, visitas y verificación de referencias.'],
+      ['Bilingual lease', 'Contrato bilingüe', 'A clear contract in Spanish and English, with an inventory and photos.', 'Un contrato claro en español e inglés, con inventario y fotos.'],
+      ['Rent collection', 'Cobro del alquiler', 'Rent collected and followed up every month.', 'Alquiler cobrado y con seguimiento cada mes.'],
+      ['Bills and HOA fees', 'Cuentas y cuotas', 'Utilities and condominium fees paid on time when they are the owner’s.', 'Servicios y cuotas de condominio pagados a tiempo cuando corresponden al propietario.'],
+      ['Repairs', 'Reparaciones', 'Tenant requests handled by our maintenance team.', 'Solicitudes del inquilino atendidas por nuestro equipo de mantenimiento.'],
+      ['Monthly statement', 'Estado mensual', 'Income, expenses and receipts in one report.', 'Ingresos, gastos y comprobantes en un solo reporte.'],
     ],
   },
 ];
