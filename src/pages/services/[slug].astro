@@ -18,8 +18,9 @@ const serviceSchema = {
   areaServed: [{ '@type': 'City', name: 'Jacó' }, { '@type': 'Place', name: 'Playa Hermosa' }, { '@type': 'Place', name: 'Playa Herradura' }, { '@type': 'Country', name: 'Costa Rica' }],
   availableLanguage: ['English', 'Spanish'],
 };
+const faqSchema = service.faqs ? [{ '@type': 'FAQPage', mainEntity: service.faqs.map(([q, , a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : [];
 ---
-<Layout titleEn={service.titleEn} titleEs={service.titleEs} seoTitleEn={service.seoTitleEn} seoTitleEs={service.seoTitleEs} description={service.leadEn} descriptionEs={service.leadEs} schema={[serviceSchema]}>
+<Layout titleEn={service.titleEn} titleEs={service.titleEs} seoTitleEn={service.seoTitleEn} seoTitleEs={service.seoTitleEs} description={service.leadEn} descriptionEs={service.leadEs} schema={[serviceSchema, ...faqSchema]}>
   <PageHero img={`/images/services/${service.slug}.webp`} kickerEn={service.en} kickerEs={service.es} titleEn={service.titleEn} titleEs={service.titleEs} leadEn={service.leadEn} leadEs={service.leadEs}>
     <div class="btn-row hero-actions">
       <a class="btn btn--primary" href="/contact#proposal"><T en="Request a proposal" es="Solicitar propuesta" /><span class="btn__arrow" aria-hidden="true">→</span></a>
@@ -55,6 +56,22 @@ const serviceSchema = {
     </div>
   </section>
 
+  {service.faqs && (
+    <section class="section faq-sec">
+      <div class="wrap">
+        <T as="h2" class="section-title faq-title" en="Frequently asked questions" es="Preguntas frecuentes" />
+        <div class="faq">
+          {service.faqs.map(([qe, qs, ae, ase], i) => (
+            <details open={i === 0}>
+              <summary><T en={qe} es={qs} /></summary>
+              <T as="p" en={ae} es={ase} />
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
   <section class="section section--sky">
     <div class="wrap">
       <T as="h2" class="section-title" en="Other services" es="Otros servicios" />
@@ -71,6 +88,8 @@ const serviceSchema = {
 
 <style>
   .hero-actions { margin-top: 28px; }
+  .faq-sec { padding-top: 0; }
+  .faq-title { text-align: center; margin-bottom: 24px; }
   .detail__grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
   .detail__text { display: grid; gap: 40px; }
   .detail__block h2 { font-size: clamp(1.5rem, 2.6vw, 1.9rem); font-weight: 600; }
