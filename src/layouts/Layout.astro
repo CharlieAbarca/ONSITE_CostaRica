@@ -36,7 +36,7 @@ const org = {
   alternateName: 'ONSITE Costa Rica Property Management',
   description: 'Property management company in Jacó, Costa Rica, since 2010: vacation rental and Airbnb management, condo and HOA administration, hotel and boutique property management, maintenance, housekeeping and accounting for local and foreign owners on Costa Rica’s Pacific beaches.',
   url: origin + '/',
-  logo: { '@type': 'ImageObject', url: origin + '/images/logo.png', width: 600, height: 400 },
+  logo: { '@type': 'ImageObject', url: origin + '/favicon-512.png', width: 512, height: 512 },
   image: ogImage,
   telephone: '+506-8820-3001',
   email: contact.email,
@@ -94,8 +94,11 @@ const ldJson = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
   <meta name="geo.position" content="9.6147;-84.6287" />
   <meta name="ICBM" content="9.6147, -84.6287" />
   {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
-  <link rel="icon" href="/favicon.png" type="image/png" />
-  <link rel="apple-touch-icon" href="/favicon.png" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+  <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <meta property="og:type" content={path.startsWith('/blog/') ? 'article' : 'website'} />
   <meta property="og:site_name" content="ONSITE Costa Rica" />
   <meta property="og:locale" content="en_US" data-content-es="es_CR" />
